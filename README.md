@@ -48,7 +48,7 @@ El Hub deberá funcionar sin conexión y sin depender del asistente. Python se e
 | Tecnología | Uso |
 |---|---|
 | C# | Lenguaje principal |
-| .NET | Plataforma (versión por confirmar en el `.csproj`) |
+| .NET 10.0 | Plataforma |
 | WPF | Interfaz de usuario |
 | XAML | Definición de Views y estilos |
 | MVVM _(planeado)_ | Patrón de arquitectura |
@@ -90,7 +90,7 @@ Carpetas planeadas:
 ### Requisitos
 
 - Windows 10 u 11.
-- [SDK de .NET](https://dotnet.microsoft.com/download) compatible con el `TargetFramework` del proyecto.
+- [SDK de .NET](https://dotnet.microsoft.com/download) compatible con .NET 10 del proyecto.
 - Visual Studio compatible con la versión de .NET del proyecto con la carga de trabajo **Desarrollo de escritorio de .NET** (opcional, también se puede ejecutar desde la terminal).
 
 ### Pasos

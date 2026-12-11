@@ -9,7 +9,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+using System.ComponentModel;
+using System.Windows.Shell;
 
 namespace AdornoHub
 {
@@ -18,13 +19,18 @@ namespace AdornoHub
     /// </summary>
     public partial class MainWindow : Window
     {
-        private bool ColumnaAbierta = false;
+        private bool _columnaAbierta = true;
+       
+       
+
         public MainWindow()
         {
             InitializeComponent();
-            
+            ContenidoPrincipal.Content = new InicioView();
+           
+
         }
-        private void Click(object sender, RoutedEventArgs e)
+        private void Navegar_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button)
             {
@@ -46,28 +52,20 @@ namespace AdornoHub
                         ContenidoPrincipal.Content = null;
                         break;
                 }
-                string buttonText = button.Content?.ToString() ?? "Desconocido";
             }
         }
         private readonly AsistenteView _assistantView = new AsistenteView();
         private void AlternarMenu(object sender, RoutedEventArgs e)
         {
-           if (ColumnaAbierta)
-            {
-                ColumnaOpciones.Width = new GridLength(45);
-                RotateTransform rotateTransform = new RotateTransform(180);
-                IconoMenu.RenderTransform = rotateTransform;
-                StackPanelOpciones.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                ColumnaOpciones.Width = new GridLength(240);
-                StackPanelOpciones.Visibility = Visibility.Visible;
-                RotateTransform rotateTransform = new RotateTransform(0);
-                IconoMenu.RenderTransform = rotateTransform;
-            }
-            ColumnaAbierta = !ColumnaAbierta;
+            _columnaAbierta = !_columnaAbierta;
+            ColumnaOpciones.Width = new GridLength(_columnaAbierta ? 240 : 45);
+            RotateTransform rotateTransform = new RotateTransform(_columnaAbierta ? 0 : 180);
+            IconoMenu.RenderTransform = rotateTransform;
+            Visibility visibility = _columnaAbierta ? Visibility.Visible : Visibility.Collapsed;
+            StackPanelOpciones.Visibility = visibility;
+            
         }
         
+
     }
 }

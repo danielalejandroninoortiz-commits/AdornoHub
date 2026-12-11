@@ -1,0 +1,9 @@
+﻿<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="ColorFondo" Color="#151821"/>
+    <SolidColorBrush x:Key="ColorColumnas" Color="#1E1E2D"/>
+    <SolidColorBrush x:Key="ColorBoton" Color="#2D2D3F"/>
+    <SolidColorBrush x:Key="ColorTexto" Color="#FFFFFF"/>
+
+</ResourceDictionary>

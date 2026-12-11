@@ -5,16 +5,18 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Adorno Hub" Height="700" Width="1100" Background="#151821" WindowStartupLocation="CenterScreen">
+   
     <Grid>
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="240" x:Name="ColumnaOpciones" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="260" />
         </Grid.ColumnDefinitions>
-        <ContentControl Grid.Column="1" x:Name="ContenidoPrincipal" />
-        <Border Grid.Column="0" Background="#1E1E2D">
+        <ContentControl Grid.Column="1" x:Name="ContenidoPrincipal"/>
+        <Border Grid.Column="0" Background="{StaticResource ColorColumnas}">
             <StackPanel>
-                <Button Margin="0,5,0,5" Height="40" Background="#2D2D3D" Foreground="White" x:Name="BotonOpciones" Click="AlternarMenu" Width="40" RenderTransformOrigin="0.5,0.5">
+                <Button Style="{StaticResource BotonMenu}" Click="AlternarMenu">
                     <Path Data="M 12,0 L 0,10 L 12,20"
                         Stroke="White"
                         StrokeThickness="2"
@@ -24,15 +26,15 @@
                         RenderTransformOrigin="0.5,0.5"/>
                 </Button>
                 <StackPanel x:Name="StackPanelOpciones">
-                    <Button Content="Inicio" Margin="10" Height="40" Background="#2D2D3D" Foreground="White" x:Name="BotonInicio" Click="Click" />
-                    <Button Content="Configuración" Margin="10" Height="40" Background="#2D2D3D" Foreground="White" x:Name="BotonConfiguracion" Click="Click" />
-                    <Button Content="Acerca de" Margin="10" Height="40" Background="#2D2D3D" Foreground="White" x:Name="BotonAcercaDe" Click="Click" />
+                    <Button Content="Inicio" Style="{StaticResource BotonStyle}" Click="Navegar_Click" x:Name="BotonInicio" />
+                    <Button Content="Configuración" Style="{StaticResource BotonStyle}" Click="Navegar_Click" x:Name="BotonConfiguracion" />
+                    <Button Content="Acerca de" Style="{StaticResource BotonStyle}" Click="Navegar_Click" x:Name="BotonAcercaDe" />
                 </StackPanel>
             </StackPanel>
         </Border>
-        <Border Grid.Column="2" Background="#1E1E2D" Width="260">
+        <Border Grid.Column="2" Background="{StaticResource ColorColumnas}" Width="260">
             <StackPanel>
-                <Button Content="Asistente" Margin="10" Height="40" Background="#2D2D3D" Foreground="White" x:Name="BotonAsistente" Click="Click" />
+                <Button Content="Asistente" Style="{StaticResource BotonStyle}" x:Name="BotonAsistente" Click="Navegar_Click" />
             </StackPanel>
         </Border>
     </Grid>

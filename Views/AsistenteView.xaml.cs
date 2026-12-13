@@ -23,6 +23,28 @@ namespace AdornoHub.Views
         {
             InitializeComponent();
         }
+        private void EnviarMensaje()
+        {
+            string userInput = EntradaUsuario.Text.Trim();
+
+            if (!string.IsNullOrWhiteSpace(userInput))
+            {
+                // Crear TextBlock para mostrar el mensaje del usuario
+                AgregarMensaje($"Usuario: {userInput}", Brushes.Cyan);
+
+
+                // Aquí puedes agregar la lógica del asistente para generar una respuesta
+                AgregarMensaje($"Asistente: He recibido tu mensaje: {userInput}", Brushes.LightGreen);
+
+                // Limpiar el TextBox después de enviar
+                EntradaUsuario.Clear();
+            }
+            else
+            {
+                return;
+            }
+        }
+
         private void EntradaUsuario_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
@@ -30,7 +52,7 @@ namespace AdornoHub.Views
                 bool shiftPressed = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
                 if (!shiftPressed)
                 {
-                    EnviarButton_Click(sender, e);
+                    EnviarMensaje();
                     e.Handled = true; // Evita que se agregue una nueva línea
                 }
 
@@ -53,25 +75,7 @@ namespace AdornoHub.Views
         }
         private void EnviarButton_Click(object sender, RoutedEventArgs e)
         {
-            string userInput = EntradaUsuario.Text.Trim();
-
-            if (!string.IsNullOrWhiteSpace(userInput))
-            {
-                // Crear TextBlock para mostrar el mensaje del usuario
-                AgregarMensaje($"Usuario: {userInput}", Brushes.Cyan);
-                
-
-                // Aquí puedes agregar la lógica del asistente para generar una respuesta
-                AgregarMensaje($"Asistente: He recibido tu mensaje: {userInput}", Brushes.LightGreen);
-
-                // Limpiar el TextBox después de enviar
-                EntradaUsuario.Clear();
-            }
-            else
-            {
-                // Mostrar mensaje de error si el texto está vacío
-                AgregarMensaje("Por favor, ingresa un mensaje antes de enviar.", Brushes.Red);
-            }
+            EnviarMensaje();
         }
     }
 }

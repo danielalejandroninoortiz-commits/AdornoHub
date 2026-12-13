@@ -3,22 +3,19 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
    
 
-            <Style x:Key="BotonStyle" TargetType="Button">
+            <Style x:Key="BotonBase" TargetType="Button">
                 <Setter Property="Background" Value="{StaticResource ColorBoton}" />
                 <Setter Property="Foreground" Value="{StaticResource ColorTexto}" />
                 <Setter Property="Height" Value="40" />
                 <Setter Property="Margin" Value="10" />
             </Style>
-            <Style x:Key="BotonMenu" TargetType="Button"
-         BasedOn="{StaticResource BotonStyle}">
+            <Style x:Key="BotonColapsar" TargetType="Button"
+         BasedOn="{StaticResource BotonBase}">
                 <Setter Property="Width" Value="40" />
                 <Setter Property="Margin" Value="0,5,0,5" />
             </Style>
-            <Style x:Key="TextoPrincipal" TargetType="TextBlock">
-                <Setter Property="Foreground" Value="{StaticResource ColorTexto}" />
-                <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="HorizontalAlignment" Value="Center" />
-                <Setter Property="FontSize" Value="16" />
-                <Setter Property="TextWrapping" Value="Wrap" />
+            <Style x:Key="BotonMenu" TargetType="Button"
+                BasedOn="{StaticResource BotonBase}">
+                
             </Style>
 </ResourceDictionary>

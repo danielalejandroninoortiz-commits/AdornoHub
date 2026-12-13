@@ -13,27 +13,27 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
-        <Border Grid.Row="0" Background="#2D2D3D">
-            <TextBlock Text="Asistente" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
+        <Border Grid.Row="0" Background="{StaticResource ColorColumnas}">
+            <TextBlock Text="Asistente" Foreground="{StaticResource ColorTexto}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
         </Border>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="Scroller">
             <StackPanel x:Name="HistorialMensajes">
-                <TextBlock Text="Aquí puedes agregar contenido adicional para el asistente." Foreground="White" Margin="10"/>
+                <TextBlock Text="Aquí puedes agregar contenido adicional para el asistente." Foreground="{StaticResource ColorTexto}" Margin="10"/>
             </StackPanel>
         </ScrollViewer>
-        <Border Grid.Row="2" Background="#2D2D3D">
+        <Border Grid.Row="2" Background="{StaticResource ColorColumnas}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBox Grid.Column="0" Margin="10" Background="#2D2D3D" Foreground="White" x:Name="EntradaUsuario" AcceptsReturn="True" SpellCheck.IsEnabled="True" TextWrapping="Wrap"
+                <TextBox Grid.Column="0" Margin="10" Style="{StaticResource EstiloTextBox}" x:Name="EntradaUsuario" AcceptsReturn="True" SpellCheck.IsEnabled="True" TextWrapping="Wrap"
                          MinHeight="45" MaxHeight="150" IsReadOnly="False" VerticalContentAlignment="Center" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" PreviewKeyDown="EntradaUsuario_KeyDown"/>
-                <Button Grid.Column="1" Content="Enviar" Margin="10" Height="30" Background="#2D2D3D" Foreground="White" Click="EnviarButton_Click"/>
+                <Button Grid.Column="1" Content="Enviar" Style="{StaticResource BotonBase}" Click="EnviarButton_Click"/>
             </Grid>  
         </Border>
-        <Border Grid.Row="3" Background="#2D2D3D">
-            <TextBlock Text="Acciones del Asistente" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
+        <Border Grid.Row="3" Background="{StaticResource ColorBoton}">
+            <TextBlock Text="Acciones del Asistente" Foreground="{StaticResource ColorTexto}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
         </Border>
     </Grid>
 </UserControl>

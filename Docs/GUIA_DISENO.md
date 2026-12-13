@@ -18,13 +18,14 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `ColorColumnas` | `#1E1E2D` | Fondo de los paneles laterales (menú izquierdo, panel derecho) |
 | `ColorBoton` | `#2D2D3F` | Fondo de botones en estado normal |
 | `ColorTexto` | `#FFFFFF` | Texto principal e íconos |
+| `ColorTextoSecundario` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
+| `ColorTextBox` | `#2D2D3A` | Inputs |
 
 ### Colores propuestos (pendientes de decidir)
 
 | Recurso | Hex | Uso |
 |---|---|---|
 | `ColorBotonHover` | `#383850` | Fondo de botón con el mouse encima |
-| `ColorTextoSecundario` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
 | `ColorAcento` | `#8B7CF6` | Elemento activo: sección seleccionada del menú, foco, íconos destacados |
 
 ### Reglas de uso
@@ -57,6 +58,7 @@ Estilos propuestos; tamaños expresados en DIP.
 
 | Estilo | Tamaño | Peso | Uso |
 |---|---|---|---|
+| `TextoPrincipal` | 16 | Normal | Texto cosas importantes, reglas, solución de errores, códigos, etc... |
 | `TextoTitulo` | 24 | SemiBold | Título de cada sección (Tareas, Apuntes...) |
 | `TextoSubtitulo` | 18 | SemiBold | Encabezados dentro de una sección, título de tarjeta |
 | `TextoCuerpo` | 14 | Normal | Texto general, botones del menú |

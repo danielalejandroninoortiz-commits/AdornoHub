@@ -5,5 +5,8 @@
     <SolidColorBrush x:Key="ColorColumnas" Color="#1E1E2D"/>
     <SolidColorBrush x:Key="ColorBoton" Color="#2D2D3F"/>
     <SolidColorBrush x:Key="ColorTexto" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ColorTextoSecundario" Color="#9AA0B5"/>
+    <SolidColorBrush x:Key="ColorTextBox" Color="#2D2D3A"/>
+    
 
 </ResourceDictionary>

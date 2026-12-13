@@ -14,11 +14,11 @@
             <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource ColorColumnas}">
-            <TextBlock Text="Asistente" Foreground="{StaticResource ColorTexto}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
+            <TextBlock Text="Asistente" Style="{StaticResource TextoSubtitulo}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
         </Border>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" x:Name="Scroller">
             <StackPanel x:Name="HistorialMensajes">
-                <TextBlock Text="Aquí puedes agregar contenido adicional para el asistente." Foreground="{StaticResource ColorTexto}" Margin="10"/>
+                <TextBlock Text="Aquí puedes agregar contenido adicional para el asistente." Style="{StaticResource TextoCuerpo}" Margin="10"/>
             </StackPanel>
         </ScrollViewer>
         <Border Grid.Row="2" Background="{StaticResource ColorColumnas}">
@@ -33,7 +33,7 @@
             </Grid>  
         </Border>
         <Border Grid.Row="3" Background="{StaticResource ColorBoton}">
-            <TextBlock Text="Acciones del Asistente" Foreground="{StaticResource ColorTexto}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
+            <TextBlock Text="Acciones del Asistente" Style="{StaticResource TextoNota}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10"/>
         </Border>
     </Grid>
 </UserControl>

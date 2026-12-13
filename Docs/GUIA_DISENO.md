@@ -19,7 +19,7 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `ColorBoton` | `#2D2D3F` | Fondo de botones en estado normal |
 | `ColorTexto` | `#FFFFFF` | Texto principal e íconos |
 | `ColorTextoSecundario` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
-| `ColorTextBox` | `#2D2D3A` | Inputs |
+| `ColorCampo` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
 
 ### Colores propuestos (pendientes de decidir)
 
@@ -114,10 +114,18 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 
 | Estilo | Basado en | Estado | Descripción |
 |---|---|---|---|
-| `BotonStyle` | — | implementado | Propiedades comunes de los botones (clave observada en el último XAML) |
-| `BotonMenu` | `BotonStyle` | implementado | Botón para plegar y desplegar el menú |
-| `BotonNavegacion` | `BotonStyle` | propuesto | Navegación del menú izquierdo; estado activo |
-| `BotonPanel` | `BotonStyle` | pendiente | Acciones del panel derecho. Texto centrado |
+| `BotonBase` | — | implementado | Propiedades comunes de todos los botones |
+| `BotonColapsar` | `BotonBase` | implementado | Botón cuadrado para plegar y desplegar el menú |
+| `BotonMenu` | `BotonBase` | implementado | Navegación del menú izquierdo. Pendiente: texto a la izquierda y estado activo |
+| `BotonPanel` | `BotonBase` | pendiente | Acciones del panel derecho. Texto centrado |
+
+### Campos de texto
+
+Archivo: `Resources/Styles/Input.xaml`
+
+| Estilo | Estado | Descripción |
+|---|---|---|
+| `EstiloTextBox` | implementado | Fondo `ColorCampo`, texto y cursor (`CaretBrush`) en `ColorTexto` |
 
 ### Estados de un botón (propuesta)
 
@@ -156,5 +164,5 @@ Transición entre estados: _pendiente_ (propuesta: 150 ms).
 |---|---|
 | 2026-12-10 | Primera versión: 4 colores base, propuestas de tipografía, espaciado y componentes |
 | 2026-12-10 | Rutas de archivos actualizadas a `Resources/Styles/` |
-
 | 2026-12-10 | Revisión de contraste, estados actuales y propuestas de diseño |
+| 2026-12-12 | Nombres de botones actualizados, `ColorTextBox` → `ColorCampo`, estilo `EstiloTextBox`, alineación fuera de los estilos de texto |

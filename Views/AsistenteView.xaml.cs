@@ -27,22 +27,19 @@ namespace AdornoHub.Views
         {
             string userInput = EntradaUsuario.Text.Trim();
 
-            if (!string.IsNullOrWhiteSpace(userInput))
-            {
-                // Crear TextBlock para mostrar el mensaje del usuario
-                AgregarMensaje($"Usuario: {userInput}", Brushes.Cyan);
-
-
-                // Aquí puedes agregar la lógica del asistente para generar una respuesta
-                AgregarMensaje($"Asistente: He recibido tu mensaje: {userInput}", Brushes.LightGreen);
-
-                // Limpiar el TextBox después de enviar
-                EntradaUsuario.Clear();
-            }
-            else
+            if (string.IsNullOrWhiteSpace(userInput))
             {
                 return;
             }
+
+            // Crear TextBlock para mostrar el mensaje del usuario
+            AgregarMensaje($"Usuario: {userInput}", Brushes.Cyan);
+
+            // Aquí puedes agregar la lógica del asistente para generar una respuesta
+            AgregarMensaje($"Asistente: He recibido tu mensaje: {userInput}", Brushes.LightGreen);
+
+            // Limpiar el TextBox después de enviar
+            EntradaUsuario.Clear();
         }
 
         private void EntradaUsuario_KeyDown(object sender, KeyEventArgs e)

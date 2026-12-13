@@ -18,6 +18,12 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <!--
+      Fuerza una versión de SQLite parcheada. EF Core 10.0.0 trae por dependencia
+      SQLitePCLRaw.lib.e_sqlite3 2.1.11, que tiene la vulnerabilidad GHSA-2m69-gcr7-jv3q
+      (CVE-2025-6965). Quitar esta línea solo cuando EF Core traiga una versión corregida:
+      comprobar con "dotnet list package --vulnerable --include-transitive".
+    -->
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
   </ItemGroup>
 

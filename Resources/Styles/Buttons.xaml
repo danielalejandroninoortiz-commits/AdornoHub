@@ -4,7 +4,7 @@
    
 
             <Style x:Key="BotonStyle" TargetType="Button">
-                <Setter Property="Background" Value="#2D2D3D" />
+                <Setter Property="Background" Value="{StaticResource ColorBoton}" />
                 <Setter Property="Foreground" Value="White" />
                 <Setter Property="Height" Value="40" />
                 <Setter Property="Margin" Value="10" />

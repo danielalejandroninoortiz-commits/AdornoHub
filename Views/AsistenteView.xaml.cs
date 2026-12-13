@@ -23,16 +23,17 @@ namespace AdornoHub.Views
         {
             InitializeComponent();
         }
-
-        private void EntradaUsuario_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            // Manejador del evento TextChanged del TextBox
-        }
         private void EntradaUsuario_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
             {
-                EnviarButton_Click(sender, e);
+                bool shiftPressed = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+                if (!shiftPressed)
+                {
+                    EnviarButton_Click(sender, e);
+                    e.Handled = true; // Evita que se agregue una nueva línea
+                }
+
             }
 
         }

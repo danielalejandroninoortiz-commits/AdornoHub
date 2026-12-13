@@ -3,7 +3,6 @@ using AdornoHub.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using var context = new AdornoDBContext();
 
 namespace AdornoHub.Services
 {

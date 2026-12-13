@@ -7,6 +7,6 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-            <TextBlock Text="Página Acerca de" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="Página Acerca de" Style="{StaticResource TextoTitulo}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </UserControl>

@@ -26,9 +26,9 @@
                         RenderTransformOrigin="0.5,0.5"/>
                 </Button>
                 <StackPanel x:Name="StackPanelOpciones">
-                    <Button Content="Inicio" Style="{StaticResource BotonBase}" Click="Navegar_Click" x:Name="BotonInicio" />
-                    <Button Content="Configuración" Style="{StaticResource BotonBase}" Click="Navegar_Click" x:Name="BotonConfiguracion" />
-                    <Button Content="Acerca de" Style="{StaticResource BotonBase}" Click="Navegar_Click" x:Name="BotonAcercaDe" />
+                    <Button Content="Inicio" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonInicio" />
+                    <Button Content="Configuración" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonConfiguracion" />
+                    <Button Content="Acerca de" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonAcercaDe" />
                 </StackPanel>
             </StackPanel>
         </Border>

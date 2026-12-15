@@ -10,50 +10,50 @@ namespace AdornoHub
     /// </summary>
     public partial class MainWindow : Window
     {
-        private bool _columnaAbierta = true;
+        private bool _isMenuOpen = true;
        
        
 
         public MainWindow()
         {
             InitializeComponent();
-            ContenidoPrincipal.Content = new InicioView();
+            MainContent.Content = new HomeView();
            
 
         }
-        private void Navegar_Click(object sender, RoutedEventArgs e)
+        private void Navigate_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button button)
             {
                 switch (button.Name)
                 {
-                    case "BotonInicio":
-                        ContenidoPrincipal.Content = new InicioView();
+                    case "HomeButton":
+                        MainContent.Content = new HomeView();
                         break;
-                    case "BotonConfiguracion":
-                        ContenidoPrincipal.Content = new ConfiguracionView();
+                    case "SettingsButton":
+                        MainContent.Content = new SettingsView();
                         break;
-                    case "BotonAcercaDe":
-                        ContenidoPrincipal.Content = new AcercaDeView();
+                    case "AboutButton":
+                        MainContent.Content = new AboutView();
                         break;
-                    case "BotonAsistente":
-                        ContenidoPrincipal.Content = _assistantView;
+                    case "AssistantButton":
+                        MainContent.Content = _assistantView;
                         break;
                     default:
-                        ContenidoPrincipal.Content = null;
+                        MainContent.Content = null;
                         break;
                 }
             }
         }
-        private readonly AsistenteView _assistantView = new AsistenteView();
-        private void AlternarMenu(object sender, RoutedEventArgs e)
+        private readonly AssistantView _assistantView = new AssistantView();
+        private void ToggleMenu_Click(object sender, RoutedEventArgs e)
         {
-            _columnaAbierta = !_columnaAbierta;
-            ColumnaOpciones.Width = new GridLength(_columnaAbierta ? 240 : 45);
-            RotateTransform rotateTransform = new RotateTransform(_columnaAbierta ? 0 : 180);
-            IconoMenu.RenderTransform = rotateTransform;
-            Visibility visibility = _columnaAbierta ? Visibility.Visible : Visibility.Collapsed;
-            StackPanelOpciones.Visibility = visibility;
+            _isMenuOpen = !_isMenuOpen;
+            MenuColumn.Width = new GridLength(_isMenuOpen ? 240 : 45);
+            RotateTransform rotateTransform = new RotateTransform(_isMenuOpen ? 0 : 180);
+            MenuIcon.RenderTransform = rotateTransform;
+            Visibility visibility = _isMenuOpen ? Visibility.Visible : Visibility.Collapsed;
+            MenuOptionsPanel.Visibility = visibility;
             
         }
         

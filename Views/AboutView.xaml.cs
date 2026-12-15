@@ -3,11 +3,11 @@
 namespace AdornoHub.Views
 {
     /// <summary>
-    /// Lógica de interacción para AcercaDeView.xaml
+    /// Lógica de interacción para AboutView.xaml
     /// </summary>
-    public partial class AcercaDeView : UserControl
+    public partial class AboutView : UserControl
     {
-        public AcercaDeView()
+        public AboutView()
         {
             InitializeComponent();
         }

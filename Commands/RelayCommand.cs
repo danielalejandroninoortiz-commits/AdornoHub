@@ -1,8 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations.Operations;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 namespace AdornoHub.Commands
 {
     internal class RelayCommand : ICommand

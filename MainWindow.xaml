@@ -4,37 +4,37 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Adorno Hub" Height="700" Width="1100" Background="{StaticResource ColorFondo}" WindowStartupLocation="CenterScreen">
+        Title="Adorno Hub" Height="700" Width="1100" Background="{StaticResource BackgroundBrush}" WindowStartupLocation="CenterScreen">
    
     <Grid>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="240" x:Name="ColumnaOpciones" />
+            <ColumnDefinition Width="240" x:Name="MenuColumn" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="260" />
         </Grid.ColumnDefinitions>
-        <ContentControl Grid.Column="1" x:Name="ContenidoPrincipal"/>
-        <Border Grid.Column="0" Background="{StaticResource ColorColumnas}">
+        <ContentControl Grid.Column="1" x:Name="MainContent"/>
+        <Border Grid.Column="0" Background="{StaticResource PanelBrush}">
             <StackPanel>
-                <Button Style="{StaticResource BotonColapsar}" Click="AlternarMenu">
+                <Button Style="{StaticResource CollapseButtonStyle}" Click="ToggleMenu_Click">
                     <Path Data="M 12,0 L 0,10 L 12,20"
-                        Stroke="{StaticResource ColorTexto}"
+                        Stroke="{StaticResource TextBrush}"
                         StrokeThickness="2"
                         StrokeStartLineCap="Round"
                         StrokeEndLineCap="Round" 
-                        x:Name="IconoMenu"
+                        x:Name="MenuIcon"
                         RenderTransformOrigin="0.5,0.5"/>
                 </Button>
-                <StackPanel x:Name="StackPanelOpciones">
-                    <Button Content="Inicio" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonInicio" />
-                    <Button Content="Configuración" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonConfiguracion" />
-                    <Button Content="Acerca de" Style="{StaticResource BotonMenu}" Click="Navegar_Click" x:Name="BotonAcercaDe" />
+                <StackPanel x:Name="MenuOptionsPanel">
+                    <Button Content="Inicio" Style="{StaticResource MenuButtonStyle}" Click="Navigate_Click" x:Name="HomeButton" />
+                    <Button Content="Configuración" Style="{StaticResource MenuButtonStyle}" Click="Navigate_Click" x:Name="SettingsButton" />
+                    <Button Content="Acerca de" Style="{StaticResource MenuButtonStyle}" Click="Navigate_Click" x:Name="AboutButton" />
                 </StackPanel>
             </StackPanel>
         </Border>
-        <Border Grid.Column="2" Background="{StaticResource ColorColumnas}" Width="260">
+        <Border Grid.Column="2" Background="{StaticResource PanelBrush}" Width="260">
             <StackPanel>
-                <Button Content="Asistente" Style="{StaticResource BotonBase}" x:Name="BotonAsistente" Click="Navegar_Click" />
+                <Button Content="Asistente" Style="{StaticResource BaseButtonStyle}" x:Name="AssistantButton" Click="Navigate_Click" />
             </StackPanel>
         </Border>
     </Grid>

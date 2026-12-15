@@ -62,10 +62,10 @@ El Hub deberá funcionar sin conexión y sin depender del asistente. Python se e
 ```
 AdornoHub/
 ├── Views/              # Vistas de cada sección (UserControl)
-│   ├── InicioView
-│   ├── ConfiguracionView
-│   ├── AcercaDeView
-│   └── AsistenteView
+│   ├── HomeView
+│   ├── SettingsView
+│   ├── AboutView
+│   └── AssistantView
 ├── Models/             # Entidades del dominio (Project)
 ├── Services/           # Operaciones del Hub (ProjectService)
 ├── Data/               # DbContext de EF Core

@@ -14,23 +14,23 @@ Archivo: `Resources/Styles/Colors.xaml`
 
 | Recurso | Hex | Uso |
 |---|---|---|
-| `ColorFondo` | `#151821` | Fondo de la ventana y del área de contenido central |
-| `ColorColumnas` | `#1E1E2D` | Fondo de los paneles laterales (menú izquierdo, panel derecho) |
-| `ColorBoton` | `#2D2D3F` | Fondo de botones en estado normal |
-| `ColorTexto` | `#FFFFFF` | Texto principal e íconos |
-| `ColorTextoSecundario` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
-| `ColorCampo` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
+| `BackgroundBrush` | `#151821` | Fondo de la ventana y del área de contenido central |
+| `PanelBrush` | `#1E1E2D` | Fondo de los paneles laterales (menú izquierdo, panel derecho) |
+| `ButtonBrush` | `#2D2D3F` | Fondo de botones en estado normal |
+| `TextBrush` | `#FFFFFF` | Texto principal e íconos |
+| `SecondaryTextBrush` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
+| `InputBrush` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
 
 ### Colores propuestos (pendientes de decidir)
 
 | Recurso | Hex | Uso |
 |---|---|---|
-| `ColorBotonHover` | `#383850` | Fondo de botón con el mouse encima |
-| `ColorAcento` | `#8B7CF6` | Elemento activo: sección seleccionada del menú, foco, íconos destacados |
+| `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima |
+| `AccentBrush` | `#8B7CF6` | Elemento activo: sección seleccionada del menú, foco, íconos destacados |
 
 ### Reglas de uso
 
-- **Jerarquía de fondos:** de más oscuro a más claro → `ColorFondo` < `ColorColumnas` < `ColorBoton` < `ColorBotonHover`. Como criterio general, las superficies elevadas son más claras.
+- **Jerarquía de fondos:** de más oscuro a más claro → `BackgroundBrush` < `PanelBrush` < `ButtonBrush` < `ButtonHoverBrush`. Como criterio general, las superficies elevadas son más claras.
 - **El acento se usa poco.** Solo para indicar qué está activo o qué es importante. Si todo tiene acento, nada destaca.
 - **No poner texto pequeño sobre un fondo de color acento.** El blanco sobre `#8B7CF6` tiene contraste 3.33:1, insuficiente para texto normal. El acento va en indicadores, bordes e íconos, no como fondo de botones con texto.
 
@@ -38,11 +38,11 @@ Archivo: `Resources/Styles/Colors.xaml`
 
 Mínimo recomendado: **4.5:1** para texto normal.
 
-| Texto \ Fondo | `ColorFondo` | `ColorColumnas` | `ColorBoton` | `ColorBotonHover` |
+| Texto \ Fondo | `BackgroundBrush` | `PanelBrush` | `ButtonBrush` | `ButtonHoverBrush` |
 |---|---|---|---|---|
-| `ColorTexto` | 17.73 | 16.42 | 13.47 | 11.35 |
-| `ColorTextoSecundario` | 6.81 | 6.31 | 5.18 | 4.36 ⚠️ |
-| `ColorAcento` | 5.33 | 4.94 | 4.05 ⚠️ | 3.41 ⚠️ |
+| `TextBrush` | 17.73 | 16.42 | 13.47 | 11.35 |
+| `SecondaryTextBrush` | 6.81 | 6.31 | 5.18 | 4.36 ⚠️ |
+| `AccentBrush` | 5.33 | 4.94 | 4.05 ⚠️ | 3.41 ⚠️ |
 
 ⚠️ = por debajo de 4.5. Evitar esa combinación para texto.
 
@@ -58,11 +58,11 @@ Estilos propuestos; tamaños expresados en DIP.
 
 | Estilo | Tamaño | Peso | Uso |
 |---|---|---|---|
-| `TextoPrincipal` | 16 | Normal | Texto cosas importantes, reglas, solución de errores, códigos, etc... |
-| `TextoTitulo` | 24 | SemiBold | Título de cada sección (Tareas, Apuntes...) |
-| `TextoSubtitulo` | 18 | SemiBold | Encabezados dentro de una sección, título de tarjeta |
-| `TextoCuerpo` | 14 | Normal | Texto general, botones del menú |
-| `TextoNota` | 12 | Normal | Fechas, etiquetas, información secundaria (usa `ColorTextoSecundario`) |
+| `PrimaryTextStyle` | 16 | Normal | Texto cosas importantes, reglas, solución de errores, códigos, etc... |
+| `TitleTextStyle` | 24 | SemiBold | Título de cada sección (Tareas, Apuntes...) |
+| `SubtitleTextStyle` | 18 | SemiBold | Encabezados dentro de una sección, título de tarjeta |
+| `BodyTextStyle` | 14 | Normal | Texto general, botones del menú |
+| `NoteTextStyle` | 12 | Normal | Fechas, etiquetas, información secundaria (usa `SecondaryTextBrush`) |
 
 Regla: no usar tamaños fuera de esta tabla. Si hace falta uno nuevo, se agrega aquí primero.
 
@@ -96,9 +96,9 @@ Valores propuestos, pendientes de implementar mediante plantillas de controles.
 
 | Zona | Ancho | Fondo | Contenido |
 |---|---|---|---|
-| Menú izquierdo | 240 abierto / 45 plegado | `ColorColumnas` | Navegación entre secciones |
-| Contenido central | `*` | `ColorFondo` | La View de la sección activa (`ContentControl`) |
-| Panel derecho | 260 | `ColorColumnas` | _pendiente de definir_ |
+| Menú izquierdo | 240 abierto / 45 plegado | `PanelBrush` | Navegación entre secciones |
+| Contenido central | `*` | `BackgroundBrush` | La View de la sección activa (`ContentControl`) |
+| Panel derecho | 260 | `PanelBrush` | _pendiente de definir_ |
 
 Menú izquierdo (distribución futura):
 - Arriba: Inicio, Proyectos, Tareas, Recordatorios, Apuntes, Ideas, Asistente.
@@ -114,10 +114,10 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 
 | Estilo | Basado en | Estado | Descripción |
 |---|---|---|---|
-| `BotonBase` | — | implementado | Propiedades comunes de todos los botones |
-| `BotonColapsar` | `BotonBase` | implementado | Botón cuadrado para plegar y desplegar el menú |
-| `BotonMenu` | `BotonBase` | implementado | Navegación del menú izquierdo. Pendiente: texto a la izquierda y estado activo |
-| `BotonPanel` | `BotonBase` | pendiente | Acciones del panel derecho. Texto centrado |
+| `BaseButtonStyle` | — | implementado | Propiedades comunes de todos los botones |
+| `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado para plegar y desplegar el menú |
+| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú izquierdo. Pendiente: texto a la izquierda y estado activo |
+| `PanelButtonStyle` | `BaseButtonStyle` | pendiente | Acciones del panel derecho. Texto centrado |
 
 ### Campos de texto
 
@@ -125,17 +125,17 @@ Archivo: `Resources/Styles/Input.xaml`
 
 | Estilo | Estado | Descripción |
 |---|---|---|
-| `EstiloTextBox` | implementado | Fondo `ColorCampo`, texto y cursor (`CaretBrush`) en `ColorTexto` |
+| `TextBoxStyle` | implementado | Fondo `InputBrush`, texto y cursor (`CaretBrush`) en `TextBrush` |
 
 ### Estados de un botón (propuesta)
 
 | Estado | Fondo | Texto |
 |---|---|---|
-| Normal | `ColorBoton` | `ColorTexto` |
-| Hover | `ColorBotonHover` | `ColorTexto` |
-| Presionado | _pendiente_ | `ColorTexto` |
-| Activo (solo menú) | `ColorBoton` + indicador `ColorAcento` | `ColorTexto` |
-| Deshabilitado | _pendiente_ | `ColorTextoSecundario` |
+| Normal | `ButtonBrush` | `TextBrush` |
+| Hover | `ButtonHoverBrush` | `TextBrush` |
+| Presionado | _pendiente_ | `TextBrush` |
+| Activo (solo menú) | `ButtonBrush` + indicador `AccentBrush` | `TextBrush` |
+| Deshabilitado | _pendiente_ | `SecondaryTextBrush` |
 
 Transición entre estados: _pendiente_ (propuesta: 150 ms).
 
@@ -144,16 +144,16 @@ Transición entre estados: _pendiente_ (propuesta: 150 ms).
 ## 7. Íconos
 
 - Fuente: _pendiente_ (propuesta: `Segoe Fluent Icons`).
-- Color: `ColorTexto` normal, `ColorAcento` cuando el elemento está activo.
+- Color: `TextBrush` normal, `AccentBrush` cuando el elemento está activo.
 - Preferir iconos vectoriales o fuentes de iconos para la interfaz; los sprites pixel art del asistente son una excepción.
 
 ---
 
 ## 8. Convenciones de nombres
 
-- Colores: `Color` + función (`ColorFondo`, `ColorTextoSecundario`).
-- Estilos de texto: `Texto` + nivel (`TextoTitulo`).
-- Estilos de botón: `Boton` + lugar o tipo (`BotonMenu`).
+- El código, los nombres de archivos y los `x:Key` van en inglés. Los textos que ve el usuario y los comentarios pueden ir en español.
+- Colores: función + `Brush` (`BackgroundBrush`, `SecondaryTextBrush`). Se llaman `Brush` porque son `SolidColorBrush`; el nombre `Color` queda libre para recursos de tipo `Color` (por ejemplo, para animaciones).
+- Estilos: nombre + tipo de control + `Style` (`TitleTextStyle`, `MenuButtonStyle`, `TextBoxStyle`).
 - Los nombres de esta guía y los `x:Key` de los recursos tienen que ser **exactamente iguales**.
 
 ---
@@ -165,4 +165,5 @@ Transición entre estados: _pendiente_ (propuesta: 150 ms).
 | 2026-12-10 | Primera versión: 4 colores base, propuestas de tipografía, espaciado y componentes |
 | 2026-12-10 | Rutas de archivos actualizadas a `Resources/Styles/` |
 | 2026-12-10 | Revisión de contraste, estados actuales y propuestas de diseño |
-| 2026-12-12 | Nombres de botones actualizados, `ColorTextBox` → `ColorCampo`, estilo `EstiloTextBox`, alineación fuera de los estilos de texto |
+| 2026-12-12 | Nombres de botones actualizados, `ColorTextBox` → `InputBrush`, estilo `TextBoxStyle`, alineación fuera de los estilos de texto |
+| 2026-12-15 | Nombres de recursos, estilos, Views y métodos pasados a inglés |

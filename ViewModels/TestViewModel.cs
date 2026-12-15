@@ -1,12 +1,8 @@
-﻿using AdornoHub.Commands;
-using System;
-using System.Collections.Generic;
-using System.Windows;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
 namespace AdornoHub.ViewModels
 {
-    internal class PruebaViewModel : ViewModelBase
+    internal class TestViewModel : ViewModelBase
     {
        
         private int _counter;
@@ -23,15 +19,15 @@ namespace AdornoHub.ViewModels
             }
         }
         public ICommand IncrementCommand { get; }
-        public PruebaViewModel()
+        public TestViewModel()
         {
-            IncrementCommand = new Commands.RelayCommand(IncrementCounter, IsActive);
+            IncrementCommand = new Commands.RelayCommand(IncrementCounter, CanIncrement);
         }
         private void IncrementCounter(object? parameter)
         {
             Counter++;
         }
-        private bool IsActive(object? parameter)
+        private bool CanIncrement(object? parameter)
         {
             return _counter < 5;
         }

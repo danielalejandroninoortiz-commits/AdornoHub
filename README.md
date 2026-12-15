@@ -23,6 +23,7 @@ Es un proyecto personal desarrollado en C# con WPF, con una adopción progresiva
 - Recursos visuales centralizados en diccionarios XAML.
 - Prototipo de chat del asistente sin IA, con historial en memoria durante la navegación.
 - Vista inicial y navegación mediante eventos.
+- Base de datos SQLite con EF Core: las migraciones se aplican al iniciar la app y existe el CRUD de proyectos (`ProjectService`), todavía sin conectar a la interfaz.
 
 ## Funcionalidades planeadas
 
@@ -51,39 +52,36 @@ El Hub deberá funcionar sin conexión y sin depender del asistente. Python se e
 | .NET 10.0 | Plataforma |
 | WPF | Interfaz de usuario |
 | XAML | Definición de Views y estilos |
-| MVVM _(planeado)_ | Patrón de arquitectura |
-| EF Core _(planeado)_ | Persistencia Code First |
-| SQLite _(planeado)_ | Base de datos local |
+| MVVM _(en adopción)_ | Patrón de arquitectura |
+| EF Core 10 | Persistencia Code First, con migraciones |
+| SQLite | Base de datos local, guardada en `%LocalAppData%\AdornoHub` |
 | System.Text.Json _(opcional)_ | Archivo de configuración |
 
 ## Estructura del proyecto
 
 ```
 AdornoHub/
-├── Views/              # Vistas de cada sección
-│   ├── Inicio
-│   ├── Configuracion
-│   ├── AcercaDe
-│   └── Asistente
+├── Views/              # Vistas de cada sección (UserControl)
+│   ├── InicioView
+│   ├── ConfiguracionView
+│   ├── AcercaDeView
+│   └── AsistenteView
+├── Models/             # Entidades del dominio (Project)
+├── Services/           # Operaciones del Hub (ProjectService)
+├── Data/               # DbContext de EF Core
+├── Migrations/         # Migraciones de EF Core
 ├── Resources/
 │   └── Styles/         # Diccionarios de recursos globales
 │       ├── Colors.xaml
 │       ├── Typography.xaml
-│       └── Buttons.xaml
-├── App.xaml            # Recursos globales de la aplicación
+│       ├── Buttons.xaml
+│       └── Input.xaml
+├── Docs/               # Documentación (guía de diseño)
+├── ViewModels/         # (vacía) Un ViewModel por View, más el MainViewModel
+├── Commands/           # (vacía) Implementación de ICommand (RelayCommand)
+├── App.xaml            # Recursos globales y arranque (migraciones)
 └── MainWindow.xaml     # Ventana principal
 ```
-
-Carpetas planeadas:
-
-| Carpeta | Contenido |
-|---|---|
-| `ViewModels/` | Un ViewModel por View, más el `MainViewModel` |
-| `Models/` | Entidades del dominio: `Proyecto`, `Tarea`, `Apunte`, `Idea`, entre otras |
-| `Commands/` | Implementación de `ICommand` (`RelayCommand`) |
-| `Services/` | Operaciones del Hub e integración con IA |
-| `Data/` | DbContext y configuración de persistencia |
-| `Docs/` | Documentación técnica |
 
 ## Instalación y ejecución
 
@@ -99,7 +97,7 @@ Carpetas planeadas:
    ```bash
    git clone https://github.com/danielalejandroninoortiz-commits/AdornoHub.git
    ```
-2. Abrir la solución (`.sln` o `.slnx`) en Visual Studio y ejecutar con **F5**.
+2. Abrir `AdornoHub.csproj` en Visual Studio y ejecutar con **F5**. La base de datos se crea sola la primera vez que se abre la app.
 
    O desde la terminal, en la carpeta del proyecto:
    ```bash
@@ -115,10 +113,10 @@ Etapa actual: interfaz base refactorizada y preparación de los modelos y la per
 | Etapa | Estado |
 |---|---|
 | Interfaz base y layout | En progreso |
-| Sistema de estilos y guía de diseño | En progreso |
+| Sistema de estilos y guía de diseño | Implementado (base) |
 | Navegación con MVVM y comandos | Pendiente |
 | Secciones de proyectos, tareas, recordatorios, ideas y apuntes | Pendiente |
-| Persistencia con EF Core y SQLite | Pendiente |
+| Persistencia con EF Core y SQLite | En progreso |
 | Prototipo de chat | Implementado |
 | Asistente de IA y automatizaciones | Pendiente |
 

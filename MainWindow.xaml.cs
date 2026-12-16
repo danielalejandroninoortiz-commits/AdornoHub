@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using AdornoHub.ViewModels; // Ensure this using is present
 
 namespace AdornoHub
 {
@@ -17,35 +18,9 @@ namespace AdornoHub
         public MainWindow()
         {
             InitializeComponent();
-            MainContent.Content = new HomeView();
-           
-
+            DataContext = new MainViewModel(); // Set the DataContext to MainViewModel
         }
-        private void Navigate_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button button)
-            {
-                switch (button.Name)
-                {
-                    case "HomeButton":
-                        MainContent.Content = new HomeView();
-                        break;
-                    case "SettingsButton":
-                        MainContent.Content = new SettingsView();
-                        break;
-                    case "AboutButton":
-                        MainContent.Content = new AboutView();
-                        break;
-                    case "AssistantButton":
-                        MainContent.Content = _assistantView;
-                        break;
-                    default:
-                        MainContent.Content = null;
-                        break;
-                }
-            }
-        }
-        private readonly AssistantView _assistantView = new AssistantView();
+    
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)
         {
             _isMenuOpen = !_isMenuOpen;

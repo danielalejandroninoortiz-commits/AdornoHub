@@ -11,7 +11,6 @@ namespace AdornoHub.Views
         public HomeView()
         {
             InitializeComponent();
-            DataContext = new TestViewModel();
         }
     }
 }

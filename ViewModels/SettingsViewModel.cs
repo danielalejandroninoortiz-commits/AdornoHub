@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AdornoHub.ViewModels
+﻿namespace AdornoHub.ViewModels
 {
     internal class SettingsViewModel : ViewModelBase
     {

@@ -1,8 +1,6 @@
-﻿using AdornoHub.Views; // Ensure this using is present
-using System.Windows;
-using System.Windows.Controls;
+﻿using System.Windows;
 using System.Windows.Media;
-using AdornoHub.ViewModels; // Ensure this using is present
+using AdornoHub.ViewModels;
 
 namespace AdornoHub
 {
@@ -18,7 +16,7 @@ namespace AdornoHub
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new MainViewModel(); // Set the DataContext to MainViewModel
+            DataContext = new MainViewModel();
         }
     
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)

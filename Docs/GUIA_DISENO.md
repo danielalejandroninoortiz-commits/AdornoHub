@@ -20,12 +20,23 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `TextBrush` | `#FFFFFF` | Texto principal e íconos |
 | `SecondaryTextBrush` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
 | `InputBrush` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
+| `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima (disponible; la plantilla de botón usa `ButtonHoverColor`) |
+
+### Recursos de tipo `Color`
+
+Las animaciones no pueden animar un `SolidColorBrush` de un recurso, porque WPF lo congela (queda de solo lectura). Lo que se anima es un `Color`. Cada color que se anime tiene un recurso `Color`, y su `Brush` toma el valor de ahí, para que cada código hex esté escrito una sola vez.
+
+| Recurso | Hex | Lo usan |
+|---|---|---|
+| `ButtonColor` | `#2D2D3F` | `ButtonBrush` y el fondo de la plantilla de botón |
+| `ButtonHoverColor` | `#383850` | `ButtonHoverBrush` y la animación de hover |
+
+Orden en `Colors.xaml`: primero los `Color`, después los `Brush` que los usan.
 
 ### Colores propuestos (pendientes de decidir)
 
 | Recurso | Hex | Uso |
 |---|---|---|
-| `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima |
 | `AccentBrush` | `#8B7CF6` | Elemento activo: sección seleccionada del menú, foco, íconos destacados |
 
 ### Reglas de uso
@@ -70,7 +81,7 @@ Regla: no usar tamaños fuera de esta tabla. Si hace falta uno nuevo, se agrega 
 
 ## 3. Espaciado
 
-Propuesta: utilizar múltiplos de 4 para márgenes y padding. Los valores existentes de 5 y 10 se revisarán.
+Regla: márgenes y padding en múltiplos de 4. Los `Padding` de los botones ya la cumplen (12 y 8). Quedan por revisar los `Margin` de 10 y 5 de los botones.
 
 | Valor | Uso |
 |---|---|
@@ -83,12 +94,10 @@ Propuesta: utilizar múltiplos de 4 para márgenes y padding. Los valores existe
 
 ## 4. Bordes y esquinas
 
-Valores propuestos, pendientes de implementar mediante plantillas de controles.
-
-| Elemento | `CornerRadius` |
-|---|---|
-| Botones | 6 |
-| Tarjetas y paneles flotantes | 8 |
+| Elemento | `CornerRadius` | Estado |
+|---|---|---|
+| Botones | 6 | implementado (en la plantilla de `BaseButtonStyle`) |
+| Tarjetas y paneles flotantes | 8 | pendiente |
 
 ---
 
@@ -114,9 +123,9 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 
 | Estilo | Basado en | Estado | Descripción |
 |---|---|---|---|
-| `BaseButtonStyle` | — | implementado | Propiedades comunes de todos los botones |
-| `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado para plegar y desplegar el menú |
-| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú izquierdo. Pendiente: texto a la izquierda y estado activo |
+| `BaseButtonStyle` | — | implementado | Plantilla propia (`ControlTemplate`): esquinas de 6, `Padding` 12 y estados animados. Todos los botones la heredan |
+| `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado de 40×40 para plegar y desplegar el menú. `Padding` 8, para que la flecha quepa |
+| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú izquierdo, con el texto alineado a la izquierda. Pendiente: estado activo |
 | `PanelButtonStyle` | `BaseButtonStyle` | pendiente | Acciones del panel derecho. Texto centrado |
 
 ### Campos de texto
@@ -127,25 +136,30 @@ Archivo: `Resources/Styles/Input.xaml`
 |---|---|---|
 | `TextBoxStyle` | implementado | Fondo `InputBrush`, texto y cursor (`CaretBrush`) en `TextBrush` |
 
-### Estados de un botón (propuesta)
+### Estados de un botón
 
-| Estado | Fondo | Texto |
+| Estado | Cómo se ve | Estado de implementación |
 |---|---|---|
-| Normal | `ButtonBrush` | `TextBrush` |
-| Hover | `ButtonHoverBrush` | `TextBrush` |
-| Presionado | _pendiente_ | `TextBrush` |
-| Activo (solo menú) | `ButtonBrush` + indicador `AccentBrush` | `TextBrush` |
-| Deshabilitado | _pendiente_ | `SecondaryTextBrush` |
+| Normal | Fondo `ButtonColor`, texto `TextBrush` | implementado |
+| Hover | El fondo pasa a `ButtonHoverColor` con una transición de 150 ms, y vuelve igual al salir | implementado |
+| Presionado | El botón se achica a 0.97 desde el centro, sin cambiar el color | implementado |
+| Activo (solo menú) | `ButtonColor` + indicador `AccentBrush` | pendiente |
+| Deshabilitado | Opacidad 0.5 y texto `SecondaryTextBrush` | implementado |
 
-Transición entre estados: _pendiente_ (propuesta: 150 ms).
+Decisiones:
+- **El presionado no cambia de color**, porque una segunda animación de color se pelearía con la del hover: al soltar el clic con el mouse encima, el botón volvería al color normal. La escala da la sensación de "hundirse" sin ese conflicto.
+- **El deshabilitado se atenúa a propósito.** El texto queda con un contraste de unos 2.4:1. Las pautas de accesibilidad (WCAG) no exigen contraste mínimo en controles inactivos: verse apagado es justamente cómo se comunica que no se pueden usar.
 
 ---
 
 ## 7. Íconos
 
-- Fuente: _pendiente_ (propuesta: `Segoe Fluent Icons`).
+- **Íconos propios, dibujados a mano.** No se usan fuentes ni paquetes de íconos de terceros. Estilo por definir (pixel art o tradicional).
+- Formato: vectorial (`Path` con `Geometry`), para que se vean nítidos a cualquier tamaño y se puedan pintar con los brushes de la paleta. Los sprites pixel art del asistente son una excepción.
+- Archivo previsto: `Resources/Styles/Icons.xaml`, un recurso `Geometry` por ícono (`HomeIcon`, `SettingsIcon`...).
+- Reglas para que formen un set: la misma cuadrícula para todos (propuesta: 24×24); un solo estilo (solo trazo o solo relleno); si es trazo, el mismo grosor y los mismos extremos en todos.
+- Primeros íconos necesarios: Inicio, Configuración, Acerca de, Asistente y la flecha de plegar el menú.
 - Color: `TextBrush` normal, `AccentBrush` cuando el elemento está activo.
-- Preferir iconos vectoriales o fuentes de iconos para la interfaz; los sprites pixel art del asistente son una excepción.
 
 ---
 
@@ -167,3 +181,4 @@ Transición entre estados: _pendiente_ (propuesta: 150 ms).
 | 2026-12-10 | Revisión de contraste, estados actuales y propuestas de diseño |
 | 2026-12-12 | Nombres de botones actualizados, `ColorTextBox` → `InputBrush`, estilo `TextBoxStyle`, alineación fuera de los estilos de texto |
 | 2026-12-15 | Nombres de recursos, estilos, Views y métodos pasados a inglés |
+| 2026-12-16 | Plantilla de botón: esquinas, hover animado, presionado con escala y deshabilitado. Recursos de tipo `Color`. Íconos propios en vez de Segoe Fluent Icons |

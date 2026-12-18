@@ -1,8 +1,5 @@
 ﻿using AdornoHub.Data;
 using AdornoHub.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AdornoHub.Services
 {

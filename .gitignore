@@ -32,3 +32,6 @@ packages/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Arte propio (logo, personaje del asistente, etc.): solo en el PC, no se sube al repo
+Assets/Art/

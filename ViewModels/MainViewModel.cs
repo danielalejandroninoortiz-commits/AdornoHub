@@ -19,9 +19,9 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
-        
+
         public ICommand NavigateCommand { get; }
-        public MainViewModel()  
+        public MainViewModel()
         {
             _assistantViewModel = new AssistantViewModel();
             _currentViewModel = new TestViewModel();
@@ -44,6 +44,9 @@ namespace AdornoHub.ViewModels
                         break;
                     case "About":
                         CurrentViewModel = new AboutViewModel();
+                        break;
+                    case "Projects":
+                        CurrentViewModel = new ProjectViewModel();
                         break;
                     default:
                         throw new ArgumentException($"ViewModel no encontrado: {viewModelName}");

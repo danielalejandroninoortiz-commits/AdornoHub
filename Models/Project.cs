@@ -9,16 +9,13 @@
             get => _name;
             set
             {
-                _name = value ?? throw new ArgumentNullException(nameof(value), "El nombre no puede ser nulo");
-                if (string.IsNullOrWhiteSpace(_name))
+                // Primero se valida el valor que llega; _name solo cambia si es válido
+                if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("El nombre no puede estar vacío", nameof(value));
                 }
-                _name = _name.Trim();
-
+                _name = value.Trim();
             }
-
-
         }
 
         private string _description = string.Empty;

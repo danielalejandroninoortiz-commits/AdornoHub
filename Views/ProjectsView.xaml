@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:AdornoHub.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="Página de Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    <Grid Margin="24">
+        <TextBlock Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
     </Grid>
 </UserControl>

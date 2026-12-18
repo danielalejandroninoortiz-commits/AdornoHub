@@ -20,7 +20,7 @@
         <DataTemplate DataType="{x:Type vm:AboutViewModel}">
             <views:AboutView />
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:ProjectViewModel}">
+        <DataTemplate DataType="{x:Type vm:ProjectsViewModel}">
             <views:ProjectsView />
         </DataTemplate>
     </Window.Resources>

@@ -46,7 +46,7 @@ namespace AdornoHub.ViewModels
                         CurrentViewModel = new AboutViewModel();
                         break;
                     case "Projects":
-                        CurrentViewModel = new ProjectViewModel();
+                        CurrentViewModel = new ProjectsViewModel();
                         break;
                     default:
                         throw new ArgumentException($"ViewModel no encontrado: {viewModelName}");

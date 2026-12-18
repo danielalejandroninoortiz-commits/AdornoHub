@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System.IO;
 namespace AdornoHub.Data
 {
@@ -15,12 +12,12 @@ namespace AdornoHub.Data
             Directory.CreateDirectory(folder);
             string fullPath = Path.Combine(folder, "adornohub.db");
             optionsBuilder.UseSqlite($"Data Source={fullPath}");
-           
+
         }
 
-       
-            
-        
+
+
+
 
     }
 }

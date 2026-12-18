@@ -10,4 +10,5 @@
     <SolidColorBrush x:Key="SecondaryTextBrush" Color="#9AA0B5"/>
     <SolidColorBrush x:Key="InputBrush" Color="#181824"/>
     <SolidColorBrush x:Key="ButtonHoverBrush" Color="{StaticResource ButtonHoverColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#8B7CF6"/>
 </ResourceDictionary>

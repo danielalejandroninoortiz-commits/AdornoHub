@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AdornoHub.Models
+﻿namespace AdornoHub.Models
 {
     class Project
     {
@@ -11,9 +7,20 @@ namespace AdornoHub.Models
         public string Name
         {
             get => _name;
-            set => _name = value ?? throw new ArgumentNullException(nameof(value), "El nombre no puede ser nulo");
+            set
+            {
+                _name = value ?? throw new ArgumentNullException(nameof(value), "El nombre no puede ser nulo");
+                if (string.IsNullOrWhiteSpace(_name))
+                {
+                    throw new ArgumentException("El nombre no puede estar vacío", nameof(value));
+                }
+                _name = _name.Trim();
+
+            }
+
 
         }
+
         private string _description = string.Empty;
         public string Description
         {
@@ -23,19 +30,10 @@ namespace AdornoHub.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? TargetDate { get; set; }
         public ProjectStatus Status { get; set; } = ProjectStatus.Pending;
+        public ProjectPriority Priority { get; set; } = ProjectPriority.Medium;
 
-        public enum Priority
-        {
-            Low,
-            Medium,
-            High
-        }
-        public enum ProjectStatus
-        {
-            Pending,
-            InProgress,
-            Completed,
-            Archived
-        }
     }
+
+
+
 }

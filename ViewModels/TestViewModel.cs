@@ -4,7 +4,7 @@ namespace AdornoHub.ViewModels
 {
     internal class TestViewModel : ViewModelBase
     {
-       
+
         private int _counter;
         public int Counter
         {
@@ -31,7 +31,7 @@ namespace AdornoHub.ViewModels
         {
             return _counter < 5;
         }
-        
-       
+
+
     }
 }

@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace AdornoHub.Models
+﻿namespace AdornoHub.Models
 {
-    class ProjectStatus
+    enum ProjectStatus
     {
+        Pending = 0,
+        InProgress = 1,
+        Completed = 2,
+        Archived = 3
     }
 }

@@ -45,9 +45,9 @@
                 </Button>
                 <StackPanel x:Name="MenuOptionsPanel">
                     <RadioButton Content="Inicio" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="True" />
+                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects"  />
                     <RadioButton Content="Configuración" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Settings"  />
                     <RadioButton Content="Acerca de" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="About"  />
-                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects"  />
                 </StackPanel>
             </StackPanel>
         </Border>

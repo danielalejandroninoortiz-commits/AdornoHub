@@ -9,8 +9,8 @@
     <Grid Margin="24">
         <StackPanel>
             <TextBlock Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBlock Text="{Binding Projects.Count}" HorizontalAlignment="Right" VerticalAlignment="Top" Style="{StaticResource TitleTextStyle}"/>
-            <ItemsControl ItemsSource="{Binding Projects}" Margin="0,40,0,0">
+            <TextBlock Text="{Binding Projects.Count, StringFormat={}{0} proyectos}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
+            <ItemsControl ItemsSource="{Binding Projects}" Margin="0,24,0,0">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="2" />
@@ -18,12 +18,13 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Azure" CornerRadius="8" Padding="16" Margin="0,0,0,8">
+                        <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,0,16,16">
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" Style="{StaticResource TitleTextStyle}"/>
-                                <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" />
-                                <TextBlock Text="{Binding Status}" Style="{StaticResource NoteTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" />
-                                <TextBlock Text="{Binding CreatedAt}" Style="{StaticResource NoteTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" />
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource SubtitleTextStyle}"/>
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,8,0,12" />
+                                <TextBlock Text="{Binding Status, StringFormat='Estado: {0}'}" Style="{StaticResource NoteTextStyle}" />
+                                <TextBlock Text="{Binding Priority, StringFormat='Prioridad: {0}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
+                                <TextBlock Text="{Binding CreatedAt}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>

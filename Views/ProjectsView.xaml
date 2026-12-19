@@ -7,10 +7,29 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid Margin="24">
-        <StackPanel>
-            <TextBlock Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBlock Text="{Binding Projects.Count, StringFormat={}{0} proyectos}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
-            <ItemsControl ItemsSource="{Binding Projects}" Margin="0,24,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <TextBlock Grid.Row="1" Text="{Binding Projects.Count, StringFormat={}{0} proyectos}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
+
+        <Border Grid.Row="2" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,24,0,0">
+            <StackPanel>
+                <TextBlock Text="Nuevo Proyecto" Style="{StaticResource SubtitleTextStyle}"/>
+                <TextBlock Text="Nombre" Style="{StaticResource NoteTextStyle}" Margin="0,16,0,0"/>
+                <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectName, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Descripción (opcional)" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
+                <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectDescription, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
+                <Button Content="Crear Proyecto" Style="{StaticResource BaseButtonStyle}" Command="{Binding CreateProjectCommand}" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,24,0,0">
+            <ItemsControl ItemsSource="{Binding Projects}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="2" />
@@ -24,13 +43,12 @@
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,8,0,12" />
                                 <TextBlock Text="{Binding Status, StringFormat='Estado: {0}'}" Style="{StaticResource NoteTextStyle}" />
                                 <TextBlock Text="{Binding Priority, StringFormat='Prioridad: {0}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
-                                <TextBlock Text="{Binding CreatedAt}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
+                                <TextBlock Text="{Binding CreatedAtLocal, StringFormat='Creado: {0:dd MMM yyyy HH:mm}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </StackPanel>
-       
+        </ScrollViewer>
     </Grid>
 </UserControl>

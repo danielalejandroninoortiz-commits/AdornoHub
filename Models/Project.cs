@@ -1,4 +1,6 @@
-﻿namespace AdornoHub.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace AdornoHub.Models
 {
     class Project
     {
@@ -24,6 +26,9 @@
             get => _description;
             set => _description = value ?? throw new ArgumentNullException(nameof(value), "La descripción no puede ser nula");
         }
+
+        [NotMapped]
+        public DateTime CreatedAtLocal { get => CreatedAt.ToLocalTime(); }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? TargetDate { get; set; }
         public ProjectStatus Status { get; set; } = ProjectStatus.Pending;

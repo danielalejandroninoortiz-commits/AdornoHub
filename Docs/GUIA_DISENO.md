@@ -245,11 +245,25 @@ Decisiones:
 
 - **Íconos propios, dibujados a mano.** No se usan fuentes ni paquetes de íconos de terceros. Estilo por definir (pixel art o tradicional).
 - Formato: vectorial (`Path` con `Geometry`), para que se vean nítidos a cualquier tamaño y se puedan pintar con los brushes de la paleta. Los sprites pixel art del asistente son una excepción.
-- Archivo previsto: `Resources/Styles/Icons.xaml`, un recurso `Geometry` por ícono (`HomeIcon`, `SettingsIcon`...).
+- Archivo: `Resources/Styles/Icons.xaml`, un recurso `Geometry` por ícono.
 - Reglas para que formen un set: la misma cuadrícula para todos (propuesta: 24×24); un solo estilo (solo trazo o solo relleno); si es trazo, el mismo grosor y los mismos extremos en todos.
-- Mientras no existan, en los mockups se marca su lugar con un cuadro punteado de 16×16. En la app, el lugar del ícono se deja preparado en la plantilla.
-- Primeros íconos genéricos necesarios: Inicio, Proyectos, Asistente, Configuración (tuerca o llave), Acerca de, la flecha de plegar el menú, "+" (crear) y "⋯" (más opciones).
+- **Set genérico provisional** (implementado), hasta que existan los dibujados a mano. Se ven en la página "Íconos" del mockup: https://claude.ai/artifact/9wry8YF59K3Ke3bep28JFU
+
+| Recurso | Ícono | Uso |
+|---|---|---|
+| `HomeIcon` | Casa | Inicio |
+| `ProjectsIcon` | Carpeta | Proyectos |
+| `AssistantIcon` | Globo de chat | Asistente |
+| `SettingsIcon` | Engranaje | Configuración |
+| `AboutIcon` | "i" en un círculo | Acerca de |
+| `CollapseIcon` | Flecha a la izquierda | Plegar el menú |
+| `AddIcon` | + | Crear (Nuevo proyecto...) |
+| `MoreIcon` | ⋯ | Más opciones de una tarjeta |
+
+- **Cómo dibujarlos:** un `Path` con `Data` = el recurso, `Stroke`, `StrokeThickness` 2 y extremos y uniones redondeados (`StrokeStartLineCap`, `StrokeEndLineCap` y `StrokeLineJoin` en `Round`), dentro de un `Canvas` de 24×24, dentro de un `Viewbox` del tamaño final (16 en el menú).
+- **Por qué el `Canvas` de 24×24:** si se usa `Stretch` en el `Path` directamente, WPF estira cada ícono según su propio contorno, y los íconos chicos (como el +) se verían más grandes que los anchos (como la casa). El `Canvas` mantiene la misma cuadrícula para todos.
 - Junto al texto, 16×16 con 12 de separación. Con el menú plegado, solos.
+- Para reemplazar un ícono por uno propio, basta con cambiar el trazo de su `Geometry` en `Icons.xaml`: todo lo que lo usa se actualiza.
 - Color: `TextBrush` normal, `AccentBrush` cuando el elemento está activo.
 
 ---
@@ -300,3 +314,4 @@ Con estos se revisa cada pantalla antes de darla por buena. El número es el que
 | 2026-12-15 | Nombres de recursos, estilos, Views y métodos pasados a inglés |
 | 2026-12-16 | Plantilla de botón: esquinas, hover animado, presionado con escala y deshabilitado. Recursos de tipo `Color`. Íconos propios en vez de Segoe Fluent Icons |
 | 2026-12-20 | Estructura de la Propuesta C: ventana de 2 columnas, panel de herramientas dentro de cada sección, estructura común de las secciones, menú con ícono + texto. Colores propuestos de estado, prioridad y tarjetas. Componentes propuestos. Principios de UX y reglas de textos. `AccentBrush` pasa a "en uso" |
+| 2026-12-20 | Set de íconos genéricos provisional en `Icons.xaml`, y cómo dibujarlos |

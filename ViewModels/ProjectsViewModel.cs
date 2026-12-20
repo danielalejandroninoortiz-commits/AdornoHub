@@ -21,7 +21,7 @@ namespace AdornoHub.ViewModels
 
             }
         }
-        public bool HasError => !String.IsNullOrEmpty(ErrorMessage);
+        public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
 
         private string _newProjectName = string.Empty;
         public string NewProjectName
@@ -61,20 +61,14 @@ namespace AdornoHub.ViewModels
             Projects = new ObservableCollection<Project>();
             try
             {
-                var ProjectsInBD = _projectService.GetAllProjects();
-                if (ProjectsInBD == null)
-                {
-                    throw new InvalidOperationException("No se pudo obtener la lista de proyectos");
-                }
-
-                foreach (var project in ProjectsInBD)
+                foreach (var project in _projectService.GetAllProjects())
                 {
                     Projects.Add(project);
                 }
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Error al cargar proyectos {ex.Message}";
+                ErrorMessage = $"No se pudieron cargar los proyectos: {ex.Message}";
             }
 
 

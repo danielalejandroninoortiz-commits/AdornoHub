@@ -21,6 +21,7 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `SecondaryTextBrush` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
 | `InputBrush` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
 | `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima (disponible; la plantilla de botón usa `ButtonHoverColor`) |
+| `AccentBrush` | `#8B7CF6` | Elemento activo: la barrita de la sección seleccionada en el menú, foco, bordes de la acción principal |
 
 ### Recursos de tipo `Color`
 
@@ -33,11 +34,37 @@ Las animaciones no pueden animar un `SolidColorBrush` de un recurso, porque WPF 
 
 Orden en `Colors.xaml`: primero los `Color`, después los `Brush` que los usan.
 
-### Colores propuestos (pendientes de decidir)
+### Colores propuestos (pendientes de implementar)
+
+Vienen de la Propuesta C del mockup. Todos tienen contraste de 4.5:1 o más sobre los fondos donde se usan.
+
+**Superficies**
 
 | Recurso | Hex | Uso |
 |---|---|---|
-| `AccentBrush` | `#8B7CF6` | Elemento activo: sección seleccionada del menú, foco, íconos destacados |
+| `CardHoverBrush` | `#232334` | Fondo de una tarjeta con el mouse encima |
+| `BorderBrush` | `#2D2D3F` | Borde de campos de texto, chips sin seleccionar y la línea que separa bloques en un panel |
+| `CardHoverBorderBrush` | `#3A3A52` | Borde de una tarjeta con el mouse encima |
+| `PillBrush` | `#262636` | Fondo de la pastilla de estado |
+| `IndicatorOffBrush` | `#3A3A4E` | Barritas apagadas del indicador de prioridad |
+
+**Estado de un proyecto** (texto de la pastilla)
+
+| Recurso | Hex | Estado | Contraste sobre `PillBrush` |
+|---|---|---|---|
+| `StatusPendingBrush` | `#9AA0B5` | Pendiente (y Archivado) | 5.71 |
+| `StatusInProgressBrush` | `#A99CF8` | En progreso | 6.23 |
+| `StatusCompletedBrush` | `#7FD1A8` | Completado | 8.20 |
+
+**Prioridad** (texto y barritas)
+
+| Recurso | Hex | Prioridad | Barritas encendidas | Contraste sobre `PanelBrush` |
+|---|---|---|---|---|
+| `PriorityLowBrush` | `#9AA0B5` | Baja | 1 de 3 | 6.31 |
+| `PriorityMediumBrush` | `#E8B86B` | Media | 2 de 3 | 8.99 |
+| `PriorityHighBrush` | `#F09A8C` | Alta | 3 de 3 | 7.59 |
+
+La prioridad nunca se comunica solo con color: también con la cantidad de barritas y con la palabra. Así se entiende aunque no se distingan los colores.
 
 ### Reglas de uso
 
@@ -97,23 +124,66 @@ Regla: márgenes y padding en múltiplos de 4. Los `Padding` de los botones ya l
 | Elemento | `CornerRadius` | Estado |
 |---|---|---|
 | Botones | 6 | implementado (en la plantilla de `BaseButtonStyle`) |
-| Tarjetas y paneles flotantes | 8 | pendiente |
+| Tarjetas, avisos y paneles flotantes | 8 | implementado en las tarjetas de `ProjectsView` (local; falta pasarlo a un estilo) |
+| Campos de texto, controles segmentados | 6 | propuesto |
+| Chips de filtro y pastillas de estado | completamente redondeados (la mitad de su alto) | propuesto |
 
 ---
 
-## 5. Layout de la ventana principal
+## 5. Estructura de la ventana y de las secciones
 
-| Zona | Ancho | Fondo | Contenido |
-|---|---|---|---|
-| Menú izquierdo | 240 abierto / 45 plegado | `PanelBrush` | Navegación entre secciones |
-| Contenido central | `*` | `BackgroundBrush` | La View de la sección activa (`ContentControl`) |
-| Panel derecho | 260 | `PanelBrush` | _pendiente de definir_ |
+Decidida a partir del mockup de estructura (Propuesta C): https://claude.ai/artifact/9wry8YF59K3Ke3bep28JFU
 
-Menú izquierdo (distribución futura):
-- Arriba: Inicio, Proyectos, Tareas, Recordatorios, Apuntes, Ideas, Asistente.
-- Abajo del todo: Configuración, Acerca de.
-- Texto alineado a la izquierda, con ícono.
-- Colapsado: solo íconos (pendiente; actualmente se ocultan las opciones).
+### Ventana
+
+| Zona | Ancho | Fondo | Contenido | Estado |
+|---|---|---|---|---|
+| Menú izquierdo | 220 abierto / solo íconos plegado | `PanelBrush` | Navegación entre secciones | implementado a 240; falta ajustar |
+| Contenido | `*` | `BackgroundBrush` | La View de la sección activa (`ContentControl`) | implementado |
+
+- `MainWindow` tiene **solo 2 columnas**. El panel derecho fijo de 260 se elimina: ahora cada sección trae el suyo (ver "Panel de herramientas").
+- Tamaño mínimo de la ventana: _pendiente_. Hace falta para que el contenido no se aplaste con el menú y el panel de herramientas abiertos.
+- Barra de título oscura (`WindowChrome`): _pendiente_.
+
+### Menú izquierdo
+
+- **Arriba:** el nombre "Adorno Hub" (16, SemiBold) y, a su derecha, el botón de plegar el menú.
+- **Grupo principal** (contenido de la app): Inicio, Proyectos, Asistente y, a futuro, Tareas, Recordatorios, Apuntes e Ideas. Botones de 40 de alto, 8 entre ellos, con ícono + texto (14). La sección activa lleva la barrita de `AccentBrush` y el texto en SemiBold.
+- **Abajo del todo** (de la app, no contenido): Configuración y Acerca de. Sin fondo, texto `SecondaryTextBrush`, 36 de alto, con ícono + texto.
+- **Plegado:** solo los íconos, sin texto. Hasta que existan los íconos, el menú plegado no se usa.
+
+### Estructura de una sección
+
+Todas las secciones se arman igual, para que al cambiar de una a otra nada salte de lugar (principio 4, consistencia):
+
+| Parte | Cómo |
+|---|---|
+| Margen del contenido | 24 por todos los lados |
+| Título | `TitleTextStyle`, arriba a la izquierda. Nunca centrado en medio de la pantalla |
+| Subtítulo | `NoteTextStyle`, 4 debajo del título: un dato útil ("4 proyectos · los más nuevos primero") |
+| Aviso de error | Debajo del subtítulo, solo cuando hay un error |
+| Contenido | 24 debajo de lo anterior. Si puede crecer, va en un `ScrollViewer` que ocupa el resto del alto |
+
+### Panel de herramientas
+
+A la derecha del contenido, **dentro de cada View** (una segunda columna de su `Grid`), no en `MainWindow`. Así cada sección decide si lo tiene y qué pone.
+
+- Ancho 280, fondo `PanelBrush`, padding 24 arriba y abajo y 20 a los lados, 24 entre bloques.
+- **Orden, de arriba abajo:**
+  1. La acción principal de la sección, destacada (`PrimaryButtonStyle`): "Nuevo proyecto", "Nueva tarea"...
+  2. Controles para cambiar lo que se ve: ordenar, filtrar.
+  3. Al final, separado por una línea de `BorderBrush`, información de resumen.
+- **Al crear o editar**, el panel se reemplaza por el formulario, con "Cancelar" y la acción de confirmar. Al terminar o cancelar, vuelve a las herramientas.
+- **Una sección sin nada útil para el panel no lo tiene.** Un panel vacío es peor que no tenerlo (principio 8).
+
+Contenido previsto por sección:
+
+| Sección | Panel |
+|---|---|
+| Proyectos | Nuevo proyecto, ordenar (Recientes, Nombre, Prioridad), filtrar por estado, resumen por estado |
+| Inicio | Estadísticas y accesos rápidos |
+| Asistente | Sugerencias y textos predefinidos para empezar una conversación |
+| Configuración, Acerca de | Sin panel |
 
 ---
 
@@ -125,8 +195,9 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 |---|---|---|---|
 | `BaseButtonStyle` | — | implementado | Plantilla propia (`ControlTemplate`): esquinas de 6, `Padding` 12 y estados animados. Todos los botones la heredan |
 | `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado de 40×40 para plegar y desplegar el menú. `Padding` 8, para que la flecha quepa |
-| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú izquierdo, con el texto alineado a la izquierda. Pendiente: estado activo |
-| `PanelButtonStyle` | `BaseButtonStyle` | pendiente | Acciones del panel derecho. Texto centrado |
+| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú (`RadioButton`, `GroupName` "MainMenu"), con el texto a la izquierda y la barrita de `AccentBrush` en la sección activa. Pendiente: ícono |
+| `PrimaryButtonStyle` | `BaseButtonStyle` | propuesto | La acción principal de una sección o un formulario: borde de 1 en `AccentBrush` y texto SemiBold. Una sola por pantalla |
+| `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias (Cancelar) y Configuración/Acerca de: sin fondo; el hover sí lo muestra |
 
 ### Campos de texto
 
@@ -134,7 +205,25 @@ Archivo: `Resources/Styles/Input.xaml`
 
 | Estilo | Estado | Descripción |
 |---|---|---|
-| `TextBoxStyle` | implementado | Fondo `InputBrush`, texto y cursor (`CaretBrush`) en `TextBrush` |
+| `TextBoxStyle` | implementado | Fondo `InputBrush`, texto y cursor (`CaretBrush`) en `TextBrush`. Propuesto: 40 de alto, esquinas de 6, borde de 1 en `BorderBrush` y en `AccentBrush` con el foco |
+
+### Formularios
+
+- Etiqueta encima del campo: 12, SemiBold, `SecondaryTextBrush`. **4** entre la etiqueta y su campo; **16** entre un campo y la etiqueta del siguiente (principio 2, proximidad).
+- Lo opcional se marca en la etiqueta: "Descripción (opcional)".
+- Si el botón de confirmar está desactivado, un texto debajo explica por qué ("Escribe un nombre para poder crearlo") (principio 7).
+- Botones al final, alineados a la derecha: primero "Cancelar" (`GhostButtonStyle`) y después la acción (`PrimaryButtonStyle`).
+- Todo el formulario alineado a la izquierda, botones incluidos dentro de su fila (principio 3).
+
+### Otros componentes propuestos
+
+| Componente | Descripción |
+|---|---|
+| Tarjeta de proyecto | Fondo `PanelBrush`, esquinas de 8, padding 16, 16 entre tarjetas, grilla de 2 columnas. Arriba: nombre (`SubtitleTextStyle`) y botón ⋯ de 28×28 (editar, borrar). Al medio: descripción (`BodyTextStyle`, gris). Abajo: pastilla de estado, indicador de prioridad y fecha a la derecha (`NoteTextStyle`). Hover: fondo `CardHoverBrush` y borde `CardHoverBorderBrush` |
+| Pastilla de estado | Texto 12 SemiBold con el color del estado, fondo `PillBrush`, padding 4×10 |
+| Indicador de prioridad | Tres barritas de 3 de ancho y 5, 8 y 12 de alto, más la palabra |
+| Control segmentado | Para elegir una opción entre pocas (Ordenar por, Prioridad). Fondo `InputBrush`, padding 4; la opción elegida con fondo `ButtonBrush` y texto blanco SemiBold |
+| Chip de filtro | Botón redondeado de 28 de alto. Activo: borde `AccentBrush`, fondo `ButtonBrush`. Inactivo: borde `BorderBrush`, sin fondo |
 
 ### Estados de un botón
 
@@ -158,12 +247,40 @@ Decisiones:
 - Formato: vectorial (`Path` con `Geometry`), para que se vean nítidos a cualquier tamaño y se puedan pintar con los brushes de la paleta. Los sprites pixel art del asistente son una excepción.
 - Archivo previsto: `Resources/Styles/Icons.xaml`, un recurso `Geometry` por ícono (`HomeIcon`, `SettingsIcon`...).
 - Reglas para que formen un set: la misma cuadrícula para todos (propuesta: 24×24); un solo estilo (solo trazo o solo relleno); si es trazo, el mismo grosor y los mismos extremos en todos.
-- Primeros íconos necesarios: Inicio, Configuración, Acerca de, Asistente y la flecha de plegar el menú.
+- Mientras no existan, en los mockups se marca su lugar con un cuadro punteado de 16×16. En la app, el lugar del ícono se deja preparado en la plantilla.
+- Primeros íconos genéricos necesarios: Inicio, Proyectos, Asistente, Configuración (tuerca o llave), Acerca de, la flecha de plegar el menú, "+" (crear) y "⋯" (más opciones).
+- Junto al texto, 16×16 con 12 de separación. Con el menú plegado, solos.
 - Color: `TextBrush` normal, `AccentBrush` cuando el elemento está activo.
 
 ---
 
-## 8. Convenciones de nombres
+## 8. Principios de UX
+
+Con estos se revisa cada pantalla antes de darla por buena. El número es el que se usa en los mockups.
+
+| # | Principio | Pregunta para revisar |
+|---|---|---|
+| 1 | Jerarquía visual | ¿Lo más importante es lo que más se nota? (entrecerrar los ojos) |
+| 2 | Proximidad | ¿Lo que va junto está más cerca entre sí que de lo demás? |
+| 3 | Alineación | ¿Todo se alinea con algo? ¿Hay pocas líneas de alineación? |
+| 4 | Consistencia | ¿Se ve y funciona igual que en las otras secciones? |
+| 5 | Respuesta | ¿Cada acción tiene una reacción visible? |
+| 6 | Que se note qué se puede tocar | ¿Lo clickeable lo parece, y lo que no, no? |
+| 7 | Prevenir errores y dejar corregirlos | ¿Se explica por qué algo está desactivado? ¿Se puede editar, borrar o cancelar? |
+| 8 | Mostrar solo lo necesario | ¿Lo que se usa de vez en cuando está escondido hasta que se pide? |
+| 9 | Todos los estados | ¿Está diseñado cómo se ve vacío, cargando, con error y con datos? |
+| 10 | Contraste y legibilidad | ¿Todo el texto tiene 4.5:1 o más? |
+
+### Textos
+
+- Todo lo que ve el usuario va en español, incluidos los valores de los enums (con converters).
+- Títulos y botones con mayúscula solo en la primera palabra: "Nuevo proyecto", "Crear proyecto".
+- Singular y plural correctos: "1 proyecto", "2 proyectos".
+- Nunca mostrar textos para el programador ("Aquí puedes agregar contenido...").
+
+---
+
+## 9. Convenciones de nombres
 
 - El código, los nombres de archivos y los `x:Key` van en inglés. Los textos que ve el usuario y los comentarios pueden ir en español.
 - Colores: función + `Brush` (`BackgroundBrush`, `SecondaryTextBrush`). Se llaman `Brush` porque son `SolidColorBrush`; el nombre `Color` queda libre para recursos de tipo `Color` (por ejemplo, para animaciones).
@@ -182,3 +299,4 @@ Decisiones:
 | 2026-12-12 | Nombres de botones actualizados, `ColorTextBox` → `InputBrush`, estilo `TextBoxStyle`, alineación fuera de los estilos de texto |
 | 2026-12-15 | Nombres de recursos, estilos, Views y métodos pasados a inglés |
 | 2026-12-16 | Plantilla de botón: esquinas, hover animado, presionado con escala y deshabilitado. Recursos de tipo `Color`. Íconos propios en vez de Segoe Fluent Icons |
+| 2026-12-20 | Estructura de la Propuesta C: ventana de 2 columnas, panel de herramientas dentro de cada sección, estructura común de las secciones, menú con ícono + texto. Colores propuestos de estado, prioridad y tarjetas. Componentes propuestos. Principios de UX y reglas de textos. `AccentBrush` pasa a "en uso" |

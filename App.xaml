@@ -11,6 +11,7 @@
                 <ResourceDictionary Source="Resources/Styles/Typography.xaml"/>
                 <ResourceDictionary Source="Resources/Styles/Buttons.xaml"/>
                 <ResourceDictionary Source="Resources/Styles/Input.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Icons.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <converters:ProjectStatusToTextConverter x:Key="StatusToText"/>
             <converters:ProjectPriorityToTextConverter x:Key="PriorityToText"/>

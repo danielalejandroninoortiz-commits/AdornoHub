@@ -15,6 +15,7 @@
             <converters:ProjectStatusToTextConverter x:Key="StatusToText"/>
             <converters:ProjectPriorityToTextConverter x:Key="PriorityToText"/>
             <converters:ProjectCountToTextConverter x:Key="CountToText"/>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

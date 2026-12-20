@@ -16,6 +16,9 @@
 
         <TextBlock Grid.Row="0" Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <TextBlock Grid.Row="1" Text="{Binding Projects.Count, Converter={StaticResource CountToText}}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
+        <Border Background="{StaticResource ButtonBrush}" CornerRadius="6" Padding="12">
+            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource BodyTextStyle}" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}"/>
+        </Border>
 
         <Border Grid.Row="2" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,24,0,0">
             <StackPanel>

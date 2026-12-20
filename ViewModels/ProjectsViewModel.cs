@@ -6,6 +6,23 @@ namespace AdornoHub.ViewModels
 {
     internal class ProjectsViewModel : ViewModelBase
     {
+        private string _errorMessage = string.Empty;
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set
+            {
+                if (_errorMessage != value)
+                {
+                    _errorMessage = value;
+                    OnPropertyChanged(nameof(ErrorMessage));
+                    OnPropertyChanged(nameof(HasError));
+                }
+
+            }
+        }
+        public bool HasError => !String.IsNullOrEmpty(ErrorMessage);
+
         private string _newProjectName = string.Empty;
         public string NewProjectName
         {
@@ -32,14 +49,35 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
+
         private readonly ProjectService _projectService;
         public ICommand CreateProjectCommand { get; }
+
 
         public ProjectsViewModel()
         {
 
             _projectService = new ProjectService();
-            Projects = new ObservableCollection<Project>(_projectService.GetAllProjects());
+            Projects = new ObservableCollection<Project>();
+            try
+            {
+                var ProjectsInBD = _projectService.GetAllProjects();
+                if (ProjectsInBD == null)
+                {
+                    throw new InvalidOperationException("No se pudo obtener la lista de proyectos");
+                }
+
+                foreach (var project in ProjectsInBD)
+                {
+                    Projects.Add(project);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Error al cargar proyectos {ex.Message}";
+            }
+
+
             CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
 
         }

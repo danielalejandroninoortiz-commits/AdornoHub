@@ -11,16 +11,17 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <TextBlock Grid.Row="1" Text="{Binding Projects.Count, Converter={StaticResource CountToText}}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
-        <Border Background="{StaticResource ButtonBrush}" CornerRadius="6" Padding="12">
-            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource BodyTextStyle}" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}"/>
+        <Border Grid.Row="2" Background="{StaticResource ButtonBrush}" CornerRadius="6" Padding="12" Margin="0,16,0,0" Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource BodyTextStyle}"/>
         </Border>
 
-        <Border Grid.Row="2" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,24,0,0">
+        <Border Grid.Row="3" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,24,0,0">
             <StackPanel>
                 <TextBlock Text="Nuevo Proyecto" Style="{StaticResource SubtitleTextStyle}"/>
                 <TextBlock Text="Nombre" Style="{StaticResource NoteTextStyle}" Margin="0,16,0,0"/>
@@ -31,7 +32,7 @@
             </StackPanel>
         </Border>
 
-        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,24,0,0">
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" Margin="0,24,0,0">
             <ItemsControl ItemsSource="{Binding Projects}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>

@@ -1,6 +1,7 @@
 ﻿<Application x:Class="AdornoHub.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:AdornoHub.Converters"
              xmlns:local="clr-namespace:AdornoHub"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
@@ -11,6 +12,9 @@
                 <ResourceDictionary Source="Resources/Styles/Buttons.xaml"/>
                 <ResourceDictionary Source="Resources/Styles/Input.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <converters:ProjectStatusToTextConverter x:Key="StatusToText"/>
+            <converters:ProjectPriorityToTextConverter x:Key="PriorityToText"/>
+            <converters:ProjectCountToTextConverter x:Key="CountToText"/>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

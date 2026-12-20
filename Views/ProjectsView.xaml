@@ -15,7 +15,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Proyectos" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <TextBlock Grid.Row="1" Text="{Binding Projects.Count, StringFormat={}{0} proyectos}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
+        <TextBlock Grid.Row="1" Text="{Binding Projects.Count, Converter={StaticResource CountToText}}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
 
         <Border Grid.Row="2" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,24,0,0">
             <StackPanel>
@@ -41,8 +41,8 @@
                             <StackPanel>
                                 <TextBlock Text="{Binding Name}" Style="{StaticResource SubtitleTextStyle}"/>
                                 <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,8,0,12" />
-                                <TextBlock Text="{Binding Status, StringFormat='Estado: {0}'}" Style="{StaticResource NoteTextStyle}" />
-                                <TextBlock Text="{Binding Priority, StringFormat='Prioridad: {0}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
+                                <TextBlock Text="{Binding Status, StringFormat='Estado: {0}', Converter={StaticResource StatusToText}}" Style="{StaticResource NoteTextStyle}" />
+                                <TextBlock Text="{Binding Priority, StringFormat='Prioridad: {0}', Converter={StaticResource PriorityToText}}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
                                 <TextBlock Text="{Binding CreatedAtLocal, StringFormat='Creado: {0:dd MMM yyyy HH:mm}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" />
                             </StackPanel>
                         </Border>

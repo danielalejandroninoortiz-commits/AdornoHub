@@ -11,7 +11,7 @@
                           StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                 </Canvas>
             </Viewbox>
-            <TextBlock x:Name="ContentLabel" Text="{Binding}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ContentLabel" Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center"/>
         </StackPanel>
         <DataTemplate.Triggers>
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" Value="{x:Null}">
@@ -40,7 +40,7 @@
                     </Path>
                 </Canvas>
             </Viewbox>
-            <TextBlock Text="{Binding}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type RadioButton}}}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center"/>
         </StackPanel>
     </DataTemplate>
 
@@ -97,9 +97,11 @@
     </Style>
     <Style x:Key="CollapseButtonStyle" TargetType="Button"
          BasedOn="{StaticResource BaseButtonStyle}">
-        <Setter Property="Width" Value="40" />
-        <Setter Property="Margin" Value="0,5,0,5" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="8" />
+        <Setter Property="Background" Value="{StaticResource GhostBrush}" />
         <Setter Property="ContentTemplate" Value="{x:Null}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -108,6 +110,7 @@
                 BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="ContentTemplate" Value="{StaticResource MenuButtonContentTemplate}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Margin" Value="12,4,12,4" />
         <Setter Property="GroupName" Value="MainMenu" />
         <Setter Property="BorderThickness" Value="4,0,0,0" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -117,5 +120,12 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    
+    <!-- Configuración y Acerca de: sin fondo (el hover sí lo muestra) y en gris, porque son de la app, no contenido -->
+    <Style x:Key="MenuSecondaryButtonStyle" TargetType="RadioButton"
+                BasedOn="{StaticResource MenuButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource GhostBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+        <Setter Property="Height" Value="36" />
+    </Style>
+
 </ResourceDictionary>

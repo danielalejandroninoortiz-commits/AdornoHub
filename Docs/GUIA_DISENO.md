@@ -21,7 +21,8 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `SecondaryTextBrush` | `#9AA0B5` | Fechas, descripciones, textos de ayuda, placeholders |
 | `InputBrush` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
 | `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima (disponible; la plantilla de botón usa `ButtonHoverColor`) |
-| `AccentBrush` | `#8B7CF6` | Elemento activo: la barrita de la sección seleccionada en el menú, foco, bordes de la acción principal |
+| `AccentBrush` | `#8B7CF6` | Elemento activo: la barrita y el ícono de la sección seleccionada en el menú, foco, bordes de la acción principal |
+| `GhostBrush` | `#00383850` | Fondo de botones "sin fondo" (Configuración, Acerca de, plegar el menú). Transparente, pero con el tono del hover |
 
 ### Recursos de tipo `Color`
 
@@ -31,6 +32,7 @@ Las animaciones no pueden animar un `SolidColorBrush` de un recurso, porque WPF 
 |---|---|---|
 | `ButtonColor` | `#2D2D3F` | `ButtonBrush` y el fondo de la plantilla de botón |
 | `ButtonHoverColor` | `#383850` | `ButtonHoverBrush` y la animación de hover |
+| `GhostColor` | `#00383850` | `GhostBrush`. Es `ButtonHoverColor` con transparencia total (los dos primeros dígitos, `00`, son el alfa). La animación de color mezcla cada canal por separado, alfa incluido: si el fondo fuera `Transparent` (blanco con alfa 0), el hover pasaría por un gris blanquecino a mitad de camino |
 
 Orden en `Colors.xaml`: primero los `Color`, después los `Brush` que los usan.
 
@@ -138,7 +140,7 @@ Decidida a partir del mockup de estructura (Propuesta C): https://claude.ai/arti
 
 | Zona | Ancho | Fondo | Contenido | Estado |
 |---|---|---|---|---|
-| Menú izquierdo | 220 abierto / solo íconos plegado | `PanelBrush` | Navegación entre secciones | implementado a 240; falta ajustar |
+| Menú izquierdo | 220 abierto / 56 plegado | `PanelBrush` | Navegación entre secciones | implementado. Plegado: por ahora oculta todo salvo el botón; pendiente mostrar solo los íconos |
 | Contenido | `*` | `BackgroundBrush` | La View de la sección activa (`ContentControl`) | implementado |
 
 - `MainWindow` tiene **solo 2 columnas**. El panel derecho fijo de 260 se elimina: ahora cada sección trae el suyo (ver "Panel de herramientas").
@@ -194,10 +196,11 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 | Estilo | Basado en | Estado | Descripción |
 |---|---|---|---|
 | `BaseButtonStyle` | — | implementado | Plantilla propia (`ControlTemplate`): esquinas de 6, `Padding` 12 y estados animados. Todos los botones la heredan |
-| `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado de 40×40 para plegar y desplegar el menú. `Padding` 8, para que la flecha quepa |
+| `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón de 32×32 sin fondo (`GhostBrush`) para plegar y desplegar el menú, a la derecha del nombre de la app. `Padding` 8: deja 16 para el ícono |
 | `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú (`RadioButton`, `GroupName` "MainMenu"), con ícono y texto a la izquierda y la barrita de `AccentBrush` en la sección activa. |
 | `PrimaryButtonStyle` | `BaseButtonStyle` | propuesto | La acción principal de una sección o un formulario: borde de 1 en `AccentBrush` y texto SemiBold. Una sola por pantalla |
-| `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias (Cancelar) y Configuración/Acerca de: sin fondo; el hover sí lo muestra |
+| `MenuSecondaryButtonStyle` | `MenuButtonStyle` | implementado | Configuración y Acerca de: fondo `GhostBrush`, texto `SecondaryTextBrush`, 36 de alto. La barrita y el ícono de acento funcionan igual que en el resto del menú |
+| `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias, como Cancelar: fondo `GhostBrush`; el hover sí lo muestra |
 
 ### Campos de texto
 
@@ -316,3 +319,4 @@ Con estos se revisa cada pantalla antes de darla por buena. El número es el que
 | 2026-12-16 | Plantilla de botón: esquinas, hover animado, presionado con escala y deshabilitado. Recursos de tipo `Color`. Íconos propios en vez de Segoe Fluent Icons |
 | 2026-12-20 | Estructura de la Propuesta C: ventana de 2 columnas, panel de herramientas dentro de cada sección, estructura común de las secciones, menú con ícono + texto. Colores propuestos de estado, prioridad y tarjetas. Componentes propuestos. Principios de UX y reglas de textos. `AccentBrush` pasa a "en uso" |
 | 2026-12-20 | Set de íconos genéricos provisional en `Icons.xaml`, y cómo dibujarlos |
+| 2026-12-20 | Menú implementado: encabezado con el nombre, 220 de ancho, íconos, `MenuSecondaryButtonStyle` y `GhostBrush` |

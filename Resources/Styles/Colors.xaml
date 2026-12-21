@@ -3,6 +3,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Color x:Key="ButtonColor">#2D2D3F</Color>
     <Color x:Key="ButtonHoverColor">#383850</Color>
+    <!-- Transparente, pero con el tono del hover: así la animación solo cambia la opacidad y no pasa por blanco -->
+    <Color x:Key="GhostColor">#00383850</Color>
     <SolidColorBrush x:Key="BackgroundBrush" Color="#151821"/>
     <SolidColorBrush x:Key="PanelBrush" Color="#1E1E2D"/>
     <SolidColorBrush x:Key="ButtonBrush" Color="{StaticResource ButtonColor}"/>
@@ -11,4 +13,5 @@
     <SolidColorBrush x:Key="InputBrush" Color="#181824"/>
     <SolidColorBrush x:Key="ButtonHoverBrush" Color="{StaticResource ButtonHoverColor}"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#8B7CF6"/>
+    <SolidColorBrush x:Key="GhostBrush" Color="{StaticResource GhostColor}"/>
 </ResourceDictionary>

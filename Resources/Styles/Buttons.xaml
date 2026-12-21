@@ -126,6 +126,8 @@
         <Setter Property="Background" Value="{StaticResource GhostBrush}" />
         <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
         <Setter Property="Height" Value="36" />
+        <!-- 36 de alto menos 10 arriba y 10 abajo = 16, justo lo que mide el ícono -->
+        <Setter Property="Padding" Value="12,10" />
     </Style>
 
 </ResourceDictionary>

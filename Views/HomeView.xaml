@@ -9,6 +9,6 @@
     <Grid>
          <TextBlock Text="Página de Inicio" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <TextBlock Text="{Binding Counter}" Style="{StaticResource PrimaryTextStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,50,0,0"/>
-        <Button Content="Incrementar" Style="{StaticResource BaseButtonStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,100,0,0" Command="{Binding IncrementCommand}"/>
+        <Button Content="Incrementar" Style="{StaticResource BaseButtonStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,100,0,0" Command="{Binding IncrementCommand}" Tag="{StaticResource AddIcon}"/>
     </Grid>
 </UserControl>

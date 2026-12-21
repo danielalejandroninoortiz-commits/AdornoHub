@@ -1,9 +1,8 @@
 ﻿using AdornoHub.Data;
 using AdornoHub.Models;
-
 namespace AdornoHub.Services
 {
-    
+
     class ProjectService
     {
         public void CreateProject(Project project)
@@ -12,13 +11,15 @@ namespace AdornoHub.Services
             {
                 context.Projects.Add(project);
                 context.SaveChanges();
+
             }
         }
         public List<Project> GetAllProjects()
         {
+
             using (var context = new AdornoDBContext())
             {
-                return context.Projects.ToList();
+                return context.Projects.OrderByDescending(p => p.CreatedAt).ToList();
             }
         }
         public Project? GetProjectByID(int id)

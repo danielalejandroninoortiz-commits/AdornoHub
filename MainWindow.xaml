@@ -29,32 +29,29 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="240" x:Name="MenuColumn" />
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="260" />
         </Grid.ColumnDefinitions>
         <ContentControl Grid.Column="1"  Content="{Binding CurrentViewModel}" />
         <Border Grid.Column="0" Background="{StaticResource PanelBrush}">
-            <StackPanel>
-                <Button Style="{StaticResource CollapseButtonStyle}" Click="ToggleMenu_Click">
-                    <Path Data="M 12,0 L 0,10 L 12,20"
-                        Stroke="{StaticResource TextBrush}"
-                        StrokeThickness="2"
-                        StrokeStartLineCap="Round"
-                        StrokeEndLineCap="Round" 
-                        x:Name="MenuIcon"
-                        RenderTransformOrigin="0.5,0.5"/>
+            <DockPanel>
+                <Button Style="{StaticResource CollapseButtonStyle}" Click="ToggleMenu_Click" DockPanel.Dock="Top"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    <Path x:Name="MenuIcon" Data="{StaticResource CollapseIcon}"
+                          Width="24" Height="24" Stretch="None"
+                          Stroke="{StaticResource TextBrush}" StrokeThickness="2"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          RenderTransformOrigin="0.5,0.5"/>
                 </Button>
-                <StackPanel x:Name="MenuOptionsPanel">
-                    <RadioButton Content="Inicio" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="True" />
-                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects"  />
-                    <RadioButton Content="Configuración" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Settings"  />
-                    <RadioButton Content="Acerca de" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="About"  />
+                <StackPanel DockPanel.Dock="Bottom">
+                    <RadioButton Content="Configuración" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Settings" Tag="{StaticResource SettingsIcon}" />
+                    <RadioButton Content="Acerca de" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="About" Tag="{StaticResource AboutIcon}"  />
                 </StackPanel>
-            </StackPanel>
-        </Border>
-        <Border Grid.Column="2" Background="{StaticResource PanelBrush}" Width="260">
-            <StackPanel>
-                <RadioButton Content="Asistente" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Assistant" />
-            </StackPanel>
+                <StackPanel x:Name="MenuOptionsPanel" DockPanel.Dock="Top">
+                    <RadioButton Content="Inicio" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="True" Tag="{StaticResource HomeIcon}"/>
+                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects" Tag="{StaticResource ProjectsIcon}"  />
+                    <RadioButton Content="Asistente" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Assistant" Tag="{StaticResource AssistantIcon}"/>
+                </StackPanel>
+                
+            </DockPanel>
         </Border>
     </Grid>
 </Window>

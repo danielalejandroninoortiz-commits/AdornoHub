@@ -28,7 +28,7 @@
                 <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectName, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Text="Descripción (opcional)" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0"/>
                 <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectDescription, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
-                <Button Content="Crear Proyecto" Style="{StaticResource BaseButtonStyle}" Command="{Binding CreateProjectCommand}" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                <Button Content="Crear Proyecto" Style="{StaticResource BaseButtonStyle}" Command="{Binding CreateProjectCommand}" Margin="0,16,0,0" HorizontalAlignment="Center" Tag="{StaticResource AddIcon}"/>
             </StackPanel>
         </Border>
 

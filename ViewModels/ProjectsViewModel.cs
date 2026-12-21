@@ -78,17 +78,27 @@ namespace AdornoHub.ViewModels
 
         public ObservableCollection<Project> Projects { get; }
 
+
         private void CreateProject(object? parameter)
         {
-            var project = new Project
+            try
             {
-                Name = NewProjectName,
-                Description = NewProjectDescription
-            };
-            _projectService.CreateProject(project);
-            Projects.Add(project);
-            NewProjectDescription = string.Empty;
-            NewProjectName = string.Empty;
+                var project = new Project
+                {
+                    Name = NewProjectName,
+                    Description = NewProjectDescription
+                };
+                _projectService.CreateProject(project);
+                Projects.Insert(0, project);
+                NewProjectDescription = string.Empty;
+                NewProjectName = string.Empty;
+                ErrorMessage = string.Empty;
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"No se pudo crear el proyecto: {ex.Message}";
+            }
+
         }
 
         private bool CanCreateProject(object? parameter)

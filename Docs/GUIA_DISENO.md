@@ -195,7 +195,7 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 |---|---|---|---|
 | `BaseButtonStyle` | — | implementado | Plantilla propia (`ControlTemplate`): esquinas de 6, `Padding` 12 y estados animados. Todos los botones la heredan |
 | `CollapseButtonStyle` | `BaseButtonStyle` | implementado | Botón cuadrado de 40×40 para plegar y desplegar el menú. `Padding` 8, para que la flecha quepa |
-| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú (`RadioButton`, `GroupName` "MainMenu"), con el texto a la izquierda y la barrita de `AccentBrush` en la sección activa. Pendiente: ícono |
+| `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú (`RadioButton`, `GroupName` "MainMenu"), con ícono y texto a la izquierda y la barrita de `AccentBrush` en la sección activa. |
 | `PrimaryButtonStyle` | `BaseButtonStyle` | propuesto | La acción principal de una sección o un formulario: borde de 1 en `AccentBrush` y texto SemiBold. Una sola por pantalla |
 | `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias (Cancelar) y Configuración/Acerca de: sin fondo; el hover sí lo muestra |
 
@@ -261,8 +261,9 @@ Decisiones:
 | `MoreIcon` | ⋯ | Más opciones de una tarjeta |
 
 - **Cómo dibujarlos:** un `Path` con `Data` = el recurso, `Stroke`, `StrokeThickness` 2 y extremos y uniones redondeados (`StrokeStartLineCap`, `StrokeEndLineCap` y `StrokeLineJoin` en `Round`), dentro de un `Canvas` de 24×24, dentro de un `Viewbox` del tamaño final (16 en el menú).
+- **Cómo aplicarlos:** asignar el recurso `Geometry` al `Tag` del botón, por ejemplo `Tag="{StaticResource HomeIcon}"`. `BaseButtonStyle` muestra el ícono solo cuando el botón tiene un `Tag` y mantiene el contenido de texto fuera del área escalada del ícono.
 - **Por qué el `Canvas` de 24×24:** si se usa `Stretch` en el `Path` directamente, WPF estira cada ícono según su propio contorno, y los íconos chicos (como el +) se verían más grandes que los anchos (como la casa). El `Canvas` mantiene la misma cuadrícula para todos.
-- Junto al texto, 16×16 con 12 de separación. Con el menú plegado, solos.
+- Junto al texto, 16×16 con 12 de separación. El botón de colapsar puede mostrar solo el ícono.
 - Para reemplazar un ícono por uno propio, basta con cambiar el trazo de su `Geometry` en `Icons.xaml`: todo lo que lo usa se actualiza.
 - Color: `TextBrush` normal, `AccentBrush` cuando el elemento está activo.
 

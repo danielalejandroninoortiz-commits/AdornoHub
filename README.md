@@ -91,6 +91,7 @@ En el arranque, la aplicación intenta crear o actualizar la base de datos media
 | [Arquitectura](Docs/ARQUITECTURA.md) | Responsabilidades, MVVM, navegación y flujo de datos |
 | [Base de datos](Docs/BASE_DE_DATOS.md) | Esquema actual, migraciones, almacenamiento y modelo previsto |
 | [Roadmap](Docs/ROADMAP.md) | Prioridades y etapas propuestas de desarrollo |
+| [Convenciones](Docs/CONVENCIONES.md) | Nombres, orden y estilo del código, y mensajes de commit |
 
 ## Futuro
 

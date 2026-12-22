@@ -300,6 +300,8 @@ Con estos se revisa cada pantalla antes de darla por buena. El número es el que
 
 ## 9. Convenciones de nombres
 
+Esta sección cubre los recursos de XAML. Las del código C# (variables, clases, comandos...) están en [CONVENCIONES.md](CONVENCIONES.md).
+
 - El código, los nombres de archivos y los `x:Key` van en inglés. Los textos que ve el usuario y los comentarios pueden ir en español.
 - Colores: función + `Brush` (`BackgroundBrush`, `SecondaryTextBrush`). Se llaman `Brush` porque son `SolidColorBrush`; el nombre `Color` queda libre para recursos de tipo `Color` (por ejemplo, para animaciones).
 - Estilos: nombre + tipo de control + `Style` (`TitleTextStyle`, `MenuButtonStyle`, `TextBoxStyle`).

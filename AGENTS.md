@@ -18,6 +18,7 @@ Consultar según la tarea, sin asumir que todas las propuestas ya están impleme
 - [Docs/BASE_DE_DATOS.md](Docs/BASE_DE_DATOS.md): esquema real, migraciones y modelo conceptual futuro.
 - [Docs/GUIA_DISENO.md](Docs/GUIA_DISENO.md): decisiones visuales y principios de UX.
 - [Docs/ROADMAP.md](Docs/ROADMAP.md): prioridades propuestas, sin plazos obligatorios.
+- [Docs/CONVENCIONES.md](Docs/CONVENCIONES.md): nombres, orden y estilo del código, y mensajes de commit.
 
 El código y las migraciones describen la implementación real. Si contradicen un documento, identificar la diferencia y consultar al propietario si implica cambiar una decisión. No presentar funciones planeadas como terminadas. No crear ni cerrar por cuenta propia especificaciones que el propietario todavía esté definiendo.
 

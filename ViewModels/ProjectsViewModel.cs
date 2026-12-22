@@ -90,7 +90,7 @@ namespace AdornoHub.ViewModels
 
             CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
             StartCreateCommand = new Commands.RelayCommand(StartCreate);
-            CancelCreateCommand = new Commands.RelayCommand(CancelStartCreate);
+            CancelCreateCommand = new Commands.RelayCommand(CancelCreate);
         }
 
         public ObservableCollection<Project> Projects { get; }
@@ -122,7 +122,7 @@ namespace AdornoHub.ViewModels
         {
             IsCreating = true;
         }
-        private void CancelStartCreate(object? parameter)
+        private void CancelCreate(object? parameter)
         {
             NewProjectDescription = string.Empty;
             NewProjectName = string.Empty;

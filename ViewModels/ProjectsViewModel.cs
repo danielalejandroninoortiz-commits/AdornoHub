@@ -6,6 +6,19 @@ namespace AdornoHub.ViewModels
 {
     internal class ProjectsViewModel : ViewModelBase
     {
+        private bool _isCreating;
+        public bool IsCreating
+        {
+            get => _isCreating;
+            set
+            {
+                if (_isCreating != value)
+                {
+                    _isCreating = value;
+                    OnPropertyChanged(nameof(IsCreating));
+                }
+            }
+        }
         private string _errorMessage = string.Empty;
         public string ErrorMessage
         {
@@ -51,7 +64,10 @@ namespace AdornoHub.ViewModels
         }
 
         private readonly ProjectService _projectService;
+        public ICommand StartCreateCommand { get; }
+        public ICommand CancelCreateCommand { get; }
         public ICommand CreateProjectCommand { get; }
+
 
 
         public ProjectsViewModel()
@@ -73,7 +89,8 @@ namespace AdornoHub.ViewModels
 
 
             CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
-
+            StartCreateCommand = new Commands.RelayCommand(StartCreate);
+            CancelCreateCommand = new Commands.RelayCommand(CancelStartCreate);
         }
 
         public ObservableCollection<Project> Projects { get; }
@@ -93,12 +110,23 @@ namespace AdornoHub.ViewModels
                 NewProjectDescription = string.Empty;
                 NewProjectName = string.Empty;
                 ErrorMessage = string.Empty;
+                IsCreating = false;
             }
             catch (Exception ex)
             {
                 ErrorMessage = $"No se pudo crear el proyecto: {ex.Message}";
             }
 
+        }
+        private void StartCreate(object? parameter)
+        {
+            IsCreating = true;
+        }
+        private void CancelStartCreate(object? parameter)
+        {
+            NewProjectDescription = string.Empty;
+            NewProjectName = string.Empty;
+            IsCreating = false;
         }
 
         private bool CanCreateProject(object? parameter)

@@ -83,9 +83,6 @@
                                                             <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ProjectStatus.Completed}">
                                                                 <Setter Property="Foreground" Value="{StaticResource StatusCompletedBrush}"/>
                                                             </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="{x:Static models:ProjectStatus.Archived}">
-                                                                <Setter Property="Foreground" Value="{StaticResource StatusPendingBrush}"/>
-                                                            </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </TextBlock.Style>
@@ -97,10 +94,10 @@
                                                 <Style TargetType="StackPanel">
                                                     <Setter Property="Tag" Value="{StaticResource PriorityLowBrush}"/>
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Priority}" Value="Medium">
+                                                        <DataTrigger Binding="{Binding Priority}" Value="{x:Static models:ProjectPriority.Medium}">
                                                             <Setter Property="Tag" Value="{StaticResource PriorityMediumBrush}"/>
                                                         </DataTrigger>
-                                                        <DataTrigger Binding="{Binding Priority}" Value="High">
+                                                        <DataTrigger Binding="{Binding Priority}" Value="{x:Static models:ProjectPriority.High}">
                                                             <Setter Property="Tag" Value="{StaticResource PriorityHighBrush}"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -112,35 +109,29 @@
                                                     <Style TargetType="Rectangle">
                                                         <Setter Property="Fill" Value="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Priority}" Value="Low">
+                                                            <DataTrigger Binding="{Binding Priority}" Value="{x:Static models:ProjectPriority.Low}">
                                                                 <Setter Property="Fill" Value="{StaticResource IndicatorOffBrush}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Rectangle.Style>
                                             </Rectangle>
-                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1" VerticalAlignment="Bottom" Margin="0,0,2,0">
+                                            <Rectangle Width="3" Height="12" RadiusX="1" RadiusY="1" VerticalAlignment="Bottom">
                                                 <Rectangle.Style>
                                                     <Style TargetType="Rectangle">
                                                         <Setter Property="Fill" Value="{StaticResource IndicatorOffBrush}"/>
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Priority}" Value="High">
+                                                            <DataTrigger Binding="{Binding Priority}" Value="{x:Static models:ProjectPriority.High}">
                                                                 <Setter Property="Fill" Value="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}"/>
                                                             </DataTrigger>
                                                         </Style.Triggers>
-
-
                                                     </Style>
                                                 </Rectangle.Style>
                                             </Rectangle>
                                             <TextBlock Text="{Binding Priority, Converter={StaticResource PriorityToText}}" Style="{StaticResource NoteTextStyle}" Margin="6,0,0,0" Foreground="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding CreatedAtLocal, StringFormat=' {0:d MMM}'}" Style="{StaticResource NoteTextStyle}" Margin="0,4,0,0" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding CreatedAtLocal, StringFormat='{}{0:d MMM}'}" Style="{StaticResource NoteTextStyle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
-                                    
-                                    
-                                   
-                                   
                                 </StackPanel>
                             </Border>
                         </DataTemplate>

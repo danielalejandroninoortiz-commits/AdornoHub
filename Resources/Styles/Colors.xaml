@@ -14,4 +14,12 @@
     <SolidColorBrush x:Key="ButtonHoverBrush" Color="{StaticResource ButtonHoverColor}"/>
     <SolidColorBrush x:Key="AccentBrush" Color="#8B7CF6"/>
     <SolidColorBrush x:Key="GhostBrush" Color="{StaticResource GhostColor}"/>
+    <SolidColorBrush x:Key="PillBrush" Color="#262636"/>
+    <SolidColorBrush x:Key="StatusPendingBrush" Color="#9AA0B5"/>
+    <SolidColorBrush x:Key="StatusInProgressBrush" Color="#A99CF8"/>
+    <SolidColorBrush x:Key="StatusCompletedBrush" Color="#7FD1A8"/>
+    <SolidColorBrush x:Key="PriorityLowBrush" Color="#9AA0B5"/>
+    <SolidColorBrush x:Key="PriorityMediumBrush" Color="#E8B86B"/>
+    <SolidColorBrush x:Key="PriorityHighBrush" Color="#F09A8C"/>
+    <SolidColorBrush x:Key="IndicatorOffBrush" Color="#3A3A4E"/>
 </ResourceDictionary>

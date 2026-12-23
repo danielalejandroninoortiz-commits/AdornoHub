@@ -1,6 +1,6 @@
 ﻿namespace AdornoHub.Models
 {
-    enum ProjectStatus
+    public enum ProjectStatus
     {
         Pending = 0,
         InProgress = 1,

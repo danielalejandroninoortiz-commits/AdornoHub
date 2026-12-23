@@ -8,6 +8,14 @@ Adorno Hub (anteriormente Aradir Hub) es una aplicación personal de escritorio 
 
 El proyecto sirve tanto para uso real como para aprender desarrollo de software. El propietario es el desarrollador principal: interesa que pueda entender, mantener y escribir el código. No sustituir ese aprendizaje con implementaciones completas no solicitadas. Si pide una explicación, dar pasos, conceptos o ejemplos pequeños; si pide una modificación concreta, limitarla a lo solicitado.
 
+### Cómo explicar
+
+- **Sin apurarse.** Un paso chico a la vez, y esperar a que el propietario lo termine y confirme que funciona antes de explicar el siguiente.
+- **Un solo concepto nuevo por paso.** No mezclar en el mismo paso dos o más cosas que todavía no conoce.
+- **Explicar cada concepto nuevo antes de usarlo:** qué es, para qué sirve y cómo se escribe, con una comparación con algo que ya haya usado en el proyecto cuando exista.
+- **Decir dónde va cada cosa** (archivo, elemento, línea aproximada) y cómo comprobar que quedó bien.
+- Si el propietario dice que se perdió, volver a explicar el paso en partes más chicas, no repetir lo mismo con otras palabras.
+
 ## 2. Documentación de referencia
 
 Consultar según la tarea, sin asumir que todas las propuestas ya están implementadas:

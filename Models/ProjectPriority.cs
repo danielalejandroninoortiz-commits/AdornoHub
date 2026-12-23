@@ -1,6 +1,6 @@
 ﻿namespace AdornoHub.Models
 {
-    enum ProjectPriority
+    public enum ProjectPriority
     {
         Low = 0,
         Medium = 1,

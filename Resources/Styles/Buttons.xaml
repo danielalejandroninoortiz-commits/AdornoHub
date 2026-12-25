@@ -8,15 +8,15 @@
                 <Canvas Height="24" Width="24">
                     <Path Data="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}"
                           Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}"
-                          StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                          StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                 </Canvas>
             </Viewbox>
-            <TextBlock x:Name="ContentLabel" Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ContentLabel" Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" />
         </StackPanel>
         <DataTemplate.Triggers>
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}" Value="{x:Null}">
-                <Setter TargetName="IconContainer" Property="Visibility" Value="Collapsed"/>
-                <Setter TargetName="ContentLabel" Property="Margin" Value="0"/>
+                <Setter TargetName="IconContainer" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="ContentLabel" Property="Margin" Value="0" />
             </DataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>
@@ -29,10 +29,10 @@
                           StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
                         <Path.Style>
                             <Style TargetType="Path">
-                                <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type RadioButton}}}"/>
+                                <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type RadioButton}}}" />
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource AncestorType={x:Type RadioButton}}}" Value="True">
-                                        <Setter Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentBrush}" />
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -40,13 +40,13 @@
                     </Path>
                 </Canvas>
             </Viewbox>
-            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" />
         </StackPanel>
     </DataTemplate>
 
     <Style x:Key="BaseButtonStyle" TargetType="ButtonBase">
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Background" Value="{StaticResource ButtonBrush}" />
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
         <Setter Property="Height" Value="40" />
@@ -74,7 +74,7 @@
                             <Trigger.ExitActions>
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <ColorAnimation Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"/>
+                                        <ColorAnimation Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" />
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -129,5 +129,66 @@
         <!-- 36 de alto menos 10 arriba y 10 abajo = 16, justo lo que mide el ícono -->
         <Setter Property="Padding" Value="12,10" />
     </Style>
-
+    <Style x:Key="FilterButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="GroupName" Value="StatusFilter"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Background" Value="{StaticResource PillBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="12,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="RootBorder" CornerRadius="14" Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <Border.Background>
+                            <SolidColorBrush Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Border.Background>
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" To="{StaticResource ButtonHoverColor}" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="RootBorder" Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="RootBorder" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="RootBorder" Property="Opacity" Value="0.5" />
+                            <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

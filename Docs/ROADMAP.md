@@ -1,4 +1,4 @@
-# Roadmap — Adorno Hub
+go# Roadmap — Adorno Hub
 
 Plan de desarrollo incremental. No hay fechas límite ni promesas de publicación; las prioridades pueden cambiar según lo que se aprenda al construir la aplicación.
 

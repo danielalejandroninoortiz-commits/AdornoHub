@@ -16,7 +16,16 @@
             <Grid>
                 <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource InverseBoolToVisibility}}">
                     <Button Content="Nuevo proyecto" Style="{StaticResource BaseButtonStyle}" Tag="{StaticResource AddIcon}" Command="{Binding StartCreateCommand}" Margin="0"/>
+                    <TextBlock Text="Estado" Style="{StaticResource PrimaryTextStyle}" Margin="0,24,0,0"/>
+                    <WrapPanel Margin="0,4,0,0">
+                        <RadioButton Content="Todos" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" IsChecked="True"/>
+                        <RadioButton Content="Pendiente" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Pending}" />
+                        <RadioButton Content="En progreso" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.InProgress}" />
+                        <RadioButton Content="Completado" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Completed}" />
+                        <RadioButton Content="Archivado" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Archived}" />
+                    </WrapPanel>
                 </StackPanel>
+                
                 <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="Nuevo proyecto" Style="{StaticResource SubtitleTextStyle}"/>
                     <TextBlock Text="Nombre" Style="{StaticResource NoteTextStyle}" Margin="0,16,0,0"/>
@@ -56,7 +65,7 @@
                 <ItemsControl ItemsSource="{Binding Projects}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid Columns="2" />
+                            <UniformGrid Columns="2" VerticalAlignment="Top"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>

@@ -129,6 +129,9 @@
         <!-- 36 de alto menos 10 arriba y 10 abajo = 16, justo lo que mide el ícono -->
         <Setter Property="Padding" Value="12,10" />
     </Style>
+
+    <!-- Píldoras de filtro. La plantilla es una copia de la de BaseButtonStyle con CornerRadius 14 (la mitad de 28),
+         porque el CornerRadius de la base está fijo. Pendiente: evitar la copia cuando se vea cómo hacerlo configurable. -->
     <Style x:Key="FilterButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="GroupName" Value="StatusFilter"/>
         <Setter Property="Margin" Value="0,0,8,8"/>

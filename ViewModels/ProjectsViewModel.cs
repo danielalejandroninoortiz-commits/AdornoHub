@@ -65,20 +65,20 @@ namespace AdornoHub.ViewModels
         }
 
         private readonly ProjectService _projectService;
+        private readonly List<Project> _allProjects = new();
+        private readonly List<ProjectStatus> _selectedStatuses = new();
+
+        public ObservableCollection<Project> Projects { get; }
+        public ObservableCollection<StatusFilterOption> StatusOptions { get; }
 
         public ICommand StartCreateCommand { get; }
         public ICommand CancelCreateCommand { get; }
         public ICommand CreateProjectCommand { get; }
         public ICommand ToggleStatusFilterCommand { get; }
 
-
-
         public ProjectsViewModel()
         {
-
             _projectService = new ProjectService();
-
-
             Projects = new ObservableCollection<Project>();
             StatusOptions = new ObservableCollection<StatusFilterOption>();
 
@@ -86,7 +86,6 @@ namespace AdornoHub.ViewModels
             {
                 foreach (var project in _projectService.GetAllProjects())
                 {
-
                     _allProjects.Add(project);
                 }
                 ApplyFilter();
@@ -100,21 +99,14 @@ namespace AdornoHub.ViewModels
             StatusOptions.Add(new StatusFilterOption("Pendiente", ProjectStatus.Pending));
             StatusOptions.Add(new StatusFilterOption("En progreso", ProjectStatus.InProgress));
             StatusOptions.Add(new StatusFilterOption("Completado", ProjectStatus.Completed));
-            StatusOptions.Add(new StatusFilterOption("Cancelado", ProjectStatus.Archived));
+            StatusOptions.Add(new StatusFilterOption("Archivado", ProjectStatus.Archived));
+            UpdateStatusOptions();
 
             CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
             StartCreateCommand = new Commands.RelayCommand(StartCreate);
             CancelCreateCommand = new Commands.RelayCommand(CancelCreate);
             ToggleStatusFilterCommand = new Commands.RelayCommand(ToggleStatusFilter);
-
-
         }
-        private readonly List<ProjectStatus> _selectedStatuses = new();
-        private readonly List<Project> _allProjects = new();
-        public ObservableCollection<Project> Projects { get; }
-        public ObservableCollection<StatusFilterOption> StatusOptions { get; }
-
-
 
         private void CreateProject(object? parameter)
         {
@@ -137,21 +129,10 @@ namespace AdornoHub.ViewModels
             {
                 ErrorMessage = $"No se pudo crear el proyecto: {ex.Message}";
             }
-
         }
         private void StartCreate(object? parameter)
         {
             IsCreating = true;
-        }
-        private void ApplyFilter()
-        {
-            Projects.Clear();
-            foreach (var project in _allProjects.Where(p => _selectedStatuses.Count == 0 || _selectedStatuses.Contains(p.Status)))
-            {
-                Projects.Add(project);
-
-            }
-
         }
         private void CancelCreate(object? parameter)
         {
@@ -174,12 +155,20 @@ namespace AdornoHub.ViewModels
             }
 
             ApplyFilter();
+            UpdateStatusOptions();
         }
-        private void UpdateStatusOption()
+        private void ApplyFilter()
+        {
+            Projects.Clear();
+            foreach (var project in _allProjects.Where(p => _selectedStatuses.Count == 0 || _selectedStatuses.Contains(p.Status)))
+            {
+                Projects.Add(project);
+            }
+        }
+        private void UpdateStatusOptions()
         {
             foreach (var option in StatusOptions)
             {
-
                 option.IsSelected = option.Status == null
                     ? _selectedStatuses.Count == 0
                     : _selectedStatuses.Contains(option.Status.Value);
@@ -190,6 +179,5 @@ namespace AdornoHub.ViewModels
         {
             return !string.IsNullOrWhiteSpace(NewProjectName);
         }
-
     }
 }

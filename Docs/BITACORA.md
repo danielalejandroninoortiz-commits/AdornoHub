@@ -70,7 +70,38 @@ Los primeros pasos con WPF (antes del 9 de diciembre, con GPT) no están registr
 | `Rectangle` | Dibujar formas simples | 22-dic | Barritas de prioridad |
 | `Setter` con un binding como valor | Que un trigger asigne algo enlazado | 22-dic | Barritas 2 y 3 |
 | LINQ (`Where`, `OrderBy`) | Filtrar y ordenar listas | 22-dic | `GetAllProjects` en `Services/ProjectService.cs` |
-| `IEnumerable<T>` y `string.Join` | Recorrer cualquier lista y juntar texto | 22-dic | Reto de consola |
+| `IEnumerable<T>` y `string.Join` | Recorrer cualquier lista y juntar texto | 22-dic / 24-dic | Reto de consola |
+| Extraer un método con parámetros | No repetir un bloque que solo cambia en un dato | 24-dic | Reto de consola (`Mostrar`) |
+| Genéricos (`<T>`) | Un método que sirve para cualquier tipo | 24-dic | Reto de consola (`Mostrar<T>`) |
+| Reutilizar una consulta LINQ | Encadenar sobre un resultado que ya existe | 24-dic | Reto de consola (`pares.OrderByDescending`) |
+
+---
+
+## 2026-12-24 — Mini reto: reutilizar código
+
+### Qué se hizo
+- **Reto de LINQ refactorizado:** los cuatro bloques con su propio `foreach` pasaron a ser cuatro llamadas a un solo método, `Mostrar(titulo, elementos)`.
+- **El `foreach` se cambió por `string.Join`**, y la lista sale en una sola línea, sin la coma sobrante del final.
+- Sesión corta por Nochebuena. El paso 2 de los filtros queda para la próxima.
+
+### Conceptos nuevos
+- **Extraer un método con parámetros:** si un bloque se repite y solo cambia un dato, ese dato pasa a ser un parámetro.
+- **`IEnumerable<T>` como tipo de parámetro:** acepta el resultado de `Where`/`OrderBy` y también una `List`, sin `.ToList()`.
+- **Genéricos (`<T>`):** `Mostrar<T>` sirve para cualquier tipo; el compilador reemplaza la `T` por el tipo que se le pasa. Es lo mismo que el `<int>` de `List<int>`. (Lo buscaste por tu cuenta.)
+- **`string.Join(", ", lista)`:** junta los elementos en un texto, con el separador solo entre ellos.
+- **Reutilizar una consulta:** `pares.OrderByDescending(n => n)` en vez de volver a escribir el `Where`. Si cambia la condición, se cambia en un solo lugar.
+- **Método con `=>`**: un método de una sola línea se puede escribir como `CreatedAtLocal`.
+
+### Problemas y cómo se resolvieron
+- **Nombres que mentían:** "Pares ordenados" usaba solo `Where`, que filtra pero no ordena, y `menorMayorPar` ordenaba de mayor a menor. Lección: un nombre que dice algo distinto de lo que hace el código es de los errores más difíciles de encontrar.
+- **Parámetros en PascalCase** (`Titulo`): en C# los parámetros van en camelCase.
+- **El autocompletado de Visual Studio no funciona.** Pendiente revisar si IntelliSense está desactivado.
+
+### Pendiente / para mejorar
+- Separador `", "` con espacio, y las líneas vacías entre la clase y los métodos.
+- Filtros, paso 2: `_allProjects` y `ApplyFilter()`.
+
+PRs: —
 
 ---
 

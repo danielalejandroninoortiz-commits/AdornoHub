@@ -40,10 +40,10 @@
                     </Path>
                 </Canvas>
             </Viewbox>
-            
-            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" x:Name="MenuLabel" />
+            <TextBlock x:Name="MenuLabel" Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" />
         </StackPanel>
         <DataTemplate.Triggers>
+            <!-- MenuDock.Tag lo escribe ToggleMenu_Click: False = menú plegado, y solo se ve el ícono -->
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
                 <Setter TargetName="MenuLabel" Property="Visibility" Value="Collapsed"/>
             </DataTrigger>
@@ -124,6 +124,7 @@
             <Trigger Property="IsChecked" Value="True">
                 <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
             </Trigger>
+            <!-- Menú plegado (56 de ancho): 56 - 8 - 8 = 40 de botón; 40 - 4 de borde - 10 - 10 = 16, lo que mide el ícono -->
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
                 <Setter Property="Margin" Value="8,4"/>
                 <Setter Property="Padding" Value="10,0"/>

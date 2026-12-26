@@ -1,4 +1,4 @@
-# Adorno Hub
+﻿# Adorno Hub
 
 Adorno Hub es una aplicación de escritorio para Windows que reúne proyectos, tareas, recordatorios, ideas y apuntes en un único espacio personal. El objetivo a largo plazo es incorporar un asistente de IA capaz de ayudar a organizar ese contenido y realizar acciones locales autorizadas.
 
@@ -92,6 +92,7 @@ En el arranque, la aplicación intenta crear o actualizar la base de datos media
 | [Base de datos](Docs/BASE_DE_DATOS.md) | Esquema actual, migraciones, almacenamiento y modelo previsto |
 | [Roadmap](Docs/ROADMAP.md) | Prioridades y etapas propuestas de desarrollo |
 | [Convenciones](Docs/CONVENCIONES.md) | Nombres, orden y estilo del código, y mensajes de commit |
+| [Errores y excepciones](Docs/EXCEPCIONES.md) | Códigos de error, causas, soluciones y excepciones del código |
 | [Bitácora](Docs/BITACORA.md) | Qué se hizo en cada sesión, conceptos aprendidos y problemas resueltos |
 
 ## Futuro

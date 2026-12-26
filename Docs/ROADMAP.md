@@ -1,4 +1,4 @@
-go# Roadmap — Adorno Hub
+﻿go# Roadmap — Adorno Hub
 
 Plan de desarrollo incremental. No hay fechas límite ni promesas de publicación; las prioridades pueden cambiar según lo que se aprenda al construir la aplicación.
 
@@ -11,7 +11,7 @@ Plan de desarrollo incremental. No hay fechas límite ni promesas de publicació
 - [x] EF Core con SQLite y migraciones.
 - [x] Crear y listar proyectos desde la interfaz, con manejo inicial de fallos.
 - [ ] Mejorar los casos de error pendientes y documentar su tratamiento cuando esté definido.
-- [ ] Habilitar navegación por íconos al plegar el menú.
+- [x] Habilitar navegación por íconos al plegar el menú.
 
 ## Etapa 2 — Proyectos utilizables (siguiente prioridad propuesta)
 

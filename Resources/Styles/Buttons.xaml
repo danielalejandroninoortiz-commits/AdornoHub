@@ -40,8 +40,14 @@
                     </Path>
                 </Canvas>
             </Viewbox>
-            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" />
+            
+            <TextBlock Text="{Binding}" Margin="12,0,0,0" VerticalAlignment="Center" x:Name="MenuLabel" />
         </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
+                <Setter TargetName="MenuLabel" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
     </DataTemplate>
 
     <Style x:Key="BaseButtonStyle" TargetType="ButtonBase">
@@ -118,6 +124,12 @@
             <Trigger Property="IsChecked" Value="True">
                 <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
             </Trigger>
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
+                <Setter Property="Margin" Value="8,4"/>
+                <Setter Property="Padding" Value="10,0"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
     <!-- Configuración y Acerca de: sin fondo (el hover sí lo muestra) y en gris, porque son de la app, no contenido -->
@@ -132,8 +144,7 @@
 
     <!-- Píldoras de filtro. La plantilla es una copia de la de BaseButtonStyle con CornerRadius 14 (la mitad de 28),
          porque el CornerRadius de la base está fijo. Pendiente: evitar la copia cuando se vea cómo hacerlo configurable. -->
-    <Style x:Key="FilterButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource BaseButtonStyle}">
-        <Setter Property="GroupName" Value="StatusFilter"/>
+    <Style x:Key="FilterButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource BaseButtonStyle}">
         <Setter Property="Margin" Value="0,0,8,8"/>
         <Setter Property="Background" Value="{StaticResource PillBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
@@ -147,7 +158,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="RadioButton">
+                <ControlTemplate TargetType="ToggleButton">
                     <Border x:Name="RootBorder" CornerRadius="14" Padding="{TemplateBinding Padding}" RenderTransformOrigin="0.5,0.5" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <Border.Background>
                             <SolidColorBrush Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" />

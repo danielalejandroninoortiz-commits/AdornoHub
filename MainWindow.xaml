@@ -32,7 +32,7 @@
         </Grid.ColumnDefinitions>
         <ContentControl Grid.Column="1"  Content="{Binding CurrentViewModel}" />
         <Border Grid.Column="0" Background="{StaticResource PanelBrush}">
-            <DockPanel>
+            <DockPanel x:Name="MenuDock">
                 <!-- Encabezado: nombre de la app y botón de plegar -->
                 <DockPanel DockPanel.Dock="Top" Height="48" Margin="12,0,12,0">
                     <Button DockPanel.Dock="Right" Style="{StaticResource CollapseButtonStyle}" Click="ToggleMenu_Click" ToolTip="Plegar o desplegar el menú">

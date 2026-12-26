@@ -17,13 +17,37 @@
                 <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource InverseBoolToVisibility}}">
                     <Button Content="Nuevo proyecto" Style="{StaticResource BaseButtonStyle}" Tag="{StaticResource AddIcon}" Command="{Binding StartCreateCommand}" Margin="0"/>
                     <TextBlock Text="Estado" Style="{StaticResource PrimaryTextStyle}" Margin="0,24,0,0"/>
-                    <WrapPanel Margin="0,4,0,0">
-                        <RadioButton Content="Todos" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" IsChecked="True"/>
-                        <RadioButton Content="Pendiente" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Pending}" />
-                        <RadioButton Content="En progreso" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.InProgress}" />
-                        <RadioButton Content="Completado" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Completed}" />
-                        <RadioButton Content="Archivado" Style="{StaticResource FilterButtonStyle}" Command="{Binding ToggleStatusFilterCommand}" CommandParameter="{x:Static models:ProjectStatus.Archived}" />
-                    </WrapPanel>
+                    <ItemsControl ItemsSource="{Binding StatusOptions}" Margin="0,4,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel>
+                          
+                                </WrapPanel>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.ToggleStatusFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        
+                        
+                    </ItemsControl>
+                    <TextBlock Text="Prioridad" Style="{StaticResource PrimaryTextStyle}" Margin="0,16,0,0"/>
+                    <ItemsControl ItemsSource="{Binding PriorityOptions}" Margin="0,4,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.TogglePriorityFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+
+                    </ItemsControl>
                 </StackPanel>
                 
                 <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource BoolToVisibility}}">

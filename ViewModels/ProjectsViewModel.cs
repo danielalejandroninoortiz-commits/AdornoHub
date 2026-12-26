@@ -67,20 +67,24 @@ namespace AdornoHub.ViewModels
         private readonly ProjectService _projectService;
         private readonly List<Project> _allProjects = new();
         private readonly List<ProjectStatus> _selectedStatuses = new();
+        private readonly List<ProjectPriority> _selectedPriorities = new();
 
         public ObservableCollection<Project> Projects { get; }
-        public ObservableCollection<StatusFilterOption> StatusOptions { get; }
+        public ObservableCollection<FilterOption<ProjectStatus>> StatusOptions { get; }
+        public ObservableCollection<FilterOption<ProjectPriority>> PriorityOptions { get; }
 
         public ICommand StartCreateCommand { get; }
         public ICommand CancelCreateCommand { get; }
         public ICommand CreateProjectCommand { get; }
         public ICommand ToggleStatusFilterCommand { get; }
+        public ICommand TogglePriorityFilterCommand { get; }
 
         public ProjectsViewModel()
         {
             _projectService = new ProjectService();
             Projects = new ObservableCollection<Project>();
-            StatusOptions = new ObservableCollection<StatusFilterOption>();
+            StatusOptions = new ObservableCollection<FilterOption<ProjectStatus>>();
+            PriorityOptions = new ObservableCollection<FilterOption<ProjectPriority>>();
 
             try
             {
@@ -95,17 +99,23 @@ namespace AdornoHub.ViewModels
                 ErrorMessage = $"No se pudieron cargar los proyectos: {ex.Message}";
             }
 
-            StatusOptions.Add(new StatusFilterOption("Todos", null));
-            StatusOptions.Add(new StatusFilterOption("Pendiente", ProjectStatus.Pending));
-            StatusOptions.Add(new StatusFilterOption("En progreso", ProjectStatus.InProgress));
-            StatusOptions.Add(new StatusFilterOption("Completado", ProjectStatus.Completed));
-            StatusOptions.Add(new StatusFilterOption("Archivado", ProjectStatus.Archived));
+            StatusOptions.Add(new FilterOption<ProjectStatus>("Todos", null));
+            StatusOptions.Add(new FilterOption<ProjectStatus>("Pendiente", ProjectStatus.Pending));
+            StatusOptions.Add(new FilterOption<ProjectStatus>("En progreso", ProjectStatus.InProgress));
+            StatusOptions.Add(new FilterOption<ProjectStatus>("Completado", ProjectStatus.Completed));
+            StatusOptions.Add(new FilterOption<ProjectStatus>("Archivado", ProjectStatus.Archived));
+            PriorityOptions.Add(new FilterOption<ProjectPriority>("Todas", null));
+            PriorityOptions.Add(new FilterOption<ProjectPriority>("Baja", ProjectPriority.Low));
+            PriorityOptions.Add(new FilterOption<ProjectPriority>("Media", ProjectPriority.Medium));
+            PriorityOptions.Add(new FilterOption<ProjectPriority>("Alta", ProjectPriority.High));
             UpdateStatusOptions();
+            UpdatePriorityOptions();
 
             CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
             StartCreateCommand = new Commands.RelayCommand(StartCreate);
             CancelCreateCommand = new Commands.RelayCommand(CancelCreate);
             ToggleStatusFilterCommand = new Commands.RelayCommand(ToggleStatusFilter);
+            TogglePriorityFilterCommand = new Commands.RelayCommand(TogglePriorityFilter);
         }
 
         private void CreateProject(object? parameter)
@@ -157,10 +167,30 @@ namespace AdornoHub.ViewModels
             ApplyFilter();
             UpdateStatusOptions();
         }
+        private void TogglePriorityFilter(object? parameter)
+        {
+            if (parameter is ProjectPriority priority)
+            {
+                if (!_selectedPriorities.Remove(priority))
+                {
+                    _selectedPriorities.Add(priority);
+                }
+            }
+            else
+            {
+                _selectedPriorities.Clear();
+            }
+
+            ApplyFilter();
+            UpdatePriorityOptions();
+        }
+
         private void ApplyFilter()
         {
             Projects.Clear();
-            foreach (var project in _allProjects.Where(p => _selectedStatuses.Count == 0 || _selectedStatuses.Contains(p.Status)))
+            foreach (var project in _allProjects.Where(p =>
+                (_selectedStatuses.Count == 0 || _selectedStatuses.Contains(p.Status)) &&
+                (_selectedPriorities.Count == 0 || _selectedPriorities.Contains(p.Priority))))
             {
                 Projects.Add(project);
             }
@@ -169,9 +199,19 @@ namespace AdornoHub.ViewModels
         {
             foreach (var option in StatusOptions)
             {
-                option.IsSelected = option.Status == null
+                option.IsSelected = option.Value == null
                     ? _selectedStatuses.Count == 0
-                    : _selectedStatuses.Contains(option.Status.Value);
+                    : _selectedStatuses.Contains(option.Value.Value);
+            }
+        }
+
+        private void UpdatePriorityOptions()
+        {
+            foreach (var option in PriorityOptions)
+            {
+                option.IsSelected = option.Value == null
+                    ? _selectedPriorities.Count == 0
+                    : _selectedPriorities.Contains(option.Value.Value);
             }
         }
 

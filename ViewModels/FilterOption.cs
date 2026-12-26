@@ -1,10 +1,8 @@
-﻿using AdornoHub.Models;
-
-namespace AdornoHub.ViewModels
+﻿namespace AdornoHub.ViewModels
 {
-    internal class StatusFilterOption : ViewModelBase
+    internal class FilterOption<T> : ViewModelBase where T : struct
     {
-        public ProjectStatus? Status { get; }
+        public T? Value { get; }
         public string Label { get; }
         private bool _isSelected;
         public bool IsSelected
@@ -19,10 +17,10 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
-        public StatusFilterOption(string label, ProjectStatus? status)
+        public FilterOption(string label, T? value)
         {
             Label = label;
-            Status = status;
+            Value = value;
         }
     }
 }

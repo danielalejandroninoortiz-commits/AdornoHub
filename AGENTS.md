@@ -1,4 +1,4 @@
-# Instrucciones para colaboradores y agentes — Adorno Hub
+﻿# Instrucciones para colaboradores y agentes — Adorno Hub
 
 Lee este archivo antes de revisar o modificar el proyecto. La solicitud concreta del propietario determina el alcance de cada tarea; este documento proporciona contexto y convenciones, no autorización para implementar todo lo pendiente.
 
@@ -27,6 +27,7 @@ Consultar según la tarea, sin asumir que todas las propuestas ya están impleme
 - [Docs/GUIA_DISENO.md](Docs/GUIA_DISENO.md): decisiones visuales y principios de UX.
 - [Docs/ROADMAP.md](Docs/ROADMAP.md): prioridades propuestas, sin plazos obligatorios.
 - [Docs/CONVENCIONES.md](Docs/CONVENCIONES.md): nombres, orden y estilo del código, y mensajes de commit.
+- [Docs/EXCEPCIONES.md](Docs/EXCEPCIONES.md): formato de los códigos de error, catálogo de errores ocurridos y excepciones del código.
 - [Docs/BITACORA.md](Docs/BITACORA.md): registro de sesiones y conceptos aprendidos; sirve para saber qué conceptos ya conoce el propietario.
 
 El código y las migraciones describen la implementación real. Si contradicen un documento, identificar la diferencia y consultar al propietario si implica cambiar una decisión. No presentar funciones planeadas como terminadas. No crear ni cerrar por cuenta propia especificaciones que el propietario todavía esté definiendo.
@@ -75,4 +76,4 @@ Primero completar el Hub. El asistente será un módulo separado que use operaci
 
 Prioridad propuesta: finalizar operaciones y UX de Proyectos, después incorporar tareas, notas, ideas y el resumen de Inicio; añadir el asistente cuando el Hub tenga utilidad por sí solo. Consultar el roadmap y la última indicación del propietario, porque la secuencia es flexible.
 
-El documento de excepciones se preparará cuando el propietario termine de definir el tratamiento de los errores; no inventar códigos de error ni clases de excepciones como si ya existieran.
+El tratamiento de errores y el formato de los códigos (`XY-NN`) están en [Docs/EXCEPCIONES.md](Docs/EXCEPCIONES.md). Agregar un código solo cuando aparezca un error real, y una letra nueva solo cuando la necesite ese error; no inventar códigos ni clases de excepciones como si ya existieran.

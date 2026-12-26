@@ -20,9 +20,7 @@
                     <ItemsControl ItemsSource="{Binding StatusOptions}" Margin="0,4,0,0">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <WrapPanel>
-                          
-                                </WrapPanel>
+                                <WrapPanel/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -30,14 +28,12 @@
                                 <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.ToggleStatusFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
-                        
-                        
                     </ItemsControl>
                     <TextBlock Text="Prioridad" Style="{StaticResource PrimaryTextStyle}" Margin="0,16,0,0"/>
                     <ItemsControl ItemsSource="{Binding PriorityOptions}" Margin="0,4,0,0">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <WrapPanel Orientation="Horizontal"/>
+                                <WrapPanel/>
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -45,8 +41,6 @@
                                 <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.TogglePriorityFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
-
-
                     </ItemsControl>
                 </StackPanel>
                 

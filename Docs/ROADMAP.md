@@ -1,8 +1,8 @@
-go# Roadmap — Adorno Hub
+﻿go# Roadmap — Adorno Hub
 
 Plan de desarrollo incremental. No hay fechas límite ni promesas de publicación; las prioridades pueden cambiar según lo que se aprenda al construir la aplicación.
 
-## Etapa 1 — Cimientos (avance actual)
+## Etapa 1 — Cimientos (completada)
 
 - [x] Proyecto WPF en .NET 10.
 - [x] Navegación entre vistas mediante MVVM y comandos.
@@ -10,10 +10,10 @@ Plan de desarrollo incremental. No hay fechas límite ni promesas de publicació
 - [x] Layout de dos columnas, menú plegable, íconos provisionales y animaciones de botones.
 - [x] EF Core con SQLite y migraciones.
 - [x] Crear y listar proyectos desde la interfaz, con manejo inicial de fallos.
-- [ ] Mejorar los casos de error pendientes y documentar su tratamiento cuando esté definido.
-- [ ] Habilitar navegación por íconos al plegar el menú.
+- [x] Documentar el tratamiento de errores y su formato de códigos ([EXCEPCIONES.md](EXCEPCIONES.md)). Lo que falta (mostrar el código en los mensajes, limpiar el aviso al cancelar) sigue en las próximas etapas.
+- [x] Habilitar navegación por íconos al plegar el menú.
 
-## Etapa 2 — Proyectos utilizables (siguiente prioridad propuesta)
+## Etapa 2 — Proyectos utilizables (avance actual)
 
 - [ ] Completar edición: nombre, descripción, estado, prioridad y fecha objetivo.
 - [ ] Eliminación con confirmación.

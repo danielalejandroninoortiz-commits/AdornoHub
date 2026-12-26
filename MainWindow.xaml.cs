@@ -11,8 +11,6 @@ namespace AdornoHub
     {
         private bool _isMenuOpen = true;
 
-
-
         public MainWindow()
         {
             InitializeComponent();
@@ -22,6 +20,7 @@ namespace AdornoHub
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)
         {
             _isMenuOpen = !_isMenuOpen;
+            // Los botones del menú leen este Tag para ocultar el texto y achicar sus márgenes
             MenuDock.Tag = _isMenuOpen;
             // Plegado: 56 = el botón de 32 más 12 de margen a cada lado
             MenuColumn.Width = new GridLength(_isMenuOpen ? 220 : 56);
@@ -29,9 +28,6 @@ namespace AdornoHub
             MenuIcon.RenderTransform = rotateTransform;
             Visibility visibility = _isMenuOpen ? Visibility.Visible : Visibility.Collapsed;
             AppTitle.Visibility = visibility;
-
         }
-
-
     }
 }

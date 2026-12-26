@@ -1,4 +1,4 @@
-# Bitácora — Adorno Hub
+﻿# Bitácora — Adorno Hub
 
 Registro de lo que se hizo en cada sesión, los conceptos nuevos que aparecieron y los problemas que hubo que resolver. La entrada más reciente va primero.
 
@@ -74,6 +74,72 @@ Los primeros pasos con WPF (antes del 9 de diciembre, con GPT) no están registr
 | Extraer un método con parámetros | No repetir un bloque que solo cambia en un dato | 24-dic | Reto de consola (`Mostrar`) |
 | Genéricos (`<T>`) | Un método que sirve para cualquier tipo | 24-dic | Reto de consola (`Mostrar<T>`) |
 | Reutilizar una consulta LINQ | Encadenar sobre un resultado que ya existe | 24-dic | Reto de consola (`pares.OrderByDescending`) |
+| Dos listas: completa y visible | Filtrar sin perder datos | 25-dic | `_allProjects` y `Projects` en `ProjectsViewModel.cs` |
+| `ProjectStatus?` (enum que acepta `null`) | `null` = sin filtro | 25-dic | `FilterOption<T>.Value` |
+| `CommandParameter` con `x:Static` | Pasarle un valor de enum a un comando | 25-dic | Filtros (antes del `ItemsControl`) |
+| `is` y `as` | Comprobar o convertir un tipo | 25-dic | `ToggleStatusFilter` |
+| `WrapPanel` | Elementos en fila que bajan de renglón | 25-dic | Píldoras en `ProjectsView.xaml` |
+| Reemplazar la plantilla en un estilo derivado | Cambiar algo fijo de la plantilla base | 25-dic | `FilterButtonStyle` en `Buttons.xaml` |
+| `Contains` y el `bool` de `Remove` | Preguntar si algo está en una lista | 25-dic | `ToggleStatusFilter` |
+| Constructor con parámetros | Asignar propiedades de solo `get` | 25-dic | `ViewModels/FilterOption.cs` |
+| Clase por opción de pantalla | Que cada píldora tenga su `IsSelected` | 25-dic | `ViewModels/FilterOption.cs` |
+| Comando del ViewModel desde un `ItemTemplate` | Subir con `RelativeSource` al `DataContext` del `ItemsControl` | 25-dic | Píldoras en `ProjectsView.xaml` |
+| `ToggleButton` | Marcar y desmarcar sin grupo | 25-dic | `FilterButtonStyle` |
+| Clase genérica con `where T : struct` | Una clase para varios tipos, con `T?` | 25-dic | `ViewModels/FilterOption.cs` |
+| `&&` con paréntesis | Combinar dos filtros | 25-dic | `ApplyFilter` |
+| `Tag` escrito desde el code-behind | Que la plantilla sepa si el menú está plegado | 25-dic | `MenuDock` en `MainWindow.xaml`, `Buttons.xaml` |
+| `RelativeSource Self` y `ToolTip` | Usar una propiedad del mismo elemento | 25-dic | `MenuButtonStyle` |
+
+---
+
+## 2026-12-25 — Filtros por estado y prioridad, menú plegado y errores
+
+### Qué se hizo
+- **Filtros en Proyectos:** dos listas (`_allProjects` y `Projects`) y `ApplyFilter()`; filtro por estado y por prioridad, con varios valores a la vez y combinados entre sí.
+- **Píldoras de filtro:** `WrapPanel`, plantilla propia con esquinas redondas, fondo `PillBrush`, borde violeta en la marcada. Se dibujan desde `StatusOptions` y `PriorityOptions` con un `ItemsControl`.
+- **Reglas de "Todos":** tocar un valor desmarca "Todos"; tocar "Todos" desmarca el resto; si se desmarca el último valor, "Todos" vuelve sola.
+- **Tarjetas que se estiraban** con pocos proyectos: `VerticalAlignment="Top"` en el `UniformGrid`.
+- **Menú plegado con íconos:** se ocultan solo los textos, los íconos entran en 56 de ancho y tienen tooltip con el nombre. Etapa 1 del roadmap: navegación por íconos terminada.
+- **`Docs/EXCEPCIONES.md`**, con el formato de códigos que definiste (`XY-NN`) y los dos primeros: SD-01 y SD-02.
+
+### Conceptos nuevos
+- **Dos listas:** la completa no se filtra nunca; la visible se vuelve a armar desde la completa. Es lo mismo que `numeros` y `pares` en el reto.
+- **`List` en vez de `ObservableCollection`** cuando la pantalla no lee la lista.
+- **`ProjectStatus?`:** un enum que puede ser `null`. Acá, `null` significa "sin filtro".
+- **`OnPropertyChanged` no ejecuta métodos:** solo avisa que cambió una propiedad. El `set` tiene que llamar a `ApplyFilter()` aparte.
+- **`as`** (lo encontraste tú): convierte o devuelve `null`, nunca falla. Necesita el `?` para tipos como los enums.
+- **`WrapPanel`:** como un `StackPanel` horizontal que baja de renglón.
+- **Reemplazar la plantilla en un estilo derivado:** se reemplaza entera, y con ella sus triggers.
+- **`Contains`**, y el `bool` que devuelve `Remove` (también lo usaste por tu cuenta).
+- **Constructor con parámetros** para propiedades de solo `get`.
+- **Una clase para cada opción de la pantalla** (`FilterOption`), como `Project` para cada tarjeta, pero sin guardarse en la base.
+- **Llegar al comando desde un `ItemTemplate`:** `DataContext.ToggleStatusFilterCommand` con `RelativeSource AncestorType=ItemsControl`.
+- **`ToggleButton`:** la base de `RadioButton` y `CheckBox`, sin grupo.
+- **Clase genérica `FilterOption<T>`** con `where T : struct`, para que `T?` acepte `null`.
+- **`&&` con paréntesis:** `&&` se evalúa antes que `||`.
+- **El code-behind deja una marca en un `Tag`** (`MenuDock.Tag`) y el XAML la lee con un `DataTrigger`.
+- **Los triggers se heredan con `BasedOn`**, y le ganan a los `Setter` normales.
+- **`RelativeSource Self`**, para que el tooltip use el `Content` del mismo botón.
+- **Códigos de error:** identifican la causa, no el lugar.
+
+### Problemas y cómo se resolvieron
+- **`OnPropertyChanged(nameof(ApplyFilter))`:** se mezclaron dos líneas en una, y el filtro no se aplicaba. Lo sospechaste tú: el problema estaba en el `set`.
+- **"Estado" encima del botón:** el `StackPanel` del filtro estaba suelto en el `Grid`, en la misma celda.
+- **Texto pegado arriba en las píldoras:** faltaba `VerticalContentAlignment="Center"`.
+- **Solo se marcaba una píldora con dos estados elegidos:** los `RadioButton` con grupo le ganaban al ViewModel. Se resolvió con `ToggleButton`.
+- **`Value` "no es accesible":** la propiedad seguía llamándose `Status`. El color verde de Visual Studio daba la pista.
+- **`UpdateStatusOption()` no se llamaba**, y la opción de `Archived` decía "Cancelado" (PR #26).
+- **Íconos cortados en el menú plegado:** con 12 de margen y 12 de padding, al ícono le quedaban 4 píxeles.
+
+### Pendiente / para mejorar
+- Mostrar el código de error en los mensajes.
+- Limpiar `ErrorMessage` al cancelar el formulario.
+- La plantilla de `FilterButtonStyle` es una copia de la base.
+- Los textos de estado están repetidos en las opciones y en el converter.
+- Elegir la fuente y un logo provisorio para la guía de diseño.
+- La barra de scroll sigue con el estilo de Windows.
+
+PRs: #26, #27
 
 ---
 

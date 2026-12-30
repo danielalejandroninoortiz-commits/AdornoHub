@@ -221,6 +221,21 @@ namespace AdornoHub.ViewModels
             {
                 SelectedProject.Name = NewProjectName;
                 SelectedProject.Description = NewProjectDescription;
+                // Todo lo del formulario se copia antes de guardar; si no, se guardan los valores viejos
+                foreach (var option in FormStatusOptions)
+                {
+                    if (option.IsSelected)
+                    {
+                        SelectedProject.Status = option.Value.Value;
+                    }
+                }
+                foreach (var option in FormPriorityOptions)
+                {
+                    if (option.IsSelected)
+                    {
+                        SelectedProject.Priority = option.Value.Value;
+                    }
+                }
 
                 // UpdateProject devuelve false si el proyecto ya no existe en la base
                 if (!_projectService.UpdateProject(SelectedProject))
@@ -228,13 +243,7 @@ namespace AdornoHub.ViewModels
                     ErrorMessage = "No se encontró el proyecto en la base de datos.";
                     return;
                 }
-                foreach (var forms in FormStatusOptions)
-                {
-                    if (forms.IsSelected == true)
-                    {
-                        SelectedProject.Status = forms.Value.Value;
-                    }
-                }
+
                 // Project no avisa cuando cambia: las tarjetas se vuelven a dibujar con ApplyFilter,
                 // y el panel de detalle se actualiza avisando a mano que cambió SelectedProject
                 ApplyFilter();
@@ -247,7 +256,6 @@ namespace AdornoHub.ViewModels
             {
                 ErrorMessage = $"No se pudieron guardar los cambios: {ex.Message}";
             }
-
         }
 
         private void StartCreate(object? parameter)
@@ -326,12 +334,16 @@ namespace AdornoHub.ViewModels
             NewProjectName = SelectedProject.Name;
             NewProjectDescription = SelectedProject.Description;
             ErrorMessage = string.Empty;
-            PanelMode = ProjectPanelMode.Editing;
-            foreach (var statusForm in FormStatusOptions)
+            // Se marca la píldora del estado y la prioridad que tiene hoy el proyecto
+            foreach (var option in FormStatusOptions)
             {
-
-                statusForm.IsSelected = statusForm.Value == SelectedProject.Status;
+                option.IsSelected = option.Value == SelectedProject.Status;
             }
+            foreach (var option in FormPriorityOptions)
+            {
+                option.IsSelected = option.Value == SelectedProject.Priority;
+            }
+            PanelMode = ProjectPanelMode.Editing;
         }
 
         private void CloseDetails(object? parameter)

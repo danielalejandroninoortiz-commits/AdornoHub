@@ -206,6 +206,9 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <!-- Tarjeta de proyecto: un botón cuyo contenido es la tarjeta entera, para que se pueda tocar.
+         Sin BasedOn: BaseButtonStyle tiene alto fijo y la plantilla del ícono. -->
     <Style x:Key="CardButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
         <Setter Property="Padding" Value="16"/>
@@ -226,6 +229,5 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-
     </Style>
 </ResourceDictionary>

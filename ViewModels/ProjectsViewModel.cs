@@ -97,8 +97,8 @@ namespace AdornoHub.ViewModels
         public ICommand ToggleStatusFilterCommand { get; }
         public ICommand TogglePriorityFilterCommand { get; }
         public ICommand SelectProjectCommand { get; }
-
         public ICommand CloseDetailsCommand { get; }
+
         public ProjectsViewModel()
         {
             _projectService = new ProjectService();

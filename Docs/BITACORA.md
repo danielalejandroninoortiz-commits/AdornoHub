@@ -89,6 +89,46 @@ Los primeros pasos con WPF (antes del 9 de diciembre, con GPT) no están registr
 | `&&` con paréntesis | Combinar dos filtros | 25-dic | `ApplyFilter` |
 | `Tag` escrito desde el code-behind | Que la plantilla sepa si el menú está plegado | 25-dic | `MenuDock` en `MainWindow.xaml`, `Buttons.xaml` |
 | `RelativeSource Self` y `ToolTip` | Usar una propiedad del mismo elemento | 25-dic | `MenuButtonStyle` |
+| Botón cuyo contenido es una tarjeta | Que algo grande se pueda tocar | 29-dic | `CardButtonStyle` en `Buttons.xaml` |
+| `CommandParameter="{Binding}"` | Pasarle al comando el elemento entero | 29-dic | Tarjetas en `ProjectsView.xaml` |
+| Enum para el modo de la pantalla | Un solo modo a la vez, sin combinaciones imposibles | 29-dic | `ViewModels/ProjectPanelMode.cs` |
+| Binding a una propiedad de otro objeto (`SelectedProject.Name`) | Mostrar los datos del elemento elegido | 29-dic | Panel de detalle en `ProjectsView.xaml` |
+| `%d` en un formato de fecha | Que una `d` sola sea el día y no la fecha corta | 29-dic | Fecha de las tarjetas y del panel |
+
+---
+
+## 2026-12-29 — Etapa 2: tarjetas que se pueden tocar y panel de detalle
+
+### Qué se hizo
+- **Comienzo de la Etapa 2.**
+- **Decisión de diseño:** para editar y eliminar, tocar la tarjeta muestra el proyecto en el panel de la derecha, en vez del menú ⋯ del mockup. Es un clic en vez de dos, y aprovecha la Propuesta C.
+- **`UpdateProject` guarda la prioridad** (el bug que había encontrado GPT).
+- **Tarjetas como botones** (`CardButtonStyle`), con `SelectProjectCommand` y `SelectedProject`.
+- **Panel con modos:** `ProjectPanelMode` (`Tools`, `Creating`, `Details`) reemplaza a `IsCreating` como `bool`.
+- **Panel de detalle** con el nombre, la descripción, el estado, la prioridad y la fecha, dentro de un `ScrollViewer`, y el botón "Volver".
+- **Nueva forma de trabajar:** lo repetitivo que ya sabes hacer (archivos que copian a otros, propiedades del mismo patrón) lo hace Claude; los conceptos nuevos y las decisiones, tú.
+
+### Conceptos nuevos
+- **El `Content` de un botón puede ser cualquier cosa**, también una tarjeta entera. La plantilla dibuja el fondo y el `ContentPresenter` deja el hueco.
+- **`HorizontalContentAlignment="Stretch"`** para que el contenido ocupe todo el ancho del botón.
+- **`CommandParameter="{Binding}"`:** sin ruta, es el `DataContext` entero, o sea, el proyecto de la tarjeta.
+- **Un enum para el estado de la pantalla:** un solo modo a la vez. No lleva números, porque no se guarda.
+- **Propiedades calculadas por modo** (`IsToolsMode`, `IsCreating`, `IsDetailsMode`), avisadas desde el `set` de `PanelMode`, como `HasError`.
+- **Binding con punto** (`SelectedProject.Name`): cuando cambia `SelectedProject`, se actualizan todos.
+- **`{0:%d}`** (lo resolviste tú): una `d` sola es el formato de fecha corta; con `%` adelante es solo el día.
+
+### Problemas y cómo se resolvieron
+- **Si el panel de herramientas usara `IsCreating` invertido**, se vería también en el modo de detalle. Por eso pasa a `IsToolsMode`.
+
+### Pendiente / para mejorar
+- Paso 3 de editar: abrir el formulario con los datos, guardar los cambios y poder cambiar el estado y la prioridad.
+- Eliminar con confirmación.
+- El hover de las tarjetas.
+- El título "Descripción" se muestra aunque el proyecto no tenga descripción.
+- `InverseBoolToVisibility` quedó sin usar.
+- Anotar en la guía de diseño la decisión de tocar la tarjeta en vez del menú ⋯.
+
+PRs: #28
 
 ---
 

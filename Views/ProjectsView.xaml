@@ -39,7 +39,6 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.TogglePriorityFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
-                               
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -71,7 +70,6 @@
                     </StackPanel>
                 </StackPanel>
             </Grid>
-            
         </Border>
         <Grid Margin="24">
             <Grid.RowDefinitions>
@@ -181,7 +179,5 @@
                 </ItemsControl>
             </ScrollViewer>
         </Grid>
-       
     </Grid>
-    
 </UserControl>

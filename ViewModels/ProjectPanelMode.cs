@@ -4,6 +4,7 @@
     {
         Tools,
         Creating,
-        Details
+        Details,
+        Editing
     }
 }

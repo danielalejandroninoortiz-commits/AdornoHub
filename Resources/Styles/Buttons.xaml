@@ -45,7 +45,7 @@
         <DataTemplate.Triggers>
             <!-- MenuDock.Tag lo escribe ToggleMenu_Click: False = menú plegado, y solo se ve el ícono -->
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
-                <Setter TargetName="MenuLabel" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="MenuLabel" Property="Visibility" Value="Collapsed" />
             </DataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>
@@ -126,10 +126,10 @@
             </Trigger>
             <!-- Menú plegado (56 de ancho): 56 - 8 - 8 = 40 de botón; 40 - 4 de borde - 10 - 10 = 16, lo que mide el ícono -->
             <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type DockPanel}}}" Value="False">
-                <Setter Property="Margin" Value="8,4"/>
-                <Setter Property="Padding" Value="10,0"/>
-                <Setter Property="VerticalContentAlignment" Value="Center"/>
-                <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
+                <Setter Property="Margin" Value="8,4" />
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -146,17 +146,17 @@
     <!-- Píldoras de filtro. La plantilla es una copia de la de BaseButtonStyle con CornerRadius 14 (la mitad de 28),
          porque el CornerRadius de la base está fijo. Pendiente: evitar la copia cuando se vea cómo hacerlo configurable. -->
     <Style x:Key="FilterButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource BaseButtonStyle}">
-        <Setter Property="Margin" Value="0,0,8,8"/>
-        <Setter Property="Background" Value="{StaticResource PillBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Height" Value="28"/>
-        <Setter Property="Padding" Value="12,0"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Margin" Value="0,0,8,8" />
+        <Setter Property="Background" Value="{StaticResource PillBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
@@ -200,9 +200,9 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsChecked" Value="True">
-                <Setter Property="Background" Value="{StaticResource ButtonBrush}"/>
-                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Background" Value="{StaticResource ButtonBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -210,11 +210,11 @@
     <!-- Tarjeta de proyecto: un botón cuyo contenido es la tarjeta entera, para que se pueda tocar.
          Sin BasedOn: BaseButtonStyle tiene alto fijo y la plantilla del ícono. -->
     <Style x:Key="CardButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
-        <Setter Property="Padding" Value="16"/>
-        <Setter Property="Margin" Value="0,0,16,16"/>
-        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="0,0,16,16" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -224,7 +224,7 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

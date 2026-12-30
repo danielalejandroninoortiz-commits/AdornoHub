@@ -2,11 +2,13 @@
 using AdornoHub.Services;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+
 namespace AdornoHub.ViewModels
 {
     internal class ProjectsViewModel : ViewModelBase
     {
         private Project? _selectedProject = null;
+
         public Project? SelectedProject
         {
             get => _selectedProject;
@@ -19,7 +21,9 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
+
         private ProjectPanelMode _panelMode;
+
         public ProjectPanelMode PanelMode
         {
             get => _panelMode;
@@ -32,13 +36,23 @@ namespace AdornoHub.ViewModels
                     OnPropertyChanged(nameof(IsToolsMode));
                     OnPropertyChanged(nameof(IsCreating));
                     OnPropertyChanged(nameof(IsDetailsMode));
+                    OnPropertyChanged(nameof(IsEditing));
+                    OnPropertyChanged(nameof(IsFormMode));
+                    OnPropertyChanged(nameof(FormTitle));
+                    OnPropertyChanged(nameof(FormSubmitText));
                 }
             }
         }
+
         public bool IsToolsMode => PanelMode == ProjectPanelMode.Tools;
         public bool IsCreating => PanelMode == ProjectPanelMode.Creating;
         public bool IsDetailsMode => PanelMode == ProjectPanelMode.Details;
+        public bool IsEditing => PanelMode == ProjectPanelMode.Editing;
+        public bool IsFormMode => IsCreating || IsEditing;
+        public string FormTitle => IsEditing ? "Editar proyecto" : "Nuevo proyecto";
+        public string FormSubmitText => IsEditing ? "Guardar cambios" : "Crear proyecto";
         private string _errorMessage = string.Empty;
+
         public string ErrorMessage
         {
             get => _errorMessage;
@@ -50,12 +64,13 @@ namespace AdornoHub.ViewModels
                     OnPropertyChanged(nameof(ErrorMessage));
                     OnPropertyChanged(nameof(HasError));
                 }
-
             }
         }
+
         public bool HasError => !string.IsNullOrEmpty(ErrorMessage);
 
         private string _newProjectName = string.Empty;
+
         public string NewProjectName
         {
             get => _newProjectName;
@@ -68,7 +83,9 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
+
         private string _newProjectDescription = string.Empty;
+
         public string NewProjectDescription
         {
             get => _newProjectDescription;
@@ -90,14 +107,17 @@ namespace AdornoHub.ViewModels
         public ObservableCollection<Project> Projects { get; }
         public ObservableCollection<FilterOption<ProjectStatus>> StatusOptions { get; }
         public ObservableCollection<FilterOption<ProjectPriority>> PriorityOptions { get; }
+        public ObservableCollection<FilterOption<ProjectStatus>> FormStatusOptions { get; }
+        public ObservableCollection<FilterOption<ProjectPriority>> FormPriorityOptions { get; }
 
         public ICommand StartCreateCommand { get; }
-        public ICommand CancelCreateCommand { get; }
-        public ICommand CreateProjectCommand { get; }
+        public ICommand CancelFormCommand { get; }
+        public ICommand SaveProjectCommand { get; }
         public ICommand ToggleStatusFilterCommand { get; }
         public ICommand TogglePriorityFilterCommand { get; }
         public ICommand SelectProjectCommand { get; }
         public ICommand CloseDetailsCommand { get; }
+        public ICommand StartEditCommand { get; }
 
         public ProjectsViewModel()
         {
@@ -128,49 +148,113 @@ namespace AdornoHub.ViewModels
             PriorityOptions.Add(new FilterOption<ProjectPriority>("Baja", ProjectPriority.Low));
             PriorityOptions.Add(new FilterOption<ProjectPriority>("Media", ProjectPriority.Medium));
             PriorityOptions.Add(new FilterOption<ProjectPriority>("Alta", ProjectPriority.High));
+            FormStatusOptions = new ObservableCollection<FilterOption<ProjectStatus>>
+            {
+                new FilterOption<ProjectStatus>("Pendiente", ProjectStatus.Pending),
+                new FilterOption<ProjectStatus>("En progreso", ProjectStatus.InProgress),
+                new FilterOption<ProjectStatus>("Completado", ProjectStatus.Completed),
+                new FilterOption<ProjectStatus>("Archivado", ProjectStatus.Archived)
+            };
+            FormPriorityOptions = new ObservableCollection<FilterOption<ProjectPriority>>
+            {
+                new FilterOption<ProjectPriority>("Baja", ProjectPriority.Low),
+                new FilterOption<ProjectPriority>("Media", ProjectPriority.Medium),
+                new FilterOption<ProjectPriority>("Alta", ProjectPriority.High)
+            };
+
             UpdateStatusOptions();
             UpdatePriorityOptions();
 
-            CreateProjectCommand = new Commands.RelayCommand(CreateProject, CanCreateProject);
+            SaveProjectCommand = new Commands.RelayCommand(SaveProject, CanSaveProject);
             StartCreateCommand = new Commands.RelayCommand(StartCreate);
-            CancelCreateCommand = new Commands.RelayCommand(CancelCreate);
+            CancelFormCommand = new Commands.RelayCommand(CancelForm);
             ToggleStatusFilterCommand = new Commands.RelayCommand(ToggleStatusFilter);
             TogglePriorityFilterCommand = new Commands.RelayCommand(TogglePriorityFilter);
             SelectProjectCommand = new Commands.RelayCommand(SelectProject);
             CloseDetailsCommand = new Commands.RelayCommand(CloseDetails);
+            StartEditCommand = new Commands.RelayCommand(StartEdit);
         }
 
-        private void CreateProject(object? parameter)
+        private void SaveProject(object? parameter)
         {
             try
             {
-                var project = new Project
+                if (IsCreating)
                 {
-                    Name = NewProjectName,
-                    Description = NewProjectDescription
-                };
-                _projectService.CreateProject(project);
-                _allProjects.Insert(0, project);
-                ApplyFilter();
-                NewProjectDescription = string.Empty;
-                NewProjectName = string.Empty;
-                ErrorMessage = string.Empty;
+                    var project = new Project
+                    {
+                        Name = NewProjectName,
+                        Description = NewProjectDescription
+                    };
+                    _projectService.CreateProject(project);
+                    _allProjects.Insert(0, project);
+                    ApplyFilter();
+                    ClearForm();
+                    ErrorMessage = string.Empty;
+                    PanelMode = ProjectPanelMode.Tools;
+                }
+                else if (IsEditing && SelectedProject is { } selectedProject)
+                {
+                    var updatedProject = new Project
+                    {
+                        Id = selectedProject.Id,
+                        Name = NewProjectName,
+                        Description = NewProjectDescription,
+                        CreatedAt = selectedProject.CreatedAt,
+                        TargetDate = selectedProject.TargetDate,
+                        Status = selectedProject.Status,
+                        Priority = selectedProject.Priority
+                    };
+
+                    var projectIndex = _allProjects.FindIndex(project => project.Id == updatedProject.Id);
+                    if (projectIndex < 0)
+                    {
+                        ErrorMessage = "El proyecto seleccionado ya no está en la lista.";
+                        return;
+                    }
+
+                    if (!_projectService.UpdateProject(updatedProject))
+                    {
+                        ErrorMessage = "No se encontró el proyecto para actualizar.";
+                        return;
+                    }
+
+                    _allProjects[projectIndex] = updatedProject;
+                    SelectedProject = updatedProject;
+                    ApplyFilter();
+                    ClearForm();
+                    ErrorMessage = string.Empty;
+                    PanelMode = ProjectPanelMode.Details;
+                }
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"No se pudo crear el proyecto: {ex.Message}";
+                ErrorMessage = IsEditing
+                    ? $"No se pudo actualizar el proyecto: {ex.Message}"
+                    : $"No se pudo crear el proyecto: {ex.Message}";
             }
         }
+
         private void StartCreate(object? parameter)
         {
             PanelMode = ProjectPanelMode.Creating;
         }
-        private void CancelCreate(object? parameter)
+
+        private void CancelForm(object? parameter)
         {
-            NewProjectDescription = string.Empty;
-            NewProjectName = string.Empty;
-            PanelMode = ProjectPanelMode.Tools;
+            ClearForm();
+            ErrorMessage = string.Empty;
+            PanelMode = IsEditing && SelectedProject != null
+                ? ProjectPanelMode.Details
+                : ProjectPanelMode.Tools;
         }
+
+        private void ClearForm()
+        {
+            NewProjectName = string.Empty;
+            NewProjectDescription = string.Empty;
+        }
+
         private void ToggleStatusFilter(object? parameter)
         {
             if (parameter is ProjectStatus status)
@@ -188,6 +272,7 @@ namespace AdornoHub.ViewModels
             ApplyFilter();
             UpdateStatusOptions();
         }
+
         private void TogglePriorityFilter(object? parameter)
         {
             if (parameter is ProjectPriority priority)
@@ -216,11 +301,26 @@ namespace AdornoHub.ViewModels
                 Projects.Add(project);
             }
         }
+
+        private void StartEdit(object? parameter)
+        {
+            if (SelectedProject == null)
+            {
+                return;
+            }
+
+            NewProjectName = SelectedProject.Name;
+            NewProjectDescription = SelectedProject.Description;
+            ErrorMessage = string.Empty;
+            PanelMode = ProjectPanelMode.Editing;
+        }
+
         private void CloseDetails(object? parameter)
         {
             PanelMode = ProjectPanelMode.Tools;
             SelectedProject = null;
         }
+
         private void UpdateStatusOptions()
         {
             foreach (var option in StatusOptions)
@@ -240,15 +340,17 @@ namespace AdornoHub.ViewModels
                     : _selectedPriorities.Contains(option.Value.Value);
             }
         }
+
         private void SelectProject(object? parameter)
         {
             SelectedProject = parameter as Project;
             PanelMode = ProjectPanelMode.Details;
         }
 
-        private bool CanCreateProject(object? parameter)
+        private bool CanSaveProject(object? parameter)
         {
-            return !string.IsNullOrWhiteSpace(NewProjectName);
+            return !string.IsNullOrWhiteSpace(NewProjectName)
+                && (!IsEditing || SelectedProject != null);
         }
     }
 }

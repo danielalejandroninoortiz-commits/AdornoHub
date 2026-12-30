@@ -41,22 +41,21 @@
                             <Canvas Width="24" Height="24">
                                 <Path Data="{StaticResource CollapseIcon}"
                                       Stroke="{StaticResource SecondaryTextBrush}" StrokeThickness="2"
-                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                             </Canvas>
                         </Viewbox>
                     </Button>
-                    <TextBlock x:Name="AppTitle" Text="Adorno Hub" Style="{StaticResource PrimaryTextStyle}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                    <TextBlock x:Name="AppTitle" Text="Adorno Hub" Style="{StaticResource PrimaryTextStyle}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="4,0,0,0" />
                 </DockPanel>
                 <StackPanel x:Name="MenuBottomPanel" DockPanel.Dock="Bottom" Margin="0,0,0,8">
                     <RadioButton Content="Configuración" Style="{StaticResource MenuSecondaryButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Settings" Tag="{StaticResource SettingsIcon}" />
-                    <RadioButton Content="Acerca de" Style="{StaticResource MenuSecondaryButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="About" Tag="{StaticResource AboutIcon}"  />
+                    <RadioButton Content="Acerca de" Style="{StaticResource MenuSecondaryButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="About" Tag="{StaticResource AboutIcon}" />
                 </StackPanel>
                 <StackPanel x:Name="MenuOptionsPanel" DockPanel.Dock="Top" Margin="0,8,0,0">
-                    <RadioButton Content="Inicio" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="True" Tag="{StaticResource HomeIcon}"/>
-                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects" Tag="{StaticResource ProjectsIcon}"  />
-                    <RadioButton Content="Asistente" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Assistant" Tag="{StaticResource AssistantIcon}"/>
+                    <RadioButton Content="Inicio" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="True" Tag="{StaticResource HomeIcon}" />
+                    <RadioButton Content="Proyectos" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Projects" Tag="{StaticResource ProjectsIcon}" />
+                    <RadioButton Content="Asistente" Style="{StaticResource MenuButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="Assistant" Tag="{StaticResource AssistantIcon}" />
                 </StackPanel>
-                
             </DockPanel>
         </Border>
     </Grid>

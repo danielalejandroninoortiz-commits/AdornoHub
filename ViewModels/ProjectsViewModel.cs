@@ -6,20 +6,38 @@ namespace AdornoHub.ViewModels
 {
     internal class ProjectsViewModel : ViewModelBase
     {
-
-        private bool _isCreating;
-        public bool IsCreating
+        private Project? _selectedProject = null;
+        public Project? SelectedProject
         {
-            get => _isCreating;
+            get => _selectedProject;
             set
             {
-                if (_isCreating != value)
+                if (_selectedProject != value)
                 {
-                    _isCreating = value;
-                    OnPropertyChanged(nameof(IsCreating));
+                    _selectedProject = value;
+                    OnPropertyChanged(nameof(SelectedProject));
                 }
             }
         }
+        private ProjectPanelMode _panelMode;
+        public ProjectPanelMode PanelMode
+        {
+            get => _panelMode;
+            set
+            {
+                if (_panelMode != value)
+                {
+                    _panelMode = value;
+                    OnPropertyChanged(nameof(PanelMode));
+                    OnPropertyChanged(nameof(IsToolsMode));
+                    OnPropertyChanged(nameof(IsCreating));
+                    OnPropertyChanged(nameof(IsDetailsMode));
+                }
+            }
+        }
+        public bool IsToolsMode => PanelMode == ProjectPanelMode.Tools;
+        public bool IsCreating => PanelMode == ProjectPanelMode.Creating;
+        public bool IsDetailsMode => PanelMode == ProjectPanelMode.Details;
         private string _errorMessage = string.Empty;
         public string ErrorMessage
         {
@@ -78,7 +96,9 @@ namespace AdornoHub.ViewModels
         public ICommand CreateProjectCommand { get; }
         public ICommand ToggleStatusFilterCommand { get; }
         public ICommand TogglePriorityFilterCommand { get; }
+        public ICommand SelectProjectCommand { get; }
 
+        public ICommand CloseDetailsCommand { get; }
         public ProjectsViewModel()
         {
             _projectService = new ProjectService();
@@ -116,6 +136,8 @@ namespace AdornoHub.ViewModels
             CancelCreateCommand = new Commands.RelayCommand(CancelCreate);
             ToggleStatusFilterCommand = new Commands.RelayCommand(ToggleStatusFilter);
             TogglePriorityFilterCommand = new Commands.RelayCommand(TogglePriorityFilter);
+            SelectProjectCommand = new Commands.RelayCommand(SelectProject);
+            CloseDetailsCommand = new Commands.RelayCommand(CloseDetails);
         }
 
         private void CreateProject(object? parameter)
@@ -133,7 +155,6 @@ namespace AdornoHub.ViewModels
                 NewProjectDescription = string.Empty;
                 NewProjectName = string.Empty;
                 ErrorMessage = string.Empty;
-                IsCreating = false;
             }
             catch (Exception ex)
             {
@@ -142,13 +163,13 @@ namespace AdornoHub.ViewModels
         }
         private void StartCreate(object? parameter)
         {
-            IsCreating = true;
+            PanelMode = ProjectPanelMode.Creating;
         }
         private void CancelCreate(object? parameter)
         {
             NewProjectDescription = string.Empty;
             NewProjectName = string.Empty;
-            IsCreating = false;
+            PanelMode = ProjectPanelMode.Tools;
         }
         private void ToggleStatusFilter(object? parameter)
         {
@@ -195,6 +216,11 @@ namespace AdornoHub.ViewModels
                 Projects.Add(project);
             }
         }
+        private void CloseDetails(object? parameter)
+        {
+            PanelMode = ProjectPanelMode.Tools;
+            SelectedProject = null;
+        }
         private void UpdateStatusOptions()
         {
             foreach (var option in StatusOptions)
@@ -213,6 +239,11 @@ namespace AdornoHub.ViewModels
                     ? _selectedPriorities.Count == 0
                     : _selectedPriorities.Contains(option.Value.Value);
             }
+        }
+        private void SelectProject(object? parameter)
+        {
+            SelectedProject = parameter as Project;
+            PanelMode = ProjectPanelMode.Details;
         }
 
         private bool CanCreateProject(object? parameter)

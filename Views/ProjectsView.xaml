@@ -14,7 +14,7 @@
         </Grid.ColumnDefinitions>
         <Border Grid.Column="1" Background="{StaticResource PanelBrush}" Padding="20,24">
             <Grid>
-                <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource InverseBoolToVisibility}}">
+                <StackPanel Visibility="{Binding IsToolsMode, Converter={StaticResource BoolToVisibility}}">
                     <Button Content="Nuevo proyecto" Style="{StaticResource BaseButtonStyle}" Tag="{StaticResource AddIcon}" Command="{Binding StartCreateCommand}" Margin="0"/>
                     <TextBlock Text="Estado" Style="{StaticResource PrimaryTextStyle}" Margin="0,24,0,0"/>
                     <ItemsControl ItemsSource="{Binding StatusOptions}" Margin="0,4,0,0">
@@ -39,11 +39,26 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <ToggleButton Style="{StaticResource FilterButtonStyle}" Command="{Binding DataContext.TogglePriorityFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Content="{Binding Label}" IsChecked="{Binding IsSelected}" CommandParameter="{Binding Value}"/>
+                               
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </StackPanel>
-                
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding IsDetailsMode, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <Button Content="Volver" Style="{StaticResource BaseButtonStyle}" Background="{StaticResource GhostBrush}" Margin="0" HorizontalAlignment="Left" Command="{Binding CloseDetailsCommand}" Tag="{StaticResource CollapseIcon}"/>
+                        <TextBlock Text="{Binding SelectedProject.Name}" Style="{StaticResource SubtitleTextStyle}" TextWrapping="Wrap" Margin="0,12,0,16"/>
+                        <TextBlock Text="Descripción" Style="{StaticResource NoteTextStyle}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding SelectedProject.Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                        <TextBlock Text="Estado" Style="{StaticResource NoteTextStyle}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding SelectedProject.Status, Converter={StaticResource StatusToText}}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,16"/>
+                        <TextBlock Text="Prioridad" Style="{StaticResource NoteTextStyle}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding SelectedProject.Priority, Converter={StaticResource PriorityToText}}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,16"/>
+                        <TextBlock Text="Creado" Style="{StaticResource NoteTextStyle}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding SelectedProject.CreatedAtLocal, StringFormat='{}{0:%d} de {0:MMMM} {0:yyyy}'}" Style="{StaticResource BodyTextStyle}"/>
+                    </StackPanel>
+                </ScrollViewer>
                 <StackPanel Visibility="{Binding IsCreating, Converter={StaticResource BoolToVisibility}}">
                     <TextBlock Text="Nuevo proyecto" Style="{StaticResource SubtitleTextStyle}"/>
                     <TextBlock Text="Nombre" Style="{StaticResource NoteTextStyle}" Margin="0,16,0,0"/>
@@ -88,7 +103,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="16" Margin="0,0,16,16">
+                            <Button Style="{StaticResource CardButtonStyle}" Command="{Binding DataContext.SelectProjectCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Name}" Style="{StaticResource SubtitleTextStyle}"/>
                                     <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,8,0,12" />
@@ -157,10 +172,10 @@
                                             </Rectangle>
                                             <TextBlock Text="{Binding Priority, Converter={StaticResource PriorityToText}}" Style="{StaticResource NoteTextStyle}" Margin="6,0,0,0" Foreground="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type StackPanel}}}" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding CreatedAtLocal, StringFormat='{}{0:d MMM}'}" Style="{StaticResource NoteTextStyle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding CreatedAtLocal, StringFormat='{}{0:%d} de {0:MMM}'}" Style="{StaticResource NoteTextStyle}" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </StackPanel>
-                            </Border>
+                            </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

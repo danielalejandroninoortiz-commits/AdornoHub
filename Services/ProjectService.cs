@@ -42,6 +42,7 @@ namespace AdornoHub.Services
                 existingProject.Description = project.Description;
                 existingProject.TargetDate = project.TargetDate;
                 existingProject.Status = project.Status;
+                existingProject.Priority = project.Priority;
                 context.SaveChanges();
                 return true;
             }

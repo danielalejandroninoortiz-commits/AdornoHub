@@ -175,63 +175,71 @@ namespace AdornoHub.ViewModels
             StartEditCommand = new Commands.RelayCommand(StartEdit);
         }
 
+        // El formulario sirve para crear y para editar: SaveProject solo decide cuál de los dos hacer
         private void SaveProject(object? parameter)
+        {
+            if (IsEditing)
+            {
+                UpdateSelectedProject();
+            }
+            else
+            {
+                CreateNewProject();
+            }
+        }
+
+        private void CreateNewProject()
         {
             try
             {
-                if (IsCreating)
+                var project = new Project
                 {
-                    var project = new Project
-                    {
-                        Name = NewProjectName,
-                        Description = NewProjectDescription
-                    };
-                    _projectService.CreateProject(project);
-                    _allProjects.Insert(0, project);
-                    ApplyFilter();
-                    ClearForm();
-                    ErrorMessage = string.Empty;
-                    PanelMode = ProjectPanelMode.Tools;
-                }
-                else if (IsEditing && SelectedProject is { } selectedProject)
-                {
-                    var updatedProject = new Project
-                    {
-                        Id = selectedProject.Id,
-                        Name = NewProjectName,
-                        Description = NewProjectDescription,
-                        CreatedAt = selectedProject.CreatedAt,
-                        TargetDate = selectedProject.TargetDate,
-                        Status = selectedProject.Status,
-                        Priority = selectedProject.Priority
-                    };
-
-                    var projectIndex = _allProjects.FindIndex(project => project.Id == updatedProject.Id);
-                    if (projectIndex < 0)
-                    {
-                        ErrorMessage = "El proyecto seleccionado ya no está en la lista.";
-                        return;
-                    }
-
-                    if (!_projectService.UpdateProject(updatedProject))
-                    {
-                        ErrorMessage = "No se encontró el proyecto para actualizar.";
-                        return;
-                    }
-
-                    _allProjects[projectIndex] = updatedProject;
-                    SelectedProject = updatedProject;
-                    ApplyFilter();
-                    ClearForm();
-                    ErrorMessage = string.Empty;
-                    PanelMode = ProjectPanelMode.Details;
-                }
+                    Name = NewProjectName,
+                    Description = NewProjectDescription
+                };
+                _projectService.CreateProject(project);
+                _allProjects.Insert(0, project);
+                ApplyFilter();
+                ClearForm();
+                ErrorMessage = string.Empty;
+                PanelMode = ProjectPanelMode.Tools;
             }
             catch (Exception ex)
             {
-                ErrorMessage = IsEditing
-                    ? $"No se pudo actualizar el proyecto: {ex.Message}"
-                    : $"No se pudo crear el proyecto: {ex.Message}";
+                ErrorMessage = $"No se pudo crear el proyecto: {ex.Message}";
+            }
+        }
+
+        private void UpdateSelectedProject()
+        {
+            if (SelectedProject == null)
+            {
+                return;
+            }
+
+            try
+            {
+                SelectedProject.Name = NewProjectName;
+                SelectedProject.Description = NewProjectDescription;
+
+                // UpdateProject devuelve false si el proyecto ya no existe en la base
+                if (!_projectService.UpdateProject(SelectedProject))
+                {
+                    ErrorMessage = "No se encontró el proyecto en la base de datos.";
+                    return;
+                }
+
+                // Project no avisa cuando cambia: las tarjetas se vuelven a dibujar con ApplyFilter,
+                // y el panel de detalle se actualiza avisando a mano que cambió SelectedProject
+                ApplyFilter();
+                OnPropertyChanged(nameof(SelectedProject));
+                ClearForm();
+                ErrorMessage = string.Empty;
+                PanelMode = ProjectPanelMode.Details;
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"No se pudieron guardar los cambios: {ex.Message}";
             }
         }
 
@@ -244,9 +252,8 @@ namespace AdornoHub.ViewModels
         {
             ClearForm();
             ErrorMessage = string.Empty;
-            PanelMode = IsEditing && SelectedProject != null
-                ? ProjectPanelMode.Details
-                : ProjectPanelMode.Tools;
+            // Se pregunta el modo antes de cambiarlo: al cancelar una edición se vuelve al proyecto
+            PanelMode = IsEditing ? ProjectPanelMode.Details : ProjectPanelMode.Tools;
         }
 
         private void ClearForm()
@@ -349,8 +356,7 @@ namespace AdornoHub.ViewModels
 
         private bool CanSaveProject(object? parameter)
         {
-            return !string.IsNullOrWhiteSpace(NewProjectName)
-                && (!IsEditing || SelectedProject != null);
+            return !string.IsNullOrWhiteSpace(NewProjectName);
         }
     }
 }

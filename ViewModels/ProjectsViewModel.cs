@@ -228,7 +228,13 @@ namespace AdornoHub.ViewModels
                     ErrorMessage = "No se encontró el proyecto en la base de datos.";
                     return;
                 }
-
+                foreach (var forms in FormStatusOptions)
+                {
+                    if (forms.IsSelected == true)
+                    {
+                        SelectedProject.Status = forms.Value.Value;
+                    }
+                }
                 // Project no avisa cuando cambia: las tarjetas se vuelven a dibujar con ApplyFilter,
                 // y el panel de detalle se actualiza avisando a mano que cambió SelectedProject
                 ApplyFilter();
@@ -241,6 +247,7 @@ namespace AdornoHub.ViewModels
             {
                 ErrorMessage = $"No se pudieron guardar los cambios: {ex.Message}";
             }
+
         }
 
         private void StartCreate(object? parameter)
@@ -320,6 +327,11 @@ namespace AdornoHub.ViewModels
             NewProjectDescription = SelectedProject.Description;
             ErrorMessage = string.Empty;
             PanelMode = ProjectPanelMode.Editing;
+            foreach (var statusForm in FormStatusOptions)
+            {
+
+                statusForm.IsSelected = statusForm.Value == SelectedProject.Status;
+            }
         }
 
         private void CloseDetails(object? parameter)

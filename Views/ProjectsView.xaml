@@ -65,6 +65,36 @@
                     <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectName, UpdateSourceTrigger=PropertyChanged}" />
                     <TextBlock Text="Descripción (opcional)" Style="{StaticResource NoteTextStyle}" Margin="0,16,0,0" />
                     <TextBox Style="{StaticResource TextBoxStyle}" Margin="0,4,0,0" Text="{Binding NewProjectDescription, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" Height="60" />
+                    <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibility}}" Margin="0,16,0,0">
+                        <TextBlock Text="Estado" Style="{StaticResource PrimaryTextStyle}" />
+                        <ItemsControl ItemsSource="{Binding FormStatusOptions}" Margin="0,4,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <RadioButton Style="{StaticResource FilterButtonStyle}" GroupName="FormStatus" Content="{Binding Label}" IsChecked="{Binding IsSelected}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibility}}" Margin="0,16,0,0">
+                        <TextBlock Text="Prioridad" Style="{StaticResource PrimaryTextStyle}" />
+                        <ItemsControl ItemsSource="{Binding FormPriorityOptions}" Margin="0,4,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <RadioButton Style="{StaticResource FilterButtonStyle}" GroupName="FormPriority" Content="{Binding Label}" IsChecked="{Binding IsSelected}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
                         <Button Content="Cancelar" Style="{StaticResource BaseButtonStyle}" Command="{Binding CancelFormCommand}" Background="{StaticResource GhostBrush}" Margin="0" />
                         <Button Content="{Binding FormSubmitText}" Style="{StaticResource BaseButtonStyle}" Command="{Binding SaveProjectCommand}" Margin="8,0,0,0" />

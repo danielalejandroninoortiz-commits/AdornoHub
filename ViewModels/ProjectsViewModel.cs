@@ -21,6 +21,19 @@ namespace AdornoHub.ViewModels
                 }
             }
         }
+        private bool _isConfirmingDelete;
+        public bool IsConfirmingDelete
+        {
+            get => _isConfirmingDelete;
+            set
+            {
+                if (_isConfirmingDelete != value)
+                {
+                    _isConfirmingDelete = value;
+                    OnPropertyChanged(nameof(IsConfirmingDelete));
+                }
+            }
+        }
 
         private ProjectPanelMode _panelMode;
 
@@ -118,7 +131,9 @@ namespace AdornoHub.ViewModels
         public ICommand SelectProjectCommand { get; }
         public ICommand CloseDetailsCommand { get; }
         public ICommand StartEditCommand { get; }
-
+        public ICommand StartDeleteCommand { get; }
+        public ICommand CancelDeleteCommand { get; }
+        public ICommand DeleteProjectCommand { get; }
         public ProjectsViewModel()
         {
             _projectService = new ProjectService();
@@ -173,6 +188,9 @@ namespace AdornoHub.ViewModels
             SelectProjectCommand = new Commands.RelayCommand(SelectProject);
             CloseDetailsCommand = new Commands.RelayCommand(CloseDetails);
             StartEditCommand = new Commands.RelayCommand(StartEdit);
+            StartDeleteCommand = new Commands.RelayCommand(StartDelete);
+            CancelDeleteCommand = new Commands.RelayCommand(CancelDelete);
+            DeleteProjectCommand = new Commands.RelayCommand(DeleteProject);
         }
 
         // El formulario sirve para crear y para editar: SaveProject solo decide cuál de los dos hacer
@@ -192,6 +210,7 @@ namespace AdornoHub.ViewModels
         {
             try
             {
+                IsConfirmingDelete = false;
                 var project = new Project
                 {
                     Name = NewProjectName,
@@ -212,6 +231,7 @@ namespace AdornoHub.ViewModels
 
         private void UpdateSelectedProject()
         {
+            IsConfirmingDelete = false;
             if (SelectedProject == null)
             {
                 return;
@@ -260,9 +280,44 @@ namespace AdornoHub.ViewModels
 
         private void StartCreate(object? parameter)
         {
+            IsConfirmingDelete = false;
             PanelMode = ProjectPanelMode.Creating;
         }
+        private void StartDelete(object? parameter)
+        {
+            IsConfirmingDelete = true;
+        }
+        private void CancelDelete(object? parameter)
+        {
+            IsConfirmingDelete = false;
+        }
+        private void DeleteProject(object? parameter)
+        {
+            if (SelectedProject == null)
+            {
+                return;
+            }
+            try
+            {
 
+                if (!_projectService.DeleteProject(SelectedProject.Id))
+                {
+                    ErrorMessage = "No se encontró el proyecto";
+                    return;
+                }
+                _allProjects.Remove(SelectedProject);
+                SelectedProject = null;
+                ApplyFilter();
+                IsConfirmingDelete = false;
+
+                PanelMode = ProjectPanelMode.Tools;
+
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Error, no se pudo borrar el proyecto: {ex.Message}";
+            }
+        }
         private void CancelForm(object? parameter)
         {
             ClearForm();
@@ -326,6 +381,7 @@ namespace AdornoHub.ViewModels
 
         private void StartEdit(object? parameter)
         {
+            IsConfirmingDelete = false;
             if (SelectedProject == null)
             {
                 return;

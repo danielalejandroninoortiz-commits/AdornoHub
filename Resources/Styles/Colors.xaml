@@ -22,4 +22,5 @@
     <SolidColorBrush x:Key="PriorityMediumBrush" Color="#E8B86B" />
     <SolidColorBrush x:Key="PriorityHighBrush" Color="#F09A8C" />
     <SolidColorBrush x:Key="IndicatorOffBrush" Color="#3A3A4E" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#F09A8C"/>
 </ResourceDictionary>

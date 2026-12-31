@@ -1,4 +1,4 @@
-﻿go# Roadmap — Adorno Hub
+﻿# Roadmap — Adorno Hub
 
 Plan de desarrollo incremental. No hay fechas límite ni promesas de publicación; las prioridades pueden cambiar según lo que se aprenda al construir la aplicación.
 
@@ -10,18 +10,20 @@ Plan de desarrollo incremental. No hay fechas límite ni promesas de publicació
 - [x] Layout de dos columnas, menú plegable, íconos provisionales y animaciones de botones.
 - [x] EF Core con SQLite y migraciones.
 - [x] Crear y listar proyectos desde la interfaz, con manejo inicial de fallos.
-- [x] Documentar el tratamiento de errores y su formato de códigos ([EXCEPCIONES.md](EXCEPCIONES.md)). Lo que falta (mostrar el código en los mensajes, limpiar el aviso al cancelar) sigue en las próximas etapas.
+- [x] Documentar el tratamiento de errores y su formato de códigos ([EXCEPCIONES.md](EXCEPCIONES.md)). Lo que falta (mostrar el código en los mensajes) sigue en las próximas etapas.
 - [x] Habilitar navegación por íconos al plegar el menú.
 
 ## Etapa 2 — Proyectos utilizables (avance actual)
 
-- [ ] Completar edición: nombre, descripción, estado, prioridad y fecha objetivo.
-- [ ] Eliminación con confirmación.
-- [ ] Formulario que aparece al solicitar una acción; cancelar sin perder datos guardados.
-- [ ] Búsqueda, orden y filtros.
+- [ ] Completar edición: nombre, descripción, estado, prioridad y fecha objetivo. (Falta la fecha objetivo.)
+- [x] Eliminación con confirmación.
+- [x] Formulario que aparece al solicitar una acción; cancelar sin perder datos guardados.
+- [ ] Búsqueda, orden y filtros. (Filtros por estado y prioridad hechos; faltan búsqueda y orden.)
 - [ ] Respuestas visibles y estados de vacío, carga, éxito y error.
 - [ ] Pulir layout, tarjetas, tamaño mínimo y teclado según la guía de diseño.
-- [ ] Comprobar el CRUD completo y la persistencia tras reiniciar.
+- [x] Comprobar el CRUD completo y la persistencia tras reiniciar.
+- [ ] Separar la base de datos de desarrollo de la real, para que probar con F5 o aplicar una migración no toque los datos de uso.
+- [ ] Publicar la app con su ícono provisorio y abrirla desde un acceso directo, sin Visual Studio.
 
 Criterio de cierre: administrar proyectos reales sin depender de Visual Studio ni editar la base de datos manualmente.
 
@@ -33,7 +35,7 @@ Criterio de cierre: administrar proyectos reales sin depender de Visual Studio n
 - [ ] Recordatorios y persistencia de cada módulo.
 - [ ] Inicio con datos reales, pendientes y accesos rápidos.
 - [ ] Configuración y Acerca de con información útil.
-- [ ] Publicación de una versión de escritorio y pruebas en el equipo objetivo.
+- [ ] Probar la versión publicada con todos los módulos en el equipo objetivo.
 
 Criterio de cierre: el Hub ya es útil sin IA ni conexión a Internet.
 

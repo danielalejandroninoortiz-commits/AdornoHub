@@ -6,21 +6,21 @@ Es un proyecto personal de aprendizaje y uso real, desarrollado en C# con WPF y 
 
 ## Estado actual
 
-**En desarrollo.** La sección de Proyectos ya está conectada a la base de datos; las demás funcionalidades se incorporarán de forma incremental.
+**En desarrollo.** Etapa 1 completada; Etapa 2 en curso. La sección de Proyectos ya permite crear, ver, editar, eliminar y filtrar; las demás funcionalidades se incorporarán de forma incremental.
 
 | Área | Estado |
 |---|---|
-| Ventana principal | Dos columnas: menú lateral plegable y contenido de la sección activa |
+| Ventana principal | Dos columnas: menú lateral plegable (plegado, solo íconos con tooltip) y contenido de la sección activa |
 | Navegación | Inicio, Proyectos, Asistente, Configuración y Acerca de mediante MVVM |
 | Diseño | Tema oscuro, recursos XAML globales, íconos vectoriales provisionales, botones con plantilla propia y animaciones |
-| Proyectos | Creación, listado desde SQLite, orden por fecha de creación descendente, estado y prioridad visibles en español |
-| Edición y eliminación | Métodos existentes en el servicio; todavía sin conexión a la interfaz. La actualización de prioridad está pendiente |
+| Proyectos | Crear, ver el detalle al tocar una tarjeta, editar nombre, descripción, estado y prioridad, y eliminar con confirmación. Lista ordenada por fecha de creación descendente |
+| Filtros | Por estado y por prioridad, con varios valores a la vez y combinados entre sí |
 | Persistencia | EF Core Code First, SQLite local y migraciones al iniciar |
-| Errores de datos | Manejo inicial de errores de arranque, carga y creación de proyectos |
+| Errores de datos | Avisos al arrancar, cargar, crear, guardar y eliminar. Causas y códigos documentados en [EXCEPCIONES.md](Docs/EXCEPCIONES.md) |
 | Asistente | Chat experimental con respuesta fija; sin IA ni historial persistente |
 | Inicio, Configuración y Acerca de | Vistas preliminares; Inicio conserva una prueba de comandos y binding |
 
-El menú plegado todavía oculta las opciones de navegación; falta permitir su uso mediante los íconos. El diseño de las tarjetas, formularios y paneles de herramientas continúa en desarrollo.
+Pendiente en Proyectos: la fecha objetivo en el formulario, búsqueda y orden, el estado vacío y el hover de las tarjetas. Para cerrar la Etapa 2 falta además separar la base de desarrollo de la real y publicar la app para usarla sin Visual Studio.
 
 ## Objetivos
 
@@ -81,6 +81,8 @@ dotnet run
 También se puede abrir `AdornoHub.csproj` en Visual Studio y ejecutar con F5.
 
 En el arranque, la aplicación intenta crear o actualizar la base de datos mediante migraciones. El archivo se guarda en `%LocalAppData%\AdornoHub\adornohub.db`. No necesita un servidor MySQL.
+
+> **Atención:** por ahora, la versión que se ejecuta desde Visual Studio y una versión publicada usan **el mismo archivo**. Separarlas está pendiente en la Etapa 2.
 
 ## Documentación
 

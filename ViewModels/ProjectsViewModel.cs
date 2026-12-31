@@ -302,7 +302,7 @@ namespace AdornoHub.ViewModels
 
                 if (!_projectService.DeleteProject(SelectedProject.Id))
                 {
-                    ErrorMessage = "No se encontró el proyecto";
+                    ErrorMessage = "No se encontró el proyecto en la base de datos.";
                     return;
                 }
                 _allProjects.Remove(SelectedProject);
@@ -315,7 +315,7 @@ namespace AdornoHub.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = $"Error, no se pudo borrar el proyecto: {ex.Message}";
+                ErrorMessage = $"No se pudo eliminar el proyecto: {ex.Message}";
             }
         }
         private void CancelForm(object? parameter)

@@ -1,4 +1,4 @@
-# Base de datos — Adorno Hub
+﻿# Base de datos — Adorno Hub
 
 ## 1. Decisiones
 
@@ -10,7 +10,7 @@
 
 El archivo de datos de trabajo no debe subirse a Git. Las migraciones y el snapshot sí forman parte del código versionado.
 
-## 2. Esquema actual (2026-12-20)
+## 2. Esquema actual (2026-12-30)
 
 Según el contexto y `Migrations/AdornoDBContextModelSnapshot.cs`, existe una entidad del Hub: `Project`, que se mapea a `Projects`. EF Core mantiene además su historial interno de migraciones.
 
@@ -45,7 +45,9 @@ No reasignar los valores numéricos sin planificar una migración de los datos e
 
 ## 3. Operaciones actuales
 
-`Services/ProjectService.cs` contiene creación, listado, búsqueda por ID, actualización y eliminación. La creación y lectura de la lista están conectadas a la interfaz. La edición y eliminación todavía no; además, `UpdateProject` necesita incluir `Priority`.
+`Services/ProjectService.cs` contiene creación, listado, búsqueda por ID, actualización y eliminación. Todas están conectadas a la interfaz salvo la búsqueda por ID. `UpdateProject` copia el nombre, la descripción, la fecha objetivo, el estado y la prioridad; la fecha objetivo todavía no se puede editar desde la interfaz.
+
+En el ViewModel, los cambios se guardan **primero en la base y después en la lista de la pantalla**, para que la pantalla no muestre algo que no se guardó. La edición es una excepción parcial: modifica el proyecto en memoria antes de guardarlo, así que si guardar falla, la pantalla puede mostrar un valor que no está en la base hasta reiniciar.
 
 ## 4. Modelo previsto
 
@@ -84,5 +86,6 @@ No editar una migración ya aplicada sin considerar las bases que la tienen regi
 - Usar datos ficticios y una base separada para probar cambios de esquema o fallos de persistencia.
 - Comprobar creación de una base vacía, migración de una base con datos, guardado y lectura tras reiniciar, y manejo de fallos sin pérdida de entradas.
 - No borrar la base real para probar una migración. El mecanismo de respaldo/restauración dentro de la app se encuentra pendiente.
+- **Pendiente:** hoy la ejecución desde Visual Studio y una versión publicada usan el mismo archivo. Antes de cargar datos reales, la versión de desarrollo tiene que usar una base propia.
 
 Ver [Arquitectura](ARQUITECTURA.md) y [Requisitos](REQUISITOS.md).

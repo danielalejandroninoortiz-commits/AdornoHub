@@ -1,4 +1,4 @@
-# Errores y excepciones — Adorno Hub
+﻿# Errores y excepciones — Adorno Hub
 
 Catálogo de los errores que ya aparecieron en la app: qué los causa, cómo se ven, cómo se arreglan y cómo se evitan. La lista crece solo cuando aparece un error real; no se agregan códigos "por si acaso".
 
@@ -23,13 +23,15 @@ Reglas:
 
 ## 2. Dónde se atrapan los errores hoy
 
-Son los únicos tres lugares con `try`/`catch`:
+Son los únicos lugares con `try`/`catch`:
 
 | Lugar | Qué se intenta | Qué ve el usuario si falla | Qué pasa después |
 |---|---|---|---|
 | `App.xaml.cs`, `OnStartup` | Aplicar las migraciones (`Database.Migrate()`) | Un `MessageBox` "Error fatal": *"Error, no se pudo abrir la base de datos"* y el detalle | La app se cierra (`Shutdown()`), porque sin base no puede funcionar |
 | `ProjectsViewModel`, constructor | Cargar los proyectos | Aviso en la sección: *"No se pudieron cargar los proyectos: …"* | La app sigue abierta; la lista queda vacía |
-| `ProjectsViewModel`, `CreateProject` | Guardar un proyecto nuevo | Aviso en la sección: *"No se pudo crear el proyecto: …"* | El formulario queda abierto y conserva lo escrito |
+| `ProjectsViewModel`, `CreateNewProject` | Guardar un proyecto nuevo | Aviso en la sección: *"No se pudo crear el proyecto: …"* | El formulario queda abierto y conserva lo escrito |
+| `ProjectsViewModel`, `UpdateSelectedProject` | Guardar los cambios de un proyecto | *"No se pudieron guardar los cambios: …"*, o *"No se encontró el proyecto en la base de datos."* si ya no existe | El formulario queda abierto |
+| `ProjectsViewModel`, `DeleteProject` | Eliminar el proyecto elegido | *"No se pudo eliminar el proyecto: …"*, o *"No se encontró el proyecto en la base de datos."* | El proyecto sigue en la lista y en el panel |
 
 ---
 
@@ -65,7 +67,7 @@ No tienen código porque no son fallas de la base ni del usuario: son **protecci
 
 | Dónde | Excepción | Cuándo se lanza | Por qué no debería pasar hoy |
 |---|---|---|---|
-| `Project.Name` (`set`) | `ArgumentException` | El nombre está vacío o solo tiene espacios | `CanCreateProject` desactiva el botón si el nombre está vacío |
+| `Project.Name` (`set`) | `ArgumentException` | El nombre está vacío o solo tiene espacios | `CanSaveProject` desactiva el botón si el nombre está vacío |
 | `Project.Description` (`set`) | `ArgumentNullException` | Se asigna `null` | El formulario siempre manda un texto, aunque sea vacío |
 | Constructor de `RelayCommand` | `ArgumentNullException` | Se crea un comando sin método `execute` | Todos los comandos se crean con su método |
 | `MainViewModel.Navigate` (`default` del `switch`) | `ArgumentException` | Un `CommandParameter` del menú no corresponde a ninguna sección | *Fail fast*: un nombre mal escrito en el XAML se nota la primera vez que se toca el botón |
@@ -82,4 +84,5 @@ No tienen código porque no son fallas de la base ni del usuario: son **protecci
 ## 6. Pendiente
 
 - Mostrar el código en los mensajes (por ejemplo, *"No se pudo crear el proyecto (SD-02)"*). Hoy los códigos solo están en este documento, porque el `catch` atrapa `Exception` en general y no distingue la causa.
-- Al cancelar el formulario de "Nuevo proyecto", limpiar también `ErrorMessage`. Hoy, si crear falló y se cancela, el aviso queda en pantalla.
+- Si guardar una edición falla, el proyecto ya quedó modificado en memoria (ver [ARQUITECTURA.md](ARQUITECTURA.md), deuda técnica).
+- Resuelto el 2026-12-30: al cancelar el formulario, `CancelForm` limpia también `ErrorMessage`.

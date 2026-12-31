@@ -63,7 +63,7 @@
                                 <TextBlock Text="¿Estás seguro de borrar este proyecto? Esta acción es irreversible" TextWrapping="Wrap" Style="{StaticResource BodyTextStyle}"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
                                     <Button Content="Cancelar" Style="{StaticResource BaseButtonStyle}" Command="{Binding CancelDeleteCommand}" Margin="0"/>
-                                    <Button Content="Sí, Eliminar" Style="{StaticResource BaseButtonStyle}" Margin="8,0,0,0" Command="{Binding DeleteProjectCommand}"/>
+                                    <Button Content="Sí, eliminar" Style="{StaticResource BaseButtonStyle}" Margin="8,0,0,0" Command="{Binding DeleteProjectCommand}"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>

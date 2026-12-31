@@ -1,6 +1,6 @@
-# Requisitos de software — Adorno Hub
+﻿# Requisitos de software — Adorno Hub
 
-**Estado:** documento vivo, primera versión (2026-12-20).
+**Estado:** documento vivo, primera versión (2026-12-20), estados actualizados el 2026-12-30.
 
 ## 1. Propósito y alcance
 
@@ -17,12 +17,12 @@ Estados: **Implementado** = existe en el código actual; **Parcial** = existe un
 | ID | Requisito | Estado |
 |---|---|---|
 | RF-01 | Navegar entre las secciones desde un menú lateral, indicando la sección activa. | Implementado |
-| RF-02 | Plegar y desplegar el menú sin perder la posibilidad de navegar mediante íconos. | Parcial |
+| RF-02 | Plegar y desplegar el menú sin perder la posibilidad de navegar mediante íconos. | Implementado |
 | RF-03 | Mostrar en Inicio un resumen de proyectos, tareas próximas, pendientes y accesos rápidos. | Pendiente |
 | RF-04 | Crear y consultar proyectos con nombre obligatorio y descripción opcional. | Implementado |
-| RF-05 | Editar nombre, descripción, estado, prioridad y fecha objetivo de un proyecto. | Parcial: servicio incompleto, sin interfaz |
-| RF-06 | Eliminar proyectos con confirmación y actualizar el listado. | Parcial: método de servicio, sin interfaz |
-| RF-07 | Mostrar proyectos recientes primero y permitir búsqueda, orden y filtros por estado o prioridad. | Parcial: orden descendente por creación |
+| RF-05 | Editar nombre, descripción, estado, prioridad y fecha objetivo de un proyecto. | Parcial: falta la fecha objetivo |
+| RF-06 | Eliminar proyectos con confirmación y actualizar el listado. | Implementado |
+| RF-07 | Mostrar proyectos recientes primero y permitir búsqueda, orden y filtros por estado o prioridad. | Parcial: recientes primero y filtros por estado y prioridad; faltan búsqueda y orden |
 | RF-08 | Crear, editar, completar y eliminar tareas, asociadas o no a proyectos según el modelo definitivo. | Pendiente |
 | RF-09 | Mostrar fecha límite de una tarea y tiempo restante; distinguir vencidas, próximas y completadas. | Pendiente |
 | RF-10 | Crear y editar apuntes en Markdown, guardar el texto y visualizar su formato. | Pendiente |

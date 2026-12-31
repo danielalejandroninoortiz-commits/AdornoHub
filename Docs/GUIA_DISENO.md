@@ -1,4 +1,4 @@
-# Guía de diseño — Adorno Hub
+﻿# Guía de diseño — Adorno Hub
 
 Reglas visuales de la app. Si algo de la interfaz no está aquí, primero se decide y se agrega a esta guía, y después se implementa.
 
@@ -22,7 +22,10 @@ Archivo: `Resources/Styles/Colors.xaml`
 | `InputBrush` | `#181824` | Fondo de campos de texto. Más oscuro que el panel que lo contiene, para que se vea "hundido" |
 | `ButtonHoverBrush` | `#383850` | Fondo de botón con el mouse encima (disponible; la plantilla de botón usa `ButtonHoverColor`) |
 | `AccentBrush` | `#8B7CF6` | Elemento activo: la barrita y el ícono de la sección seleccionada en el menú, foco, bordes de la acción principal |
-| `GhostBrush` | `#00383850` | Fondo de botones "sin fondo" (Configuración, Acerca de, plegar el menú). Transparente, pero con el tono del hover |
+| `GhostBrush` | `#00383850` | Fondo de botones "sin fondo" (Configuración, Acerca de, plegar el menú, Cancelar, Volver, Eliminar). Transparente, pero con el tono del hover |
+| `PillBrush` | `#262636` | Fondo de las pastillas de estado y de las píldoras de filtro sin marcar, y de la confirmación de eliminar |
+| `IndicatorOffBrush` | `#3A3A4E` | Barritas apagadas del indicador de prioridad |
+| `DangerBrush` | `#F09A8C` | Texto de las acciones que no se pueden deshacer ("Eliminar"). Mismo tono que `PriorityHighBrush`, con un nombre por función |
 
 ### Recursos de tipo `Color`
 
@@ -36,19 +39,19 @@ Las animaciones no pueden animar un `SolidColorBrush` de un recurso, porque WPF 
 
 Orden en `Colors.xaml`: primero los `Color`, después los `Brush` que los usan.
 
-### Colores propuestos (pendientes de implementar)
+### Superficies propuestas (pendientes de implementar)
 
-Vienen de la Propuesta C del mockup. Todos tienen contraste de 4.5:1 o más sobre los fondos donde se usan.
-
-**Superficies**
+Vienen de la Propuesta C del mockup.
 
 | Recurso | Hex | Uso |
 |---|---|---|
 | `CardHoverBrush` | `#232334` | Fondo de una tarjeta con el mouse encima |
 | `BorderBrush` | `#2D2D3F` | Borde de campos de texto, chips sin seleccionar y la línea que separa bloques en un panel |
 | `CardHoverBorderBrush` | `#3A3A52` | Borde de una tarjeta con el mouse encima |
-| `PillBrush` | `#262636` | Fondo de la pastilla de estado |
-| `IndicatorOffBrush` | `#3A3A4E` | Barritas apagadas del indicador de prioridad |
+
+### Colores de estado y prioridad (implementados)
+
+Todos tienen contraste de 4.5:1 o más sobre los fondos donde se usan.
 
 **Estado de un proyecto** (texto de la pastilla)
 
@@ -126,9 +129,9 @@ Regla: márgenes y padding en múltiplos de 4. Los `Padding` de los botones ya l
 | Elemento | `CornerRadius` | Estado |
 |---|---|---|
 | Botones | 6 | implementado (en la plantilla de `BaseButtonStyle`) |
-| Tarjetas, avisos y paneles flotantes | 8 | implementado en las tarjetas de `ProjectsView` (local; falta pasarlo a un estilo) |
+| Tarjetas, avisos y paneles flotantes | 8 | implementado (`CardButtonStyle`, confirmación de eliminar) |
 | Campos de texto, controles segmentados | 6 | propuesto |
-| Chips de filtro y pastillas de estado | completamente redondeados (la mitad de su alto) | propuesto |
+| Píldoras de filtro y pastillas de estado | completamente redondeados (la mitad de su alto) | implementado: 14 en `FilterButtonStyle` (28 de alto) y 12 en las pastillas |
 
 ---
 
@@ -140,7 +143,7 @@ Decidida a partir del mockup de estructura (Propuesta C): https://claude.ai/arti
 
 | Zona | Ancho | Fondo | Contenido | Estado |
 |---|---|---|---|---|
-| Menú izquierdo | 220 abierto / 56 plegado | `PanelBrush` | Navegación entre secciones | implementado. Plegado: por ahora oculta todo salvo el botón; pendiente mostrar solo los íconos |
+| Menú izquierdo | 220 abierto / 56 plegado | `PanelBrush` | Navegación entre secciones | implementado, también plegado |
 | Contenido | `*` | `BackgroundBrush` | La View de la sección activa (`ContentControl`) | implementado |
 
 - `MainWindow` tiene **solo 2 columnas**. El panel derecho fijo de 260 se elimina: ahora cada sección trae el suyo (ver "Panel de herramientas").
@@ -152,7 +155,7 @@ Decidida a partir del mockup de estructura (Propuesta C): https://claude.ai/arti
 - **Arriba:** el nombre "Adorno Hub" (16, SemiBold) y, a su derecha, el botón de plegar el menú.
 - **Grupo principal** (contenido de la app): Inicio, Proyectos, Asistente y, a futuro, Tareas, Recordatorios, Apuntes e Ideas. Botones de 40 de alto, 8 entre ellos, con ícono + texto (14). La sección activa lleva la barrita de `AccentBrush` y el texto en SemiBold.
 - **Abajo del todo** (de la app, no contenido): Configuración y Acerca de. Sin fondo, texto `SecondaryTextBrush`, 36 de alto, con ícono + texto.
-- **Plegado:** solo los íconos, sin texto. Hasta que existan los íconos, el menú plegado no se usa.
+- **Plegado:** solo los íconos, centrados, con un tooltip con el nombre de la sección. Los botones pasan a 8 de margen y 10 de padding a los costados, para que en 56 de ancho entre el ícono de 16 entero. El título "Adorno Hub" se oculta.
 
 ### Estructura de una sección
 
@@ -175,14 +178,16 @@ A la derecha del contenido, **dentro de cada View** (una segunda columna de su `
   1. La acción principal de la sección, destacada (`PrimaryButtonStyle`): "Nuevo proyecto", "Nueva tarea"...
   2. Controles para cambiar lo que se ve: ordenar, filtrar.
   3. Al final, separado por una línea de `BorderBrush`, información de resumen.
-- **Al crear o editar**, el panel se reemplaza por el formulario, con "Cancelar" y la acción de confirmar. Al terminar o cancelar, vuelve a las herramientas.
+- **Al crear o editar**, el panel se reemplaza por el formulario, con "Cancelar" y la acción de confirmar. Crear y editar usan **el mismo formulario**; al editar se agregan el estado y la prioridad, como píldoras de las que se elige una. Al terminar o cancelar, vuelve a donde estaba: las herramientas al crear, el proyecto al editar.
+- **Al tocar un elemento de la lista** (una tarjeta), el panel muestra ese elemento: sus datos, "Volver", "Editar" y "Eliminar". Decidido el 2026-12-29 en lugar del menú ⋯ de cada tarjeta: es un clic en vez de dos, y aprovecha el panel.
+- **Eliminar pide confirmación dentro del panel**, no con una ventana emergente: un recuadro con la pregunta, "Cancelar" y "Sí, eliminar". Mientras está abierta, "Editar" y "Eliminar" se ocultan. Se cierra si cambia lo que muestra el panel.
 - **Una sección sin nada útil para el panel no lo tiene.** Un panel vacío es peor que no tenerlo (principio 8).
 
 Contenido previsto por sección:
 
 | Sección | Panel |
 |---|---|
-| Proyectos | Nuevo proyecto, ordenar (Recientes, Nombre, Prioridad), filtrar por estado, resumen por estado |
+| Proyectos | Nuevo proyecto y filtros por estado y prioridad (implementados); ordenar (Recientes, Nombre, Prioridad) y resumen por estado (pendientes) |
 | Inicio | Estadísticas y accesos rápidos |
 | Asistente | Sugerencias y textos predefinidos para empezar una conversación |
 | Configuración, Acerca de | Sin panel |
@@ -200,7 +205,9 @@ Archivo: `Resources/Styles/Buttons.xaml` (y otros según se agreguen).
 | `MenuButtonStyle` | `BaseButtonStyle` | implementado | Navegación del menú (`RadioButton`, `GroupName` "MainMenu"), con ícono y texto a la izquierda y la barrita de `AccentBrush` en la sección activa. |
 | `PrimaryButtonStyle` | `BaseButtonStyle` | propuesto | La acción principal de una sección o un formulario: borde de 1 en `AccentBrush` y texto SemiBold. Una sola por pantalla |
 | `MenuSecondaryButtonStyle` | `MenuButtonStyle` | implementado | Configuración y Acerca de: fondo `GhostBrush`, texto `SecondaryTextBrush`, 36 de alto. La barrita y el ícono de acento funcionan igual que en el resto del menú |
-| `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias, como Cancelar: fondo `GhostBrush`; el hover sí lo muestra |
+| `GhostButtonStyle` | `BaseButtonStyle` | propuesto | Acciones secundarias, como Cancelar: fondo `GhostBrush`; el hover sí lo muestra. Hoy se hace con `BaseButtonStyle` y `Background="{StaticResource GhostBrush}"` |
+| `FilterButtonStyle` | `BaseButtonStyle` | implementado | Píldora de 28 de alto (`ToggleButton`), texto 12. Sin marcar: fondo `PillBrush`, texto `SecondaryTextBrush`, borde transparente de 1. Marcada: fondo `ButtonBrush`, texto `TextBrush`, borde `AccentBrush`. Su plantilla es una copia de la de `BaseButtonStyle` con esquinas de 14. Sirve también para `RadioButton`, que hereda de `ToggleButton` |
+| `CardButtonStyle` | — | implementado | La tarjeta de proyecto como botón: fondo `PanelBrush`, esquinas de 8, padding 16, contenido estirado a lo ancho. Hover pendiente |
 
 ### Campos de texto
 
@@ -222,11 +229,12 @@ Archivo: `Resources/Styles/Input.xaml`
 
 | Componente | Descripción |
 |---|---|
-| Tarjeta de proyecto | Fondo `PanelBrush`, esquinas de 8, padding 16, 16 entre tarjetas, grilla de 2 columnas. Arriba: nombre (`SubtitleTextStyle`) y botón ⋯ de 28×28 (editar, borrar). Al medio: descripción (`BodyTextStyle`, gris). Abajo: pastilla de estado, indicador de prioridad y fecha a la derecha (`NoteTextStyle`). Hover: fondo `CardHoverBrush` y borde `CardHoverBorderBrush` |
-| Pastilla de estado | Texto 12 SemiBold con el color del estado, fondo `PillBrush`, padding 4×10 |
-| Indicador de prioridad | Tres barritas de 3 de ancho y 5, 8 y 12 de alto, más la palabra |
+| Tarjeta de proyecto | **Implementada** (`CardButtonStyle`): fondo `PanelBrush`, esquinas de 8, padding 16, 16 entre tarjetas, grilla de 2 columnas pegada arriba. Arriba: nombre (`SubtitleTextStyle`). Al medio: descripción (`BodyTextStyle`, gris). Abajo: pastilla de estado, indicador de prioridad y fecha a la derecha (`NoteTextStyle`, `d de MMM`). Tocarla muestra el proyecto en el panel. **Propuesto:** hover con fondo `CardHoverBrush` y borde `CardHoverBorderBrush` |
+| Pastilla de estado | **Implementada:** texto con el color del estado, fondo `PillBrush`, padding 4×10 |
+| Indicador de prioridad | **Implementado:** tres barritas de 3 de ancho y 5, 8 y 12 de alto, más la palabra |
 | Control segmentado | Para elegir una opción entre pocas (Ordenar por, Prioridad). Fondo `InputBrush`, padding 4; la opción elegida con fondo `ButtonBrush` y texto blanco SemiBold |
-| Chip de filtro | Botón redondeado de 28 de alto. Activo: borde `AccentBrush`, fondo `ButtonBrush`. Inactivo: borde `BorderBrush`, sin fondo |
+| Píldoras de filtro | **Implementadas** (`FilterButtonStyle`), en un `WrapPanel`, con un título arriba ("Estado", "Prioridad"). Se pueden marcar varias. "Todos" se desmarca al elegir otra, desmarca las demás al tocarla, y vuelve sola si se desmarca la última |
+| Acción peligrosa | **Implementada:** "Eliminar" sin fondo (`GhostBrush`) y con texto `DangerBrush`, para que avise sin competir con la acción principal |
 
 ### Estados de un botón
 
@@ -235,7 +243,7 @@ Archivo: `Resources/Styles/Input.xaml`
 | Normal | Fondo `ButtonColor`, texto `TextBrush` | implementado |
 | Hover | El fondo pasa a `ButtonHoverColor` con una transición de 150 ms, y vuelve igual al salir | implementado |
 | Presionado | El botón se achica a 0.97 desde el centro, sin cambiar el color | implementado |
-| Activo (solo menú) | `ButtonColor` + indicador `AccentBrush` | pendiente |
+| Activo (solo menú) | `ButtonColor` + indicador `AccentBrush` | implementado |
 | Deshabilitado | Opacidad 0.5 y texto `SecondaryTextBrush` | implementado |
 
 Decisiones:
@@ -259,9 +267,9 @@ Decisiones:
 | `AssistantIcon` | Globo de chat | Asistente |
 | `SettingsIcon` | Engranaje | Configuración |
 | `AboutIcon` | "i" en un círculo | Acerca de |
-| `CollapseIcon` | Flecha a la izquierda | Plegar el menú |
+| `CollapseIcon` | Flecha a la izquierda | Plegar el menú, y "Volver" en el panel |
 | `AddIcon` | + | Crear (Nuevo proyecto...) |
-| `MoreIcon` | ⋯ | Más opciones de una tarjeta |
+| `MoreIcon` | ⋯ | Sin uso por ahora: el menú ⋯ de las tarjetas se reemplazó por tocar la tarjeta |
 
 - **Cómo dibujarlos:** un `Path` con `Data` = el recurso, `Stroke`, `StrokeThickness` 2 y extremos y uniones redondeados (`StrokeStartLineCap`, `StrokeEndLineCap` y `StrokeLineJoin` en `Round`), dentro de un `Canvas` de 24×24, dentro de un `Viewbox` del tamaño final (16 en el menú).
 - **Cómo aplicarlos:** asignar el recurso `Geometry` al `Tag` del botón, por ejemplo `Tag="{StaticResource HomeIcon}"`. `BaseButtonStyle` muestra el ícono solo cuando el botón tiene un `Tag` y mantiene el contenido de texto fuera del área escalada del ícono.
@@ -322,3 +330,4 @@ Esta sección cubre los recursos de XAML. Las del código C# (variables, clases,
 | 2026-12-20 | Estructura de la Propuesta C: ventana de 2 columnas, panel de herramientas dentro de cada sección, estructura común de las secciones, menú con ícono + texto. Colores propuestos de estado, prioridad y tarjetas. Componentes propuestos. Principios de UX y reglas de textos. `AccentBrush` pasa a "en uso" |
 | 2026-12-20 | Set de íconos genéricos provisional en `Icons.xaml`, y cómo dibujarlos |
 | 2026-12-20 | Menú implementado: encabezado con el nombre, 220 de ancho, íconos, `MenuSecondaryButtonStyle` y `GhostBrush` |
+| 2026-12-30 | Colores de estado, prioridad, `PillBrush`, `IndicatorOffBrush` y `DangerBrush` pasan a "en uso". Menú plegado con íconos y tooltip. Píldoras de filtro (`FilterButtonStyle`). Tarjeta como botón (`CardButtonStyle`). Panel con detalle del proyecto al tocar una tarjeta, en lugar del menú ⋯. Formulario compartido para crear y editar. Confirmación de eliminar dentro del panel |

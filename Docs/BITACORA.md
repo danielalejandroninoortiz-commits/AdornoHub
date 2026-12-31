@@ -94,6 +94,48 @@ Los primeros pasos con WPF (antes del 9 de diciembre, con GPT) no están registr
 | Enum para el modo de la pantalla | Un solo modo a la vez, sin combinaciones imposibles | 29-dic | `ViewModels/ProjectPanelMode.cs` |
 | Binding a una propiedad de otro objeto (`SelectedProject.Name`) | Mostrar los datos del elemento elegido | 29-dic | Panel de detalle en `ProjectsView.xaml` |
 | `%d` en un formato de fecha | Que una `d` sola sea el día y no la fecha corta | 29-dic | Fecha de las tarjetas y del panel |
+| Un formulario para dos modos | Crear y editar con los mismos campos | 30-dic | `FormTitle`, `FormSubmitText`, `SaveProject` |
+| Objeto que no avisa cuando cambia | Avisar a mano con `OnPropertyChanged` desde afuera del `set` | 30-dic | `UpdateSelectedProject` |
+| `RadioButton` con un estilo de `ToggleButton` | Elegir uno solo con el mismo aspecto | 30-dic | Estado y prioridad en el formulario |
+| Confirmación dentro del panel | Evitar borrar por error sin bloquear la app | 30-dic | `IsConfirmingDelete` |
+| Orden: primero la base, después la memoria | Que la pantalla no muestre algo que no se guardó | 30-dic | `UpdateSelectedProject`, `DeleteProject` |
+
+---
+
+## 2026-12-30 — Editar y eliminar: CRUD completo
+
+### Qué se hizo
+- **Editar:** el botón "Editar" abre el mismo formulario de crear, con los datos cargados; "Cancelar" vuelve al proyecto o a las herramientas según el modo. Se guardan el nombre, la descripción, el estado y la prioridad.
+- **Eliminar:** botón "Eliminar" en rojo y sin fondo, confirmación dentro del panel, y borrado en la base y en la lista.
+- **Con esto, los proyectos tienen el CRUD completo.** En el roadmap quedan marcadas la eliminación, el formulario y la prueba del CRUD.
+- **La IA de Visual Studio** generó dos veces código sin revisar: una versión del guardado con conceptos nuevos que no conocías (PR #29), y el estado de la edición en el orden equivocado y sin la prioridad (PR #30).
+
+### Conceptos nuevos
+- **Un formulario para dos modos:** el valor `Editing` en el enum, `IsFormMode`, y textos que dependen del modo (`FormTitle`, `FormSubmitText`).
+- **`SaveProject` solo decide**, y `CreateNewProject` y `UpdateSelectedProject` hacen cada caso.
+- **`Project` no avisa cuando cambia**, porque no hereda de `ViewModelBase`. Las tarjetas se actualizan con `ApplyFilter()`, y el detalle avisando a mano con `OnPropertyChanged(nameof(SelectedProject))`, porque el `set` no avisa si el objeto es el mismo.
+- **Un estilo de `ToggleButton` sirve para un `RadioButton`**, porque hereda de él. Con `GroupName`, se elige uno solo, sin comandos.
+- **Confirmación en el panel** en vez de un `MessageBox`: no bloquea la app, y en MVVM el ViewModel no abre ventanas.
+- **Apagar la confirmación cada vez que cambia el panel**, para no borrar el proyecto equivocado.
+- **Primero la base, después la memoria.**
+- **Llamar a un método dentro de un `if`** lo ejecuta: no hace falta llamarlo antes.
+- **Los conceptos que usó la IA** (para reconocerlos): `is { } variable`, `FindIndex` y reemplazar un elemento por su posición.
+
+### Problemas y cómo se resolvieron
+- **El estado se copiaba después de `UpdateProject`:** la base guardaba el valor viejo, y al reiniciar volvía. Además faltaba la prioridad. (PR #30)
+- **`DeleteProject` se llamaba dos veces:** la primera borraba, la segunda no lo encontraba, y aparecía "No se encontró" sin que la tarjeta desapareciera.
+- **Lección:** el código de una IA puede compilar y estar mal. Antes del commit, revisar en Cambios de Git qué archivos tocó.
+
+### Pendiente / para mejorar
+- El hover de las tarjetas.
+- El estado vacío de la lista.
+- La fecha objetivo en el formulario (`DatePicker`).
+- Búsqueda y orden.
+- Publicar la app con su ícono, para abrirla sin Visual Studio (criterio de cierre de la Etapa 2 y RNF-10).
+- Separar la base de desarrollo de la real: hoy F5 y la versión publicada usarían la misma.
+- El título "Descripción" se muestra aunque no haya descripción.
+
+PRs: #29, #30, #31
 
 ---
 

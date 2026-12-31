@@ -15,13 +15,13 @@ Plan de desarrollo incremental. No hay fechas límite ni promesas de publicació
 
 ## Etapa 2 — Proyectos utilizables (avance actual)
 
-- [ ] Completar edición: nombre, descripción, estado, prioridad y fecha objetivo.
-- [ ] Eliminación con confirmación.
-- [ ] Formulario que aparece al solicitar una acción; cancelar sin perder datos guardados.
+- [ ] Completar edición: nombre, descripción, estado, prioridad y fecha objetivo. (Falta la fecha objetivo.)
+- [x] Eliminación con confirmación.
+- [x] Formulario que aparece al solicitar una acción; cancelar sin perder datos guardados.
 - [ ] Búsqueda, orden y filtros.
 - [ ] Respuestas visibles y estados de vacío, carga, éxito y error.
 - [ ] Pulir layout, tarjetas, tamaño mínimo y teclado según la guía de diseño.
-- [ ] Comprobar el CRUD completo y la persistencia tras reiniciar.
+- [x] Comprobar el CRUD completo y la persistencia tras reiniciar.
 
 Criterio de cierre: administrar proyectos reales sin depender de Visual Studio ni editar la base de datos manualmente.
 
